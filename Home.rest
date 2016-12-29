@@ -25,3 +25,7 @@ If you want to start working on a new feature, it would be very useful if you dr
 Useful links
 ------------
 [[RST tutorial for GitHub|https://github.com/kiith-sa/RestructuredText-tutorial/blob/master/README.rst]]
+
+Old references
+--------------
+[[How to migrate from BitBucket to GitHub]]
