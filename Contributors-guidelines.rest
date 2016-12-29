@@ -1,0 +1,55 @@
+===============================
+AiiDA: A Guide for Contributors
+===============================
+
+As the code and the community of contributors grow, it is important to maintain a degree of consistency in the distribution in terms of coding style, documentation, examples and test cases.
+
+Necessary conditions for a pull request to be accepted
+------------------------------------------------------
+Pull requests made on the `develop` branch will be considered for merging. Here is a checklist of necessary conditions that must be met for a pull request to be accepted:
+
+* The coding style has been adopted
+* `CHANGELOG.txt` has been updated 
+* docstrings are present for all functions
+* the documentation has been updated with new sections for new features
+* existing tests pass, and new tests have been written (and pass!) to cover as much as possible the possible cases of the current code
+
+A detailed description for each point follows below.
+
+Whilst we expect to accept the majority of pull requests, it is possible that we will not accept all pull requests. In such cases we will always endeavour to explain to the developer our reasons for not doing so.
+
+
+Coding style
+^^^^^^^^^^^^
+
+* Code should conform to the PEP8 guidelines (https://www.python.org/dev/peps/pep-0008/). When compatible, also read the Google style guide: http://google-styleguide.googlecode.com/svn/trunk/pyguide.html
+* You can check your code style and other important code errors by using Pylint. Once installed you can run Pylint from the root source directory on the code using the command::
+
+  pylint aiida
+
+  The most important part is the summary under the Messages table near the end. We are slowly checking that the whole code conforms.
+
+* Each source file should start with a common header (TODO: write the common header also here)
+
+Documentation
+^^^^^^^^^^^^^
+There are a number of different types of documentation associated with the distribution and all relevant ones should be updated and extended to reflect modifications and additions to the code.
+* docstrings to your functions: any function you add must have a docstring associated with it, documenting what the function does, its input parameters, and the return values/exceptions raised, following the [[sphinx syntax|http://www.sphinx-doc.org/en/1.5.1/rest.html]]. This is intended for developers.
+* ``CHANGELOG.txt`` in the root directory of the distribution describes the updates with respect to the most recent release, add your contribution there.
+* inside ``/docs/`` there is is the main User Guide for the code: add a section there if you add new functionality, so users know the existence of the new feature (you can refer to docstrings where appropriate, but this should be clear to non-developers). You can add a page, a set of pages, or modify an existing page. If you have doubts, contact the AiiDA team.
+* `/examples/`: (optional) if you work on a new plugin or data object, you might want to add some python scripts to run your code here.
+
+Tests
+^^^^^
+**It is mandatory that your pull requests pass all existing tests**.
+In general you should not change the existing tests, unless you discover a test is wrong, or you changed the code behavior so deeply that also the tests need to change (but then, hopefully you have discussed your changes with other developers on a corresponding issue).
+
+On the other hand, it's mandatory that you add new tests if you add a feature, and suggested that you add new tests anyway if you think some cases are not covered.
+
+
+GitHub repository and management of pull requests
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+We adopt the branching model [[described here|http://nvie.com/posts/a-successful-git-branching-model/]].
+This means in particular that the main development branch is called ``develop`` (while ``master`` only points to the most recent stable, released version.  Also, new official releases of the code will be tagged as `vX.Y.Z`.
+
+More information on how this process works and should be managed, and some tips and tricks, can be found on the [[Contributors technical guide]].
