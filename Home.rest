@@ -1,0 +1,23 @@
+.. highlight:: rst
+
+===================================
+The AiiDA development wiki
+===================================
+This wiki collects some discussions about various details of the AiiDA code. It is mainly of interest if you plan to contribute to the code development.
+
+
+How to contribute - please read before doing a pull request!
+------------------------------------------------------------
+Contribution guidelines
+^^^^^^^^^^^^^^^^^^^^^^^
+We kindly request that all contributions to the code follow the advice and recommendations in the [[Guide for Contributors|ContributorsGuidelines]]. Only pull requests complying with these guidelines can be accepted. 
+
+How to contribute - technical guide
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+[[This guide|ContributorsTechnicalGuide]] contains a set of technical suggestions on how to contribute to the code (git tips and tricks, ...)
+
+Current plugin development efforts
+----------------------------------
+[[This page|http://www.aiida.net/plugins]] contains a summary of the current development efforts for AiiDA plugins, name of people in charge, and the current status. If you want to contribute on the same feature, please contact the AiiDA developers or even better directly the person in charge to coordinate and avoid to duplicate the work. 
+
+If you want to start working on a new feature, it would be very useful if you drop a message to the AiiDA developers (e.g. on the [[mailing list|http://www.aiida.net/mailing-list/]]), so we can add your contribution to the list.
