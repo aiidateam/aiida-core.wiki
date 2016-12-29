@@ -10,11 +10,11 @@ How to contribute - please read before doing a pull request!
 ------------------------------------------------------------
 Contribution guidelines
 ^^^^^^^^^^^^^^^^^^^^^^^
-We kindly request that all contributions to the code follow the advice and recommendations in the [[Guide for Contributors|ContributorsGuidelines]]. Only pull requests complying with these guidelines can be accepted. 
+We kindly request that all contributions to the code follow the advice and recommendations in the [[Guide for Contributors|Contributors-guidelines]]. Only pull requests complying with these guidelines can be accepted. 
 
 How to contribute - technical guide
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-[[This guide|ContributorsTechnicalGuide]] contains a set of technical suggestions on how to contribute to the code (git tips and tricks, ...)
+[[This guide|Contributors-technical-guide]] contains a set of technical suggestions on how to contribute to the code (git tips and tricks, ...)
 
 Current plugin development efforts
 ----------------------------------
