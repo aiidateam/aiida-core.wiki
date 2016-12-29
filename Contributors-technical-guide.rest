@@ -12,7 +12,32 @@ To start contributing, you must first create a fork, on which you can work and p
 
 Start writing your contribution
 -------------------------------
-1. Create an issue *on the [[official repository|https://github.com/aiidateam/aiida_core/issues/new]]*. IMPORTANT: do **not** use the issue tracker of your fork. In fact, if you reference issues 
+1. [[Check if there is already an issue|https://github.com/aiidateam/aiida_core/issues]] for the problem/feature you want to contribute. If there is, comment there what you plan to do, so as to avoid double contributions. Otherwise, [[create an issue|https://github.com/aiidateam/aiida_core/issues/new]] *on the official repository*. 
+
+**IMPORTANT**: do **not** use the issue tracker of your fork. In fact, if you reference issues in your commit messages, using the numbering of your fork, these will collide with the issues on the main repository when merged.
+
+2. In your fork, merge the official ``develop`` branch into the ``develop`` branch of your fork::
+
+     git checkout develop
+     git pull upstream develop
+
+3. Create a new branch for your new feature, with a short but clear name, starting from the updated ``develop``::
+
+     git checkout -b fix_of_problem_a
+
+   **IMPORTANT**! If you plan to work on more than one feature, please create multiple, independent branches for each fix. This is because if we don't accept immediately your pull request, any commit to the same branch will update the pull request. And, if you have two contributions in the same branch (and so in the same pull request), and one is not ready for merging yet, we cannot accept the full pull request).
+
+4. Commit often your changes (and if you want, push them to your github fork). 
+
+5. Also, often merge back the official ``develop`` branch into your branch, to be always up-to-date with the most recent developments in AiiDA (this will make it much easier later, to avoid conflicts): ``git pull upstream develop``. (If you know what it means, and you are the only one working on the branch, you can rebase instead of merging.)
+
+6. When you are ready to contribute back to AiiDA, push the results to your fork (after being sure to be aligned with the most recent version of develop), and then create a pull request from the website (use ``aiidateam/aiida_core, branch develop`` as base fork, and your branch as head fork``). **Please create a pull request only when you think your work is ready to be merged**.
+
+7. Check your pull request on the website: within a few minutes, some automated tests will run (in [[travis-ci|https://travis-ci.org/aiidateam/aiida_core/]]) and the final status is reported. We can merge only pull requests that pass the tests. If this is not the case, inspect the output on travis-ci, fix the problem and commit+push. Instead of working on the pull request, it might be better to activate travis-ci directly on your fork (everything is already configured, so you just need to go on the website, login with github, and activate it).
+
+8. Wait for feedback from the AiiDA team. Once the tests pass, we will inspect the pull request to check if it complies with [[our contribution guidelines|Contributors-guidelines]]. If this is not the case, we'll ask for changes (you will receive an email). Also in this case, the pull request will get automatically updated.
+
+**Note**: in the last two cases, if the number of changes needed is large, and you need many commits, it is better to close the pull request, do your changes and then create a new pull request when you are ready (so we know when we need to inspect your contribution again). Or, alternatively, add a comment saying that you are done and we can inspect it again.
 
 How to merge the most recent work on the official repository into my fork
 -------------------------------------------------------------------------
