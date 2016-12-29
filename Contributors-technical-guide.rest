@@ -59,10 +59,11 @@ At this stage, three different things can happen:
 
 Check-out locally a pull request
 --------------------------------
-If you want to be able to pull/checkout from pull requests sent on the `upstream` repository, to test them or rebase on them locally, add the following line to the `[remote "upstream"]` section of your `.git/config` file, in the top folder of your repo:
+If you want to be able to pull/checkout from pull requests sent on the `upstream` repository, to test them or rebase on them locally, add the following line to the `[remote "upstream"]` section of your `.git/config` file, in the top folder of your repo::
 
-`fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*`
+  fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*
 
 Once you do this, you can merge from a pull request using:
+
 * `git fetch upstream` followed by 
 * `git merge upstream/pr/8` (replace 8 with the pull request ID you want to merge from)
