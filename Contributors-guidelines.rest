@@ -12,7 +12,9 @@ Pull requests made on the `develop` branch will be considered for merging. Here 
 * ``CHANGELOG.txt`` has been updated 
 * docstrings are present for all functions
 * the documentation has been updated with new sections for new features
+* the documentation compiles without warnings
 * existing tests pass, and new tests have been written (and pass!) to cover as much as possible the possible cases of the current code
+* You should also go through [[this checklist|Developers-checklist]]
 
 A detailed description for each point follows below.
 
@@ -39,7 +41,8 @@ There are a number of different types of documentation associated with the distr
 
 * ``CHANGELOG.txt`` in the root directory of the distribution describes the updates with respect to the most recent release, add your contribution there.
 
-* inside ``/docs/`` there is is the main User Guide for the code, in [[sphinx|http://www.sphinx-doc.org/en/1.5.1/rest.html]] format: add sections there if you add new functionality, so users know the existence of the new feature (you can refer to docstrings where appropriate, but this should be clear to non-developers). You can add a page, a set of pages, or modify an existing page. If you have doubts, contact the AiiDA team.
+* inside ``/docs/`` there is is the main User Guide for the code, in [[sphinx|http://www.sphinx-doc.org/en/1.5.1/rest.html]] format: add sections there if you add new functionality, so users know the existence of the new feature (you can refer to docstrings where appropriate, but this should be clear to non-developers). You can add a page, a set of pages, or modify an existing page. If you have doubts, contact the AiiDA team. 
+  Check that the documentation compiles *without warnings* before creating the pull request (install sphinx, and then run ``make html`` inside the ``docs/`` folder - possibly run ``make clean`` before, to create a clean build and see all warnings).
 
 * ``/examples/``: (optional) if you work on a new plugin or data object, you might want to add some python scripts to run your code here.
 
