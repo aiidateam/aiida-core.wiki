@@ -1,4 +1,4 @@
-Short notes on what we did to migrate from BitBucket to GitHub.
+Short notes on what we did to migrate from BitBucket to GitHub, mainly not to lose this information.
 
 1. create repo on github (from web interface)
 2. move the repository, going through a bare repository in a local folder::
