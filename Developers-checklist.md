@@ -1,5 +1,5 @@
-Some (non-obvious) things to check/to know when working on AiiDA
-================================================================
+Some (non-obvious) things to check/to know when contributing to AiiDA
+=====================================================================
 
 * For requirements, update both the ``requirements.txt`` file (but this might be dropped), but most importantly the ``setup_requirements.py`` file, with the specific version you know works (and that should be the most recent version available if possible).
 
