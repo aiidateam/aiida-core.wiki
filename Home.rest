@@ -29,3 +29,9 @@ Useful links
 Old references
 --------------
 [[How to migrate from BitBucket to GitHub]]
+
+TODO
+----
+List of important pages to write
+
+* How to write tests
