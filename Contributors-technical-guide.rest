@@ -2,7 +2,7 @@ This page gives you practical instructions on how to contribute to the AiiDA cod
 
 To do the first time (only once)
 --------------------------------
-To start contributing, you must first create a fork, on which you can work and prepare contributions before doing pull requests.
+To start contributing, you must first create a fork, on which you can work and prepare contributions before doing pull requests (called PR from now on).
 
 * Create a fork from the web interface
 * Clone your fork locally (the address is provided on the web interface - you might want to setup a SSH key in your github settings first, to avoid typing in your password at each push)
@@ -39,16 +39,16 @@ Start writing your contribution
 
 **Note**: in the last two cases, if the number of changes needed is large, and you need many commits, it is better to close the pull request, do your changes and then create a new pull request when you are ready (so we know when we need to inspect your contribution again). Or, alternatively, add a comment saying that you are done and we can inspect it again.
 
+**Note**: to make sure we only accept in develop contributions passing all tests, we have a requirement that you pull request must be based on the most recent version of ``develop``. If after you create your pull request some new commits appear on ``develop`` (typically: another PR is accepted), you will see a message that the PR cannot be merged anymore.
+In this case, merge ``develop`` into your branch again (see below), commit and push to update your PR.
+
 How to merge the most recent work on the official repository into my fork
 -------------------------------------------------------------------------
-
-Every time you want to merge
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+As already mentioned above:
 
 * first commit all your changes (and if you want, also push them to your repository)
 * then, run `git pull upstream develop` to merge all "official" changes in your branch
 
-### Merge behaviour (and merge conflicts)
 At this stage, three different things can happen:
 
 * Changes have happened only on different files. Then they are ported into your branch, you can continue to work happily.
@@ -57,8 +57,9 @@ At this stage, three different things can happen:
 
 **Note!** If, while merging, you notice there are other things to fix, it's good practice to first complete the merge, commit, and then continue to fix (you can push at the end). Otherwise, your fixes will be "hidden" inside the commit representing the merge.
 
-## Merging from a pull request
-If you want to be able to pull/merge from pull requests sent on the `upstream` repository, add the following line the `[remote "upstream"]` section of your `.git/config` file in the top folder of your repo:
+Check-out locally a pull request
+--------------------------------
+If you want to be able to pull/checkout from pull requests sent on the `upstream` repository, to test them or rebase on them locally, add the following line to the `[remote "upstream"]` section of your `.git/config` file, in the top folder of your repo:
 
 `fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*`
 
