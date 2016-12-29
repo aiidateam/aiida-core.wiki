@@ -38,4 +38,5 @@ List of important pages to write
 * How to make a new release
 * Remove some old docs from the sphinx doc, move them here
 * Database migrations (move from sphinx docs)
-* 
+* Guidelines on deprecation from here: http://aiida-core.readthedocs.io/en/stable/developer_guide/developers.html#deprecated-features-renaming-and-adding-new-methods
+* Might also move the git and sphinx cheatsheets to pages here
