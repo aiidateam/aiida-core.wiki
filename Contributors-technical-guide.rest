@@ -10,9 +10,15 @@ To start contributing, you must first create a fork, on which you can work and p
 
     git remote add upstream https://github.com/aiidateam/aiida_core.git
 
-How to merge the most recent work on the official repository into my fork
+Start writing your contribution
+-------------------------------
+1. Create an issue *on the [[official repository|https://github.com/aiidateam/aiida_core/issues/new]]*. IMPORTANT: do **not** use the issue tracker of your fork. In fact, if you reference issues 
 
-### Every time you want to merge
+How to merge the most recent work on the official repository into my fork
+-------------------------------------------------------------------------
+
+Every time you want to merge
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 * first commit all your changes (and if you want, also push them to your repository)
 * then, run `git pull upstream develop` to merge all "official" changes in your branch
