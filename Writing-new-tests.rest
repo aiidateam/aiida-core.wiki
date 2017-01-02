@@ -59,8 +59,13 @@ Integration testing
 ~~~~~~~~~~~~~~~~~~~
 Integration testing takes as its input modules that have been unit tested, groups them in larger aggregates, applies tests defined in an integration test plan to those aggregates.
 
+The difference
+~~~~~~~~~~~~~~
+Integration tests tell what's not working or which components don't work together. But they are of no use in guessing where the problem could be inside a specific class, method or function. On the other hand, unit tests should provide you this information (e.g. a method that changed behaviour) and if not, more unit tests are added. As a conclusion it should be stated that integration tests should not be seen as an excuse to avoid writing unit tests.
+
 Creating a new test
 -------------------
+[This should be better written taking into account the above]
 
 There are three types of tests:
 
