@@ -19,13 +19,15 @@ To run the tests, use the::
 
   verdi -p test_profile devel tests
 
-command. You can add a list of tests after the
-command to run only a selected portion of tests (e.g. while developing, if you
+command. Note that only test profiles can be used for the tests. This is important
+since test data will be added to and removed from the database and the attached test repository.
+
+You can add a list of tests after the command to run only a selected portion of tests (e.g. while developing, if you
 discover that only a few tests fail). Use TAB completion to get the full list
 of tests. For instance, to run only the tests for transport and the generic
 tests on the database, run::
 
-  verdi devel tests aiida.transport db.generic
+  verdi -p test_profile devel tests aiida.transport db.generic
 
 The test-first approach
 -----------------------
