@@ -38,16 +38,26 @@ important to have the project last and be as bug-proof as possible. Even more
 importantly, add a test that fails when you find a new bug, and then solve the
 bug to make the test work again, so that in the future the bug is not introduced
 anymore. Writing a test before fixing a bug is also very important because it ensures
-you that you have solved the original problem. Many people follow this approach
-during development too.
-
-
-.. _tests are written even before writing the actual code: http://it.wikipedia.org/wiki/Test_Driven_Development
-
+you that you have solved the original problem. Many people `follow this approach
+during development too <https://en.wikipedia.org/wiki/Test-driven_development>`_.
 
 Remember to document your tests so that other developers can understand why you
 wrote, in case fails after some modification.
 
+
+Testing levels
+--------------
+
+`Several testing levels are available <https://en.wikipedia.org/wiki/Software_testing#Testing_levels>`_
+but for the moment we will mainly focus on two of them: Unit testing & Integration testing.
+
+Unit testing
+~~~~~~~~~~~~
+Unit testing refers to tests that verify the functionality of a specific section of code, usually at the function or class level. One function might have multiple tests, to catch corner cases or other branches in the code. Unit testing alone cannot verify the functionality of a piece of software, but rather is used to ensure that the building blocks of the software work independently from each other.
+
+Integration testing
+~~~~~~~~~~~~~~~~~~~
+Integration testing takes as its input modules that have been unit tested, groups them in larger aggregates, applies tests defined in an integration test plan to those aggregates.
 
 Creating a new test
 -------------------
