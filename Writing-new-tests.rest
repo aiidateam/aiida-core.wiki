@@ -4,9 +4,17 @@ Tests
 Running the tests
 -----------------
 
+In order to run the tests, you should create a test database for the backend that you would like to launch your tests. When submitting new code or a bug fix, you should launch your code for all available backends.
+
+To setup a new test profile that will subsequently create a database for the corresponding backend, type
+
+  verdi -p test_profile setup
+
+Of course you can change the test_profile, with the name of the profile of your choice.
+
 To run the tests, use the::
 
-  verdi devel tests
+  verdi -p test_profile devel tests
 
 command. You can add a list of tests after the
 command to run only a selected portion of tests (e.g. while developing, if you
