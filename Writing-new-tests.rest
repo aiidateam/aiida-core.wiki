@@ -1,8 +1,8 @@
 Tests
 +++++
 
-Running the tests
------------------
+Setting up test profiles
+------------------------
 
 In order to run the tests, you should create a test database for the backend that you would like to launch your tests. When submitting new code or a bug fix, you should launch your code for all available backends.
 
@@ -10,7 +10,10 @@ To setup a new test profile that will subsequently create a database for the cor
 
   verdi -p test_profile setup
 
-Of course you can change the test_profile, with the name of the profile of your choice.
+Of course, you can change the test_profile, with the name of the profile of your choice. The only limitation is that the profile name should start with the prefix "test_". The same constrains stand for the database that you will create during the setup of this profile.
+
+Running the tests
+-----------------
 
 To run the tests, use the::
 
