@@ -29,23 +29,23 @@ tests on the database, run::
 
   verdi -p test_profile devel tests aiida.transport db.generic
 
-The test-first approach
------------------------
 
-Remember in best codes actually the `tests are written even before writing the
-actual code`_, because this helps in having a clear API.
+Writing tests
+-------------
 
 For any new feature that you add/modify, write a test for it! This is extremely
 important to have the project last and be as bug-proof as possible. Even more
 importantly, add a test that fails when you find a new bug, and then solve the
 bug to make the test work again, so that in the future the bug is not introduced
-anymore.
-
-Remember to make unit tests as atomic as possible, and to document them so that
-other developers can understand why you wrote that test, in case it should fail
-after some modification.
+anymore. Writing a test before fixing a bug is also very important because it ensures
+you that you have solved the original problem. Many people follow this approach
+during development too.
 
 .. _tests are written even before writing the actual code: http://it.wikipedia.org/wiki/Test_Driven_Development
+
+Remember to document your tests so that other developers can understand why you
+wrote, in case fails after some modification.
+
 
 Creating a new test
 -------------------
