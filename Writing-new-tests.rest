@@ -41,7 +41,9 @@ anymore. Writing a test before fixing a bug is also very important because it en
 you that you have solved the original problem. Many people follow this approach
 during development too.
 
+
 .. _tests are written even before writing the actual code: http://it.wikipedia.org/wiki/Test_Driven_Development
+
 
 Remember to document your tests so that other developers can understand why you
 wrote, in case fails after some modification.
