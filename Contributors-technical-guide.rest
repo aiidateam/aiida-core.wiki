@@ -67,3 +67,5 @@ Once you do this, you can merge from a pull request using:
 
 * ``git fetch upstream`` followed by 
 * ``git merge upstream/pr/8`` (replace 8 with the pull request ID you want to merge from)
+
+More information (e.g. on how to continue working on a inactive pull request) [[here|https://help.github.com/articles/checking-out-pull-requests-locally/]]
