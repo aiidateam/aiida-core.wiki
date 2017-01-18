@@ -59,12 +59,37 @@ Integration testing
 ~~~~~~~~~~~~~~~~~~~
 Integration testing takes as its input modules that have been unit tested, groups them in larger aggregates, applies tests defined in an integration test plan to those aggregates.
 
-The difference
+System testing
 ~~~~~~~~~~~~~~
-Integration tests tell what's not working or which components don't work together. But they are of no use in guessing where the problem could be inside a specific class, method or function. On the other hand, unit tests should provide you this information (e.g. a method that changed behaviour) and if not, more unit tests are added. As a conclusion it should be stated that integration tests should not be seen as an excuse to avoid writing unit tests.
+System testing focuses on end-to-end tests of the full system. These could be security tests, performance tests or other tests that test the system as a whole. This is a good place to check AiiDA's full execution circle, like submission of real calculation, management fo the calculation by the daemon and retrieval of the results.
+
+The differences
+~~~~~~~~~~~~~~~
+It is very easy to postpone testing or formward some kind of testing to the next level but it is not a good practice. For example, you can always avoid unit testing because the malfunction of a method/function or a class may appear in the integration testing where you check the interaction of that class with other classes or modules. Similarly, badly written methods/classes or not perfect interaction of different modules will appear when you test the whole system. However, this is not the purpose of the system testing.
+
+Each level has a meaning and avoiding to write the proper tests at every level, increases the complexity in identifying the source of the problems when they occur.
 
 Creating a new test
 -------------------
+We are currently using the continuous integration system of Github called Travis. This allows your pull request to be tested (by launching all the available tests for all the available backends) before the merge takes place.
+
+Depending on the kind of tests that you would like to run, there are available tools that can help you.
+
+Non-database related tests
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+These can be unit tests or integration tests that do not make use of the available backends (e..g testing the creation of paths in k-space, the functionality of a transport plugin, ...).
+
+These tests are written inside the package that one wants to test, creating a ``test_MODULENAME.py`` file. For each group of tests, create a new subclass of ``unittest.TestCase``, and then create the tests as methods using the `unittests module <https://docs.python.org/2/library/unittest.html>`_. Tests inside a selected number of AiiDA packages are automatically discovered when running ``verdi devel tests``. To make sure that your test is discovered, verify that its parent module is listed in the ``base_allowed_test_folders`` property of the ``Devel`` class, inside ``aiida.cmdline.commands.devel``.
+
+For an example of this type of tests, see, e.g., the ``aiida.common.test_utils`` module.
+
+Database related tests
+~~~~~~~~~~~~~~~~~~~~~~~~~~
+We have worked and we have implemented a framework that can run the backend dependent tests with the corresponding backend the tests have been written for. It is necessary at this point to have configured different test profiles for every backend as it has been indicated in a previous paragraph. It is very important to have test profiles since the databases and/or repositories attached to these profiles are subjected to be modified, deleted and recreated during the testing.
+
+The architecture of the tests is as follows:
+
+
 [This should be better written taking into account the above]
 
 There are three types of tests:
