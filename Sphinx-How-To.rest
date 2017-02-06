@@ -2,7 +2,6 @@ Quick tips on avoiding Sphinx warnings
 ======================================
 
 
-* In the docs, you have to refer to the full class with the path as e.g. ``aiida.backends.querybuild.querybuilder_base.AbstractQueryBuilder``. Sphinx does not look very happy with aliases like aiida.orm.QueryBuilder: you need to use the place where it is actually defined.
-Also, you need to point to the abstract class, for the similar reason (unless you are documenting something specific of the implementation...).
+* In the docs, you have to refer to the full class with the path as e.g. ``aiida.backends.querybuild.querybuilder_base.AbstractQueryBuilder``. Sphinx does not look very happy with aliases like aiida.orm.QueryBuilder: you need to use the place where it is actually defined. Also, you need to point to the abstract class, for the similar reason (unless you are documenting something specific of the implementation...).
 
 * Note: putting a tilde in front of aiida shows a link only with AbstractQueryBuilder rather than the full path, more comments here http://www.sphinx-doc.org/en/stable/domains.html#cross-referencing-syntax. In particular, if you are in a docstring of a class (visible from the last of the four menus on the left, 'API docs'), and are referring to a method in the same class, you can do py:meth:`.name_of_method` (i.e. start with a dot). Note not to switch py:meth with py:func or py:class (or the other similar directives in the py domain: http://www.sphinx-doc.org/en/stable/domains.html; in the same page, documentation of strings starting with dot are provided right below :py:obj).
