@@ -37,7 +37,7 @@ Documentation
 ^^^^^^^^^^^^^
 There are a number of different types of documentation associated with the distribution and all relevant ones should be updated and extended to reflect modifications and additions to the code.
 
-* docstrings to your functions: any function you add must have a docstring associated with it, documenting what the function does, its input parameters, and the return values/exceptions raised, following the [[sphinx syntax|http://www.sphinx-doc.org/en/1.5.1/rest.html]]. This is intended for developers.
+* docstrings to your functions: any function you add must have a docstring associated with it, documenting what the function does, its input parameters, and the return values/exceptions raised, following the [[sphinx syntax|http://www.sphinx-doc.org/en/1.5.1/rest.html]] (read also about the ``:py:`` domain namespace [[here|http://www.sphinx-doc.org/en/stable/domains.html]]. This is the guide intended for developers.
 
 * ``CHANGELOG.txt`` in the root directory of the distribution describes the updates with respect to the most recent release, add your contribution there.
 
