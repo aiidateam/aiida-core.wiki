@@ -37,12 +37,14 @@ Documentation
 ^^^^^^^^^^^^^
 There are a number of different types of documentation associated with the distribution and all relevant ones should be updated and extended to reflect modifications and additions to the code.
 
-* docstrings to your functions: any function you add must have a docstring associated with it, documenting what the function does, its input parameters, and the return values/exceptions raised, following the [[sphinx syntax|http://www.sphinx-doc.org/en/1.5.1/rest.html]] (read also about the ``:py:`` domain namespace [[here|http://www.sphinx-doc.org/en/stable/domains.html]]. This is the guide intended for developers.
+**Note: It is mandatory that your pull requests [[compiles the documentation without warnings|SphinxHowTo]] for your PR to be accepted**. If this is not the case, the Travis build will fail and will be indicated with a red cross beside your PR.
+
+* docstrings to your functions: any function you add must have a docstring associated with it, documenting what the function does, its input parameters, and the return values/exceptions raised, following the [[sphinx syntax|http://www.sphinx-doc.org/en/1.5.1/rest.html]] (read also about the ``:py:`` domain namespace [[here|http://www.sphinx-doc.org/en/stable/domains.html]]). This is the guide intended for developers.
 
 * ``CHANGELOG.txt`` in the root directory of the distribution describes the updates with respect to the most recent release, add your contribution there.
 
 * inside ``/docs/`` there is is the main User Guide for the code, in [[sphinx|http://www.sphinx-doc.org/en/1.5.1/rest.html]] format: add sections there if you add new functionality, so users know the existence of the new feature (you can refer to docstrings where appropriate, but this should be clear to non-developers). You can add a page, a set of pages, or modify an existing page. If you have doubts, contact the AiiDA team. 
-  Check that the documentation compiles *without warnings* before creating the pull request (install sphinx, and then run ``make html`` inside the ``docs/`` folder - possibly run ``make clean`` before, to create a clean build and see all warnings).
+  Check that the documentation compiles *without warnings* before creating the pull request (install sphinx, and then run ``make html`` inside the ``docs/`` folder - possibly run ``make clean`` before, to create a clean build and see all warnings). If there are warnings, the automated Travis tests will fail and your PR cannot be accepted.
 
 * ``/examples/``: (optional) if you work on a new plugin or data object, you might want to add some python scripts to run your code here.
 
