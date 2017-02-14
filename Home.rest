@@ -26,6 +26,8 @@ This, in particular, means that before opening a new branch, you must open first
 
 Note that instead there is no requirement for branch names on your own forks: there, you can use any name you want.
 
+Non-fix branches that involve collaboration between multiple people can be created in the aiida_core repository but their purpose should be documented [[here|Branch descriptions]].
+
 Current plugin development efforts
 ----------------------------------
 [[This page|http://www.aiida.net/plugins]] contains a summary of the current development efforts for AiiDA plugins, name of people in charge, and the current status. If you want to contribute on the same feature, please contact the AiiDA developers or even better directly the person in charge to coordinate and avoid to duplicate the work. 
