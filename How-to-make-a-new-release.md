@@ -32,12 +32,15 @@ Release steps
    ```
 
 9) Merge the releases to the development branches.
-aiida_core/release-x.x.x_mit -> aiida_core/develop
-aiida_core/release-x.x.x_mit -> aiida_core/master
 
-aiida_epfl/release-x.x.x_epfl -> aiida_epfl/develop_epfl
+   ```bash
+   aiida_core/release-x.x.x_mit -> aiida_core/develop
+   aiida_core/release-x.x.x_mit -> aiida_core/master
 
-aiida_core/develop -> aiida_epfl/develop_mit
+   aiida_epfl/release-x.x.x_epfl -> aiida_epfl/develop_epfl
+
+   aiida_core/develop -> aiida_epfl/develop_mit
+   ```
 
 10) delete feature- and bugfix branches which are merged and not used anymore
 
