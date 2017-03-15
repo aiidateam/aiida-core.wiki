@@ -35,14 +35,8 @@ Release steps
 
 10) use twine (from PyPA) to upload the new version to the PYPI
 
-11) Prepare a tar.gz of the EPFL release. Copy the EPFL directory in a separate place, remove the .git folder and any other IDE related folder (e.g. like .idea folder of PyCharm). Remove also the compiled documentation by executing "make clean" in the doc folder. Now compress the clean folder with the EPFL release.
+11) You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
 
-12) Place the compressed EPFL release to aiida_download@theossrv1:~/aiida_download/release_files. You should connect to the web interface of the download EPFL release administration (http://theossrv1.epfl.ch/aiida_download/dladmin/), you should select "Files" link from the "Downloader" list and then add a new entry for the new EPFL release. This will add an entry to the release menu found at http://theossrv1.epfl.ch/aiida_download/downloader/get/.
+12) Add a new entry to the news section of aiida.net referencing the new release.
 
-13) You should modify the text of the AiiDA EPFL download page to correspond to the features & version of the latest release - http://theossrv1.epfl.ch/aiida_download/downloader/. You will find the corresponding index.html file at aiida_download@theossrv1:~/aiida_download/downloader/templates.
-
-14) You should update the text of the aiida.net download page. It should provide links to the changelog, bitbucket and a download link (via bitbucket) for the MIT release. You can update the links & text of the previous release. Don't forget to update the extra features found in the EPFL release (if they have changed) and to update the old releases list.
-
-15) Add a new entry to the news section of aiida.net referencing the new release.
-
-16) Send a new message on Facebook & Tweeter (AiiDA account) for the new release.
+13) Send a new message on Facebook & Tweeter (AiiDA account) for the new release.
