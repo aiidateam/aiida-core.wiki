@@ -17,14 +17,19 @@ Release steps
 7) Update the changelog file.
 
 8) Merge the release branch into master & develop, tag the release.
+   E.g.
 
-E.g.
-git tag v0.7.0
-git push origin v0.7.0
+   ```bash
+   git tag v0.7.0
+   git push origin v0.7.0
+   ```
 
-If you do a mistake, you can delete the local and remote tags using the following commands.
-for local: git tag -d v0.7.0
-for remote: git push --delete origin v0.7.0
+   If you do a mistake, you can delete the local and remote tags using the following commands.
+
+   ```bash
+   for local: git tag -d v0.7.0
+   for remote: git push --delete origin v0.7.0
+   ```
 
 9) Merge the releases to the development branches.
 aiida_core/release-x.x.x_mit -> aiida_core/develop
