@@ -47,3 +47,5 @@ Release steps
 12) Add a new entry to the news section of aiida.net referencing the new release.
 
 13) Send a new message on Facebook & Tweeter (AiiDA account) for the new release.
+
+14) bump the version of the aiida metatpackage and release that on PYPI
