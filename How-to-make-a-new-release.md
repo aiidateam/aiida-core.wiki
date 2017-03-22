@@ -49,3 +49,24 @@ Release steps
 13) Send a new message on Facebook & Tweeter (AiiDA account) for the new release.
 
 14) bump the version of the aiida metatpackage and release that on PYPI
+
+
+Update pip
+----------
+1) clear the `build/`, `dist` and `seekpath.egg-info` folders
+
+2) git pull (possibly then checking out the tag to be sure of the version we are at)
+
+3) python `setup.py sdist bdist_wheel --universal`
+
+4) register project version (here for test PyPi):
+
+   twine register `dist/seekpath-X.X.X.tar.gz`
+
+   twine register `dist/seekpath-X.X.X-py2.py3-none-any.whl`
+
+5) upload the package
+
+   `twine upload dist/*`
+
+(to test: pip install seekpath)
