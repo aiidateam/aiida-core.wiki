@@ -48,9 +48,11 @@ Release steps
 
 12) Add a new entry to the news section of aiida.net referencing the new release.
 
-13) Send a new message on Facebook & Tweeter (AiiDA account) for the new release.
+13) Send a new message on Mailinglist, Facebook & Twitter (AiiDA account) for the new release.
 
-14) bump the version of the aiida metatpackage and release that on PYPI
+13) Update aiida_core_base docker image and aiida_core_docker_compose to use the new version
+
+14) bump the version of the aiida metapackage and release that on PYPI
 
 
 Update pip
