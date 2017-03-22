@@ -53,20 +53,20 @@ Release steps
 
 Update pip
 ----------
-1) clear the `build/`, `dist` and `aiida.egg-info/` folders
+1) clear the `build/`, `dist` folders if present
 
-2) git pull (possibly then checking out the tag to be sure of the version we are at)
+2) git fetch && git checkout vX.X.X
 
-3) python `setup.py sdist bdist_wheel --universal`
+3) python `setup.py sdist bdist_wheel`
 
 4) register project version (here for test PyPi):
 
    `twine register dist/aiida-X.X.X.tar.gz`
 
-   `twine register dist/aiida-X.X.X-py2.py3-none-any.whl`
+   `twine register dist/aiida-X.X.X-py2-none-any.whl`
 
 5) upload the package
 
    `twine upload dist/*`
 
-(to test: pip install seekpath)
+10) test (in fresh virtualenv): `pip install aiida-core`
