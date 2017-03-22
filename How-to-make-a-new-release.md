@@ -40,7 +40,7 @@ Release steps
 
 9) delete feature- and bugfix branches which are merged and not used anymore
 
-10) use twine (from PyPA) to upload the new version to the PYPI
+10) use twine (from PyPA) to upload the new version to the PYPI (see below)
 
 11) You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
 
