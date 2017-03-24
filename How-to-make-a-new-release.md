@@ -14,7 +14,7 @@ Release steps
 
 6) Document the migration procedure at the corresponding section of AiiDA documentation (Updating AiiDA from a previous version).
 
-7) Update the changelog file. And check the headers using 
+7) a)Update the changelog file. And check the headers using 
 
    ```bash
    # in private helper repo in helpers folder
@@ -22,7 +22,7 @@ Release steps
    # will remove headers and add encoding notice
    ./add_copyright_notice <aiida-core>
    ```
-
+   b) Update the source code version in aiida/__init__.py
 8) Merge the release branch into master & develop, tag the release.
    E.g.
 
