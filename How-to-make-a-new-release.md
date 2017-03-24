@@ -22,7 +22,9 @@ Release steps
    # will remove headers and add encoding notice
    ./add_copyright_notice <aiida-core>
    ```
-   b) Update the source code version in aiida/__init__.py
+   b) Update the source code version in aiida/__init__.py.
+   c) Mention the correct version/release at docs/source/conf.py
+
 8) Merge the release branch into master & develop, tag the release.
    E.g.
 
