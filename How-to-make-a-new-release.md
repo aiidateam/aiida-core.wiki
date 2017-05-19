@@ -51,8 +51,6 @@ Release steps
 
 11) You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
 
-11) for 0.8: retire aiida-epfl pages
-
 12) Add a new entry to the news section of aiida.net referencing the new release.
 
 13) Send a new message on Mailinglist, Facebook & Twitter (AiiDA account) for the new release.
@@ -61,6 +59,8 @@ Release steps
 
 14) bump the version of the aiida metapackage and release that on PYPI
 
+15) [OLD] for 0.8: retire aiida-epfl pages, or decide if we need to do something for plugins
+
 
 Update pip
 ----------
@@ -68,7 +68,7 @@ Update pip
 
 2) git fetch && git checkout vX.X.X
 
-3) python `setup.py sdist bdist_wheel`
+3) (in the virtualenv with recent pip, setuptools, ...): `python setup.py sdist bdist_wheel`
 
 4) register project version (here for test PyPi):
 
