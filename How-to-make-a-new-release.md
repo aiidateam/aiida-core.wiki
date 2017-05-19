@@ -32,7 +32,7 @@ Release steps
    
    d) Mention the correct version/release at `docs/source/conf.py`
 
-8) Merge the release branch into master & develop, tag the release.
+8) Merge the release branch into master and tag the release, that is to say tag the final merge commit of the release branch into the master branch.
    E.g.
 
    ```bash
@@ -47,6 +47,17 @@ Release steps
    for remote: git push --delete origin v0.7.0
    ```
 
+9) We now need to merge master back into develop, however, **do not do this directly through a pull request from master to develop**. This is because there is a branch protection on develop that prevents pull requests from branches which are not up to date (this would mean that you would first have to merge develop into master). Instead, create a new temporary branch from master, into which you merge develop and then create a pull request from this new branch back into develop. In the following example we assume that the remote pointing to the main repository is labeled `origin`, otherwise replace it with the appropriate label.
+
+    ```bash
+    git checkout origin/master
+    git checkout -b merge-vX.Y.Z-into-develop
+    git pull origin develop
+    git push origin merge-vX.Y.Z-into-develop
+    ```
+
+   After this, create a pull request from the newly created branch into develop.
+    
 9) delete feature- and bugfix branches which are merged and not used anymore
 
 10) use twine (from PyPA) to upload the new version to the PYPI (see below)
