@@ -70,7 +70,7 @@ Update pip
 
 3) (in the virtualenv with recent pip, setuptools, ...): `python setup.py sdist bdist_wheel`
 
-4) register project version (here for test PyPi):
+4) register project version (in case of doubt: use first test PyPi):
 
    `twine register dist/aiida-X.X.X.tar.gz`
 
