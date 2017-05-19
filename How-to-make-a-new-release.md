@@ -72,12 +72,34 @@ Update pip
 
 4) register project version (in case of doubt: use first test PyPi):
 
-   `twine register dist/aiida-X.X.X.tar.gz`
+   `twine register dist/aiida-core-X.X.X.tar.gz`
 
-   `twine register dist/aiida-X.X.X-py2-none-any.whl`
+   `twine register dist/aiida_core-X.X.X-py2-none-any.whl`
 
 5) upload the package
 
    `twine upload dist/*`
 
-10) test (in fresh virtualenv): `pip install aiida-core`
+6) test (in fresh virtualenv): `pip install aiida-core`
+
+7) checkout the AiiDA meta package (to  allow for `pip install aiida`): https://github.com/aiidateam/aiida-metapkg
+
+8) Update the version number in the `setup.py`; commit your changes 
+
+9) Push your changes
+
+10) clear the `build/`, `dist` folders if present
+
+11) (in the virtualenv with recent pip, setuptools, ...): `python setup.py sdist bdist_wheel`
+
+12) register project version (in case of doubt: use first test PyPi):
+
+   `twine register dist/aiida-X.X.X.tar.gz`
+
+   `twine register dist/aiida-X.X.X-py2-none-any.whl`
+
+13) upload the package
+
+   `twine upload dist/*`
+
+14) test (in fresh virtualenv): `pip install aiida`
