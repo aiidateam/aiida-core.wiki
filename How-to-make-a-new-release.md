@@ -2,7 +2,9 @@ Release steps
 -------------
 [They should be modified to conform to the new requirements]
 
-1) Create a release branch from develop named release-major.minor.patch[rcX]. Breaking backwards compatitbility requires changing the major version number, for pre-releases use rcX, where X is the number of the release candidate. Create a milestone on github with the same name.
+1) Create a release branch from develop named release-major.minor.patch[rcX]. Breaking backwards compatibility requires changing the major version number, for pre-releases use rcX, where X is the number of the release candidate. Create a milestone on github with the same name.
+
+1) Go in the github settings of the repository under the tab branches and activate protection for the newly created release branch (this makes sure that merges can happen only after the tests have passed).
 
 2) Decide which feature branches will be merged into the release branch and make sure all issues which should be fixed in the release are assigned to the release's milestone.
 
