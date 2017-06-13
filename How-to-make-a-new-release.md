@@ -70,10 +70,11 @@ Release steps
 
 13) Update aiida_core_base docker image and aiida_core_docker_compose to use the new version
 
-14) bump the version of the aiida metapackage and release that on PYPI
+14) bump the version of the aiida metapackage (`aiida-metapkg`) and release that on PYPI
 
 15) [OLD] for 0.8: retire aiida-epfl pages, or decide if we need to do something for plugins
 
+16) Update the repositories for docker (`aiida_core_base-docker`, `aiida-docker-compose`) tagging them properly both on GitHub and on DockerHub
 
 Update pip
 ----------
