@@ -64,7 +64,7 @@ Release steps
 
 14) bump the version of the aiida metapackage [aiida-metapkg](https://github.com/aiidateam/aiida-metapkg) and release that on PYPI (see below)
 
-16) Update the repositories for docker ([aiida_core_base-docker](https://github.com/aiidateam/aiida_core_base-docker), [aiida-docker-compose](https://github.com/aiidateam/aiida-docker-compose)) tagging them properly both on GitHub and on DockerHub
+16) Update the repositories for docker ([aiida_core_base-docker](https://github.com/aiidateam/aiida_core_base-docker), [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)) tagging them properly both on GitHub and on DockerHub
 
 11) You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
 
