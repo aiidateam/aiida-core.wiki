@@ -64,17 +64,16 @@ Release steps
 
 14) bump the version of the aiida metapackage (`aiida-metapkg`) and release that on PYPI (see below)
 
+16) Update the repositories for docker (`aiida_core_base-docker`, `aiida-docker-compose`) tagging them properly both on GitHub and on DockerHub
+
 11) You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
 
 12) Add a new entry to the news section of aiida.net referencing the new release.
 
 13) Send a new message on Mailinglist, Facebook & Twitter (AiiDA account) for the new release.
 
-13) Update aiida_core_base docker image and aiida_core_docker_compose to use the new version
-
 15) [OLD] for 0.8: retire aiida-epfl pages, or decide if we need to do something for plugins
 
-16) Update the repositories for docker (`aiida_core_base-docker`, `aiida-docker-compose`) tagging them properly both on GitHub and on DockerHub
 
 Update pip
 ----------
