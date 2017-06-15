@@ -90,7 +90,7 @@ Update pip
 
    `twine register dist/aiida_core-X.X.X-py2-none-any.whl`
 
-[Spyros: Registration of new versions seems to fail since it is no longer supported (at least by the CLI). It doesn't seem to be needed though.]
+[Spyros: Registration of new versions seems to fail since it is no longer supported (at least by the CLI). Moreover, it doesn't seem to be needed.]
 
 5) upload the package
 
@@ -113,6 +113,8 @@ Update pip
    `twine register dist/aiida-X.X.X.tar.gz`
 
    `twine register dist/aiida-X.X.X-py2-none-any.whl`
+
+[Spyros: Registration of new versions seems to fail since it is no longer supported (at least by the CLI). Moreover, it doesn't seem to be needed.]
 
 13) upload the package
 
