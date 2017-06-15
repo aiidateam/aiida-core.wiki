@@ -90,6 +90,8 @@ Update pip
 
    `twine register dist/aiida_core-X.X.X-py2-none-any.whl`
 
+[Spyros: Registration of new versions seems to fail since it is no longer supported (at least by the CLI). It doesn't seem to be needed though.]
+
 5) upload the package
 
    `twine upload dist/*`
