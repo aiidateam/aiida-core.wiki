@@ -12,6 +12,8 @@ Release steps
 
 4) Make sure documentation is up to date with all the new feature branches.
 
+4) Update the contributors list!!!
+
 5) Make sure that there are migration scripts that ensure the smooth transition of the AiiDA database & configuration files from the previous AiiDA version to the current one (the one that is released). Test each (migration) option manually and verify that the procedure finishes without problems.
 
 6) Document the migration procedure at the corresponding section of AiiDA documentation (Updating AiiDA from a previous version).
