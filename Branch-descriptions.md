@@ -2,9 +2,9 @@
 
 The main development branch.  Pull requests from forks/branches should be made into this branch which will be checked by Travis-CI as a condition of merging.
 
-### develop-workflows
+### workflows
 
-As the new workflows are still partially in development new features and documentation that need to be shared will be committed here.
+Updating workflows engine to use plumpy and apricotpy.  Currently Martin and Sebastiaan working on this.
 
 ### documentation
 
