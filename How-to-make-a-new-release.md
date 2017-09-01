@@ -25,10 +25,11 @@ Release steps
    b) Check the headers using 
 
    ```bash
-   # in private helper repo in helpers folder
-   ./clean_old_header <aiida_core> # on a clean branch
+   # These scripts are in the private `helpers_aiida` repository, in the `helpers` folder
+   # 
+   ./clean_old_headers.py <aiida_core_path> # on a clean branch
    # will remove headers and add encoding notice
-   ./add_copyright_notice <aiida-core>
+   ./add_copyright_notice.py <aiida-core_path>
    ```
    c) Update the source code version in `aiida/__init__.py`.
    
