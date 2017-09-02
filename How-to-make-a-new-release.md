@@ -1,138 +1,145 @@
-Creating a new release
-----------------------
+# Creating a new release
+The process of creating a new release roughly consists of six steps:
+1. Decide what kind of a release needs to be created. See below for further discussion on this point
+2. Create a release branch that contains all the bug fixes and features that are to be released
+3. Push the release branch to Github, protect it and apply final changes
+4. Tag the release, merge it back into master and develop, and delete the release branch
+5. Create a new build from the release and upload it to PyPi
+6. Update other dependent repositories to reference the new release
+
+The following sections will explain these steps in more detail.
+
+## Deciding the type of release
 First decide what kind of a release has to be created. The version number of any release adheres to the format `vM.m.p` where `M` is the major version number, `m` is the minor version number and `p` is the patch version. The type of release depends on the changes introduced in it.
 
 * Patch release: `v0.8.1` to `v0.8.2` only bug fixes
 * Minor release: `v0.8.1` to `v0.9.0` bug fixes and new features that maintain backwards compatibility
 * Major release: `v0.8.1` to `v1.0.0` bug fixes and new features that break backwards compatibility
 
-Creating a path release branch
-------------------------------
+In all the following examples, we assume that the latest release was `v0.8.1`.
 
+## Creating the release branch
+In the following section, we assume that the gitflow model has been used for development. This means that since the last release, new features and bug fixes will both have been merged into the `develop` branch through pull requests. In this case, the procedure for creating the release branch is different for the different types of releases. How to create the release branch will be described in detail below.
 
+### Patch release
+First, we create a new release branch, branching off from the latest release tag.
 
-Release steps
--------------
-[They should be modified to conform to the new requirements]
+    git checkout tags/v0.8.1 -b release_v0.8.2
 
-1) Create a release branch from develop named release-major.minor.patch[rcX]. Breaking backwards compatibility requires changing the major version number, for pre-releases use rcX, where X is the number of the release candidate. Create a milestone on github with the same name.
+Presumably, all the bug fixes that need to go in this patch release have been merged into the develop branch through pull requests. To cherry pick the associated commits into our new release branch we can make use of the `git am` command. This command allows to apply patch files, which are files that describe the changes to the repository as a result of a set of commits, to your branch. In addition, Github provides an easy way to get the patch file for a given pull request. For example, to get the patch file for pull request `624`, execute the following command
 
-1) Go in the github settings of the repository under the tab branches and activate protection for the newly created release branch (this makes sure that merges can happen only after the tests have passed).
+    curl https://patch-diff.githubusercontent.com/raw/aiidateam/aiida_core/pull/624.patch
 
-2) Decide which feature branches will be merged into the release branch and make sure all issues which should be fixed in the release are assigned to the release's milestone.
+We can pass this to `git am` by piping the result from `curl`
 
-3) Each feature branch needs to be brought into mergeable state (no conflicts with develop). Then the developer of each branch creates a pull request and once the PR is reviewed and passes tests it can be merged.
+    curl https://patch-diff.githubusercontent.com/raw/aiidateam/aiida_core/pull/624.patch | git am
 
-4) Make sure documentation is up to date with all the new feature branches.
+This will apply the changes introduced by pull request `624` to your current checked out branch and automatically create a new commit. Do this for all the pull requests that need to go in this patch release, making sure to start at the oldest pull requests and applying the most recent pull request last. This will minimize the chances of merge conflicts.
 
-4) Update the contributors list!!!
+### Major and minor version release
+For the major and minor version releases, we assume that all the changes in the current `develop` branch have to be included in the release. As such, to create the release branch, we can branch directly off of the develop branch. To do so, execute the following
 
-5) Make sure that there are migration scripts that ensure the smooth transition of the AiiDA database & configuration files from the previous AiiDA version to the current one (the one that is released). Test each (migration) option manually and verify that the procedure finishes without problems.
+    git fetch origin
+    git checkout origin/develop -b release_v0.9.0
 
-6) Document the migration procedure at the corresponding section of AiiDA documentation (Updating AiiDA from a previous version).
+If the current `develop` branch contains changes that for some reason cannot be included into the release branch a different approach of creating the release branch has to be taken. One option is to follow the approach outlined in the section of creating a patch release and use pull request patches to cherry-pick only certain pull requests to be included in the release.
 
-7) Update needed files:
+## Pushing the release branch to Github
+Once you have created the release branch locally with all the changes that need to be released, push the branch to Github
 
-   a) Update the changelog file. 
+    git push origin release_v0.9.0
 
-   b) Check the headers using 
+After that is done, it has to be protected from any untested merges. To do so, go in the Github `settings` tab of the repository and find the tab labeled `branches`. Select the release branch you just uploaded and check the check boxes that require any pull requests to pass the tests. Any final bug fixes or features have to be brought into a mergeable state by the developer and a pull request into the release branch has to be created. After the pull request is reviewed and the tests have passed, the pull request can be merged. After all features and bugs have been merged into 
+the release branch, check the items of the following list:
 
-   ```bash
-   # These scripts are in the private `helpers_aiida` repository, in the `helpers` folder
-   # 
-   ./clean_old_headers.py <aiida_core_path> # on a clean branch
-   # will remove headers and add encoding notice
-   ./add_copyright_notice.py <aiida-core_path>
-   ```
-   c) Update the source code version in `aiida/__init__.py`.
-   
-   d) Mention the correct version/release at `docs/source/conf.py`
-
-8) Merge the release branch into master and tag the release, that is to say tag the final merge commit of the release branch into the master branch.
-   E.g.
+* Include migration scripts for database and configuration files, include documentation and manually test the scripts
+* Check that the documentation is updated to reflect the changes
+* Run the following scripts on release branch to check the headers of all source code files. The scripts are in the `helpers` folder of the `helpers_aiida` repository
 
    ```bash
-   git tag v0.7.0
-   git push origin v0.7.0
+   python clean_old_headers.py <aiida_core_path> <release_branch_name>
+   python add_copyright_notice.py <aiida_core_path> <release_branch_name>
    ```
 
-   If you do a mistake, you can delete the local and remote tags using the following commands.
+* Update the list of contributors in the `AUTHORS.txt`
+* Update the changes in the `CHANGELOG.md`
+* Update the source code version in `aiida/__init__.py`
+* Update the version number in the documentation in `docs/source/conf.py`
 
-   ```bash
-   for local: git tag -d v0.7.0
-   for remote: git push --delete origin v0.7.0
-   ```
+Commit the changes and push it to the release branch. The release branch is now fully ready to be released.
 
-9) We now need to merge master back into develop, however, **do not do this directly through a pull request from master to develop**. This is because there is a branch protection on develop that prevents pull requests from branches which are not up to date (this would mean that you would first have to merge develop into master). Instead, create a new temporary branch from master, into which you merge develop and then create a pull request from this new branch back into develop. In the following example we assume that the remote pointing to the main repository is labeled `origin`, otherwise replace it with the appropriate label.
+## Merging back into master and tagging the release
+Now that the release branch is ready, we can merge it back into master and tag it. That is to say tag the final merge commit of the release branch into the master branch. Make sure you have the release branch checked out and that it is fully up to date. Then do the following
 
-    ```bash
+    git checkout master
+    git merge release_v0.9.0
+    git tag v0.9.0
+    git push --tags origin master
+
+If you accidentally tagged the wrong commit, you can delete the local and remote tags using the following commands.
+
+    git tag -d v0.9.0
+    git push --delete origin v0.9.0
+
+We now need to merge master back into develop, however, **do not do this directly through a pull request from master to develop**. This is because there is a branch protection on develop that prevents pull requests from branches which are not up to date (this would mean that you would first have to merge develop into master). Instead, create a new temporary branch from master, into which you merge develop and then create a pull request from this new branch back into develop. In the following example we assume that the remote pointing to the main repository is labeled `origin`, otherwise replace it with the appropriate label.
+
     git checkout origin/master
-    git checkout -b merge-vX.Y.Z-into-develop
+    git checkout -b merge-v0.9.0-into-develop
     git pull origin develop
-    git push origin merge-vX.Y.Z-into-develop
-    ```
+    git push origin merge-v0.9.0-into-develop
 
-   After this, create a pull request from the newly created branch into develop.
-    
-9) delete feature- and bugfix branches which are merged and not used anymore
+After this, create a pull request from the newly created branch into develop. When the pull request is merged delete the release and the merging branch
 
-10) use twine (from PyPA) to upload the new version to the PYPI (see below)
+    git push origin :release_v0.9.0
+    git push origin :merge-v0.9.0-into-develop
 
-14) bump the version of the aiida metapackage [aiida-metapkg](https://github.com/aiidateam/aiida-metapkg) and release that on PYPI (see below)
+With the release tag created, the new release can be built and uploaded to the package repository.
 
-16) Update the repositories for docker ([aiida_core_base-docker](https://github.com/aiidateam/aiida_core_base-docker), [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)) tagging them properly both on GitHub and on DockerHub
+## Building the release and uploading to PyPi
+To ensure we build from a clean repository, clone a new copy of the repository and checkout the latest release
 
-11) You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
+    git clone git@github.com:aiidateam/aiida_core release
+    cd release
+    git checkout tags/v0.9.0 -b v0.9.0
 
-12) Add a new entry to the news section of aiida.net referencing the new release.
+Create a new virtual environment to run the build in. For example if you have the `virtualenvwrapper`:
 
-13) Send a new message on Mailinglist, Facebook & Twitter (AiiDA account) for the new release.
+    mkvirtualenv aiida_release
 
-15) [OLD] for 0.8: retire aiida-epfl pages, or decide if we need to do something for plugins
+Create the build
 
+    python setup.py sdist bdist_wheel
 
-Update pip
-----------
-1) clear the `build/`, `dist` folders if present
+Make sure you have `twine` installed in your virtual environment and upload the build
 
-2) git fetch && git checkout vX.X.X
+    pip install twine
+    twine upload dist/*
 
-3) (in the virtualenv with recent pip, setuptools, ...): `python setup.py sdist bdist_wheel`
+Verify that the release build was successfully uploaded by installing it in a fresh virtual environment
 
-4) register project version (in case of doubt: use first test PyPi):
+    mkvirtualenv aiida_test_release
+    pip install aiida-core
 
-   `twine register dist/aiida-core-X.X.X.tar.gz`
+Now we have to update the `aiida-metapkg` repository to correctly reference the new version of `aiida_core`. Clone a fresh copy of the repository
 
-   `twine register dist/aiida_core-X.X.X-py2-none-any.whl`
+    git clone git@github.com:aiidateam/aiida-metapkg
 
-[Spyros: Registration of new versions seems to fail since it is no longer supported (at least by the CLI). Moreover, it doesn't seem to be needed.]
+Update the version numbers in `setup.py` and commit the changes. Now we repeat the same steps as just completed for `aiida_core` to create the build and upload it to PyPi. Again make sure that you use a fresh cloned copy of the repository and a fresh virtual environment to assure there are no old files lingering around.
 
-5) upload the package
+    mkvirtualenv aiida_metapkg_release
+    pip install twine
+    python setup.py sdist bdist_wheel
+    twine upload dist/*
 
-   `twine upload dist/*`
+Finally, to verify that everything worked, create a fresh virtual environment and test the installation.
 
-6) test (in fresh virtualenv): `pip install aiida-core`
+    mkvirtualenv aiida_metapkg
+    pip install aiida
 
-7) checkout the AiiDA meta package (to  allow for `pip install aiida`): https://github.com/aiidateam/aiida-metapkg
+The output should reference the new released version of AiiDA.
 
-8) Update the version number in the `setup.py`; commit your changes 
-
-9) Push your changes
-
-10) clear the `build/`, `dist` folders if present
-
-11) (in the virtualenv with recent pip, setuptools, ...): `python setup.py sdist bdist_wheel`
-
-12) register project version (in case of doubt: use first test PyPi):
-
-   `twine register dist/aiida-X.X.X.tar.gz`
-
-   `twine register dist/aiida-X.X.X-py2-none-any.whl`
-
-[Spyros: Registration of new versions seems to fail since it is no longer supported (at least by the CLI). Moreover, it doesn't seem to be needed.]
-
-13) upload the package
-
-   `twine upload dist/*`
-
-14) test (in fresh virtualenv): `pip install aiida`
+## Update other dependent repositories
+1. Update the repositories for docker ([aiida_core_base-docker](https://github.com/aiidateam/aiida_core_base-docker), [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)) tagging them properly both on GitHub and on DockerHub
+2. You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
+3. Add a new entry to the news section of aiida.net referencing the new release.
+4. Send a new message on Mailinglist, Facebook & Twitter (AiiDA account) for the new release.
