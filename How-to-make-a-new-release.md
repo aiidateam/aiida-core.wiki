@@ -1,3 +1,12 @@
+Creating a new release
+----------------------
+First decide what kind of a release has to be created. The version number of any release adheres to the format `vM.m.p` where `M` is the major version number, `m` is the minor version number and `p` is the patch version. If the new release only includes bug fixes, a patch release is required, upping
+
+Creating a path release branch
+------------------------------
+
+
+
 Release steps
 -------------
 [They should be modified to conform to the new requirements]
