@@ -57,8 +57,8 @@ the release branch, check the items of the following list:
 * Run the following scripts on release branch to check the headers of all source code files. The scripts are in the `helpers` folder of the `helpers_aiida` repository
 
    ```bash
-   python clean_old_headers.py <aiida_core_path> <release_branch_name>
-   python add_copyright_notice.py <aiida_core_path> <release_branch_name>
+   python clean_old_headers.py -b <release_branch_name> <aiida_core_path>
+   python add_copyright_notice.py -b <release_branch_name> <aiida_core_path>
    ```
 
 * Update the list of contributors in the `AUTHORS.txt`
