@@ -54,7 +54,7 @@ the release branch, check the items of the following list:
 
 * Include migration scripts for database and configuration files, include documentation and manually test the scripts
 * Check that the documentation is updated to reflect the changes
-* Run the following scripts on release branch to check the headers of all source code files. The scripts are in the `helpers` folder of the `helpers_aiida` repository
+* Run the following scripts on release branch to check the headers of all source code files. The scripts are in the `helpers` folder of the `aiida_helpers` repository
 
    ```bash
    python clean_old_headers.py -b <release_branch_name> <aiida_core_path>
