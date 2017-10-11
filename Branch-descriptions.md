@@ -1,3 +1,7 @@
+### master
+
+The stable code - for users.
+
 ### develop
 
 The main development branch.  Pull requests from forks/branches should be made into this branch which will be checked by Travis-CI as a condition of merging.
