@@ -23,9 +23,9 @@ When you want to contribute a feature or a bug fix to `aiida_core` follow this c
 
 * **develop**: the main development branch.  Pull requests from forks/branches should be made into this branch which will be checked by Travis-CI as a condition of merging.
 
-* **release_v0.10.0**: the next release will be v0.10.0 and should be released in the week of 16-20 October.
+* **release_v0.10.0**: the next release will be `v0.10.0` and should be released in the week of 16-20 October.
 
-* **release_v0.11.0**: the release branch for features and fixes that should not go into v0.10.0. Note that the version number is a temporary placeholder and can change in the future.
+* **release_v0.11.0**: the release branch for features and fixes that should not go into `v0.10.0`. Note that the version number is a temporary placeholder and can change in the future.
 
 * **workflows**: updating workflows engine to use plumpy and apricotpy.  Currently Martin and Sebastiaan working on this.
 
