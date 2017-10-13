@@ -4,17 +4,17 @@ When you want to contribute a feature or a bug fix to `aiida_core` follow this c
 2. Determine if it is a bug fix or a feature. Bug fixes should go into the next patch release and features in the next minor release. If you are not sure where to put it, choose the patch release. Example, if the current version is `v0.9.1`, bug fixes should go in the `release_v0.9.2` patch release branch and features go in the `release_v0.10.0` branch.
 3. Check out the correct release branch locally:
 ```
-git checkout release_vX.Y.Z
-git pull origin release_vX.Y.Z
+    git checkout release_vX.Y.Z
+    git pull origin release_vX.Y.Z
 ```
 4. Create a new issue branch. Be sure to follow the naming convention: the branch name starts with `issue` followed by the corresponding issue number `XXX` and a short descriptive name of the issue, all separated by underscores.
 ```
-git checkout -b issue_XXX_short_description_of_issue
+    git checkout -b issue_XXX_short_description_of_issue
 ```
 5. Add your changes and commit them to your issue branch.
 6. When all commits are in place, push your local branch to your fork
 ```
-git push fork issue_XXX_short_description_of_issue
+    git push fork issue_XXX_short_description_of_issue
 ```
 7. Create a pull request on GitHub from the branch in your fork to the correct release branch of `aiidateam/aiida_core`
 
