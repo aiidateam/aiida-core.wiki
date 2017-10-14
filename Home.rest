@@ -20,7 +20,7 @@ Branch naming
 ^^^^^^^^^^^^^
 In the public repository, in order to avoid to end up in a "messy" state with too many branches, the following rule should be followed: branch names (beside ``develop`` and ``master``) can either be:
 * ``release_vX.Y.Z`` (replace X,Y,Z) for branches used to prepare a release, or 
-* ``fix_XXX_HUMAN_READABLE_NAME`` for branches that work on a new feature/bugfix. Example: ``fix_318_verdi_work_list``. 
+* ``iss_XXX_HUMAN_READABLE_NAME`` for branches that work on a new feature/bugfix. Example: ``iss_318_verdi_work_list``. 
 
 This, in particular, means that before opening a new branch, you must open first an issue associated to it (and that you should work on a single feature at a time on a given branch).
 
