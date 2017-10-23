@@ -3,7 +3,7 @@ Some (non-obvious) things to check/to know when contributing to AiiDA
 
 * Make sure that the version numbers of all the dependencies in the ``setup_requirements.py`` file are updated with the specific version of the dependency that is known to work. The method to do this is explained in the section below.
 
-* If you change compulsory requirements, remember to also update the file in ``docs/requirements_for_rtd.txt`` that are used to compile the documentation on read the docs. This is needed to load and parse the documentation/docstrings. Note that this typically coincides with the ``requirements.txt``, without however the ``psycopg2`` requirement.
+* If you change any compulsory requirements in the previous step, the ``docs/requirements_for_rtd.txt``, which is used to compile the documentation on read the docs, also has to be updated. This is needed to load and parse the documentation/docstrings. To do this you can simply run the script `docs/update_req_for_rtd.py` in `aiida_core` and commit the changes.
 
 * If you add static files (anything that is not a python file/module), these will not be installed with ``pip``. To include them, add them in the ``MANIFEST.in`` file using the same syntax as the examples you find there (or look online for the docs).
 
