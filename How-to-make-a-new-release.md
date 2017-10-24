@@ -64,7 +64,6 @@ the release branch, check the items of the following list:
 * Update the list of contributors in the `AUTHORS.txt`
 * Update the changes in the `CHANGELOG.md`
 * Update the source code version in `aiida/__init__.py`
-* Update the version number in the documentation in `docs/source/conf.py`
 
 Commit the changes and push it to the release branch. The release branch is now fully ready to be released.
 
