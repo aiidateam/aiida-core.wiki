@@ -16,4 +16,57 @@ Examples:
 * an uncaught exception leads to abortion of a `verdi command`
 * executing a function / command leads to the wrong result (according to documentation)
 
-#### type/critical-blocking
+#### type/critical-blocking (suggested to be changed into priority/critical)
+
+This label should be attached to any issue that must be resolved before a release can be made . While typically this applies to bugs that could crash aiida during normal operation, it can apply to anything that makes aiida unusable (very slow commandline, incorrect / misleading documentation, ...)
+
+#### type/duplicate (suggested for removal, close duplicates instead?)
+
+This label indicates that the core problem of the issue is already recorded in another one. 
+
+#### type/enhancement [deprecated]
+
+A feature request that can be implemented by altering an existing feature.
+
+#### type/proposal [deprecated]
+
+A feature request that requires new functionality to be designed and developed.
+
+#### type/help wanted
+
+The current assignee requires help to solve this issue.
+
+#### type/important (suggested to be changed into priority/important)
+
+Labels an issue as more important than others? (Giovanni, please specify)
+
+#### type/invalid (suggested for removal, close invalid issues instead)
+
+It is unclear what this label is for.
+
+#### type/quality-of-life (suggested change into priority/quality-of-life)
+
+This means an issue is not critical to the usability, stability and correctness of `aiida_core`, yet it would help with development (better diagnostics, automated development tasks, etc)
+
+Example:
+* Better error messages during test fails (-> less time spent in the debugger)
+
+#### type/question
+
+This label is applied if the issue only contains questions about `aiida_core` which do not imply any changes to the code. The poster should be pointed to the mailing list, the question should be answered in both the mailing list as well as the issue.
+
+#### type/RequiresDiscussion
+
+For issues that require a team internal discussion about how to proceed on them.
+
+#### type/task (please clarify)
+
+Unclear, everything that is not a task is a question or a wontfix, no?
+
+#### type/trivial
+
+For issues that are very simple to solve and require next to no familiarization with the code.
+
+#### type/wontfix
+
+An issue upon which no further action will be taken (must have a reason in the issue comments).
