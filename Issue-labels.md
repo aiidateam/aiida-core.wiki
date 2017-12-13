@@ -20,7 +20,7 @@ Examples:
 
 This label should be attached to any issue that must be resolved before a release can be made . While typically this applies to bugs that could crash aiida during normal operation, it can apply to anything that makes aiida unusable (very slow commandline, incorrect / misleading documentation, ...)
 
-#### type/duplicate (suggested for removal, close duplicates instead?)
+#### type/duplicate (suggested: not a type?)
 
 This label indicates that the core problem of the issue is already recorded in another one. 
 
