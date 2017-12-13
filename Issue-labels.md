@@ -55,7 +55,7 @@ Example:
 
 This label is applied if the issue only contains questions about `aiida_core` which do not imply any changes to the code. The poster should be pointed to the mailing list, the question should be answered in both the mailing list as well as the issue.
 
-#### type/RequiresDiscussion
+#### type/RequiresDiscussion (suggested renaming to "requires discussion" as it is not a type per se)
 
 For issues that require a team internal discussion about how to proceed on them.
 
@@ -63,10 +63,23 @@ For issues that require a team internal discussion about how to proceed on them.
 
 Unclear, everything that is not a task is a question or a wontfix, no?
 
-#### type/trivial
+#### type/trivial (suggested: not a type, maybe rename to "good first issue"?)
 
 For issues that are very simple to solve and require next to no familiarization with the code.
 
 #### type/wontfix
 
 An issue upon which no further action will be taken (must have a reason in the issue comments).
+
+#### type/feature request (suggested new)
+
+A requested feature or enhancement of a feature. Something which is not critical to the core responsibilities of `aiida_core` but would improve usability or support new usecases.
+This label implies that it has not been decided wether this feature will be implemented.
+
+#### type/feature (suggested new)
+
+An accepted feature request. An issue with this label should ideally have a priority label and be assigned to a milestone.
+
+#### priority/nice to have (suggested new)
+
+A feature request that is granted but not prioritized
