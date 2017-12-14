@@ -48,7 +48,7 @@ Unclear, everything that is not a task is a question or a wontfix, no?
 A requested feature or enhancement of a feature. Something which is not critical to the core responsibilities of `aiida_core` but would improve usability or support new usecases.
 This label implies that it has not been decided wether this feature will be implemented.
 
-#### type/feature
+#### type/feature (suggested rename to type/accepted feature)
 
 An accepted feature request. An issue with this label should ideally have a priority label and be assigned to a milestone.
 
