@@ -27,8 +27,6 @@ A feature request that is granted but not prioritized
 
 ### type labels
 
-An explanation for each of them follows.
-
 #### type/bug
 
 This label is for issues that describe a bug in `aiida_core`. A bug is when a part of `aiida_core` behaves not according to documentation and / or common sense. Missing features are not bugs. Well documented but unintuitive behaviour is not a bug (intuition is subjective).
@@ -37,25 +35,13 @@ Examples:
 * an uncaught exception leads to abortion of a `verdi command`
 * executing a function / command leads to the wrong result (according to documentation)
 
-#### type/help wanted
-
-The current assignee requires help to solve this issue.
-
 #### type/question
 
 This label is applied if the issue only contains questions about `aiida_core` which do not imply any changes to the code. The poster should be pointed to the mailing list, the question should be answered in both the mailing list as well as the issue. Then, the issues should be closed.
 
-#### type/RequiresDiscussion (suggested renaming to "requires discussion" as it is not a type per se)
-
-For issues that require a team internal discussion about how to proceed on them.
-
 #### type/task
 
 Unclear, everything that is not a task is a question or a wontfix, no?
-
-#### type/trivial (suggested: not a type, maybe rename to "good first issue"?)
-
-For issues that are very simple to solve and require next to no familiarization with the code.
 
 #### type/feature request
 
@@ -65,6 +51,20 @@ This label implies that it has not been decided wether this feature will be impl
 #### type/feature
 
 An accepted feature request. An issue with this label should ideally have a priority label and be assigned to a milestone.
+
+### Additional labels (these might lose the `type/`prefix)
+
+#### type/trivial (suggested: not a type, maybe rename to "good first issue"?)
+
+For issues that are very simple to solve and require next to no familiarization with the code.
+
+#### type/help wanted
+
+The current assignee requires help to solve this issue.
+
+#### type/RequiresDiscussion (suggested renaming to "requires discussion" as it is not a type per se)
+
+For issues that require a team internal discussion about how to proceed on them.
 
 ### Labels to be used before closing an issue
 
