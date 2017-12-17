@@ -5,7 +5,8 @@
 ### First response
 
 #### Bugs
-1. **Try to reproduce the bug (NOT OPTIONAL)**, if it is not obvious how, ask the creator of the issue for steps to reproduce. A bug that multiple devs failed to reproduce repeatedly is likely caused by the reporter's environment.
+1. **Try to reproduce the bug (NOT OPTIONAL)**, if it is not obvious how, ask the creator of the issue for steps to reproduce.
+1. If you can not reproduce it, investigate whether it has already been solved in develop.
 2. Comment with whether you managed to reproduce or not (including the steps you took).
 3. Think about possible causes / solutions, mention everything in the comments, @mention everyone you think might know more.
 4. If possible give an estimate of the time / effort required or ask other devs (@mention).
@@ -54,6 +55,22 @@ Only assign **one** (1) developer. Unless you are already assigned and are plann
 
 ## Closing an issue
 
+Before closing an issue, a label should be attached explaining why, check your options [here](https://github.com/aiidateam/aiida_core/wiki/Issue-labels#labels-to-be-used-before-closing-an-issue). In most cases it will make sense to also **document your decision in a comment**!
+
 ### Bugs
 
-A bug should be closed by a pull request. Exceptions are when a bug can not be reproduced by multiple developers and the user reporting it fails to provide additional information. In this case it should be labelled  wontfix before closing.
+A bug should be closed by a pull request. Exceptions:
+* When a bug has already been fixed but forgotten to close.
+* When a bug can not be reproduced by multiple developers and the user reporting it fails to provide additional information. In this case it should be labelled `wontfix` before closing.
+
+### Feature requests
+
+An `accepted feature` should be closed by a pull request. Exceptions:
+* When a feature has already been implemented but forgotten to close.
+* When a feature has become obsolete due to changes in design.
+
+A `feature request` can also be closed after being marked `wontfix` if the whole team has decided that the feature should not be implemented in the forseeable future.
+
+### Questions
+
+A `question` should be closed once it is too outdated. No label is required, however a comment with the reason should be left.
