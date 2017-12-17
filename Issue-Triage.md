@@ -21,6 +21,8 @@
 
 #### Question
 1. Respond to the question, if you don't know the answer, make sure to @mention other devs who might know.
+2. Point out the mailing list (put an actual link).
+3. Consider re-posting the question and answer on the mailing list.
 
 ### Choosing labels
 
