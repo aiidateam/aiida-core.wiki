@@ -51,3 +51,9 @@ Attach other labels as you see fit, if it might be helpful at all for whoever mi
 Only assign **one** (1) developer. Unless you are already assigned and are planning to collaborate on the issue with other devs.
 
 @mention everyone else who might know more about the issue or be able to take it on.
+
+## Closing an issue
+
+### Bugs
+
+A bug should be closed by a pull request. Exceptions are when a bug can not be reproduced by multiple developers and the user reporting it fails to provide additional information. In this case it should be labelled  wontfix before closing.
