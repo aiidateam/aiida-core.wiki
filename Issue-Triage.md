@@ -5,7 +5,7 @@
 ### First response
 
 #### Bugs
-1. **Try to reproduce the bug (NOT OPTIONAL)**, if it is not obvious how, ask the creator of the issue for steps to reproduce.
+1. **Try to reproduce the bug (NOT OPTIONAL)**, if it is not obvious how, ask the creator of the issue for steps to reproduce. A bug that multiple devs failed to reproduce repeatedly is likely caused by the reporter's environment.
 2. Comment with whether you managed to reproduce or not (including the steps you took).
 3. Think about possible causes / solutions, mention everything in the comments, @mention everyone you think might know more.
 4. If possible give an estimate of the time / effort required or ask other devs (@mention).
