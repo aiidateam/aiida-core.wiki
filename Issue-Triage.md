@@ -8,7 +8,7 @@
 1. **Try to reproduce the bug (NOT OPTIONAL)**, if it is not obvious how, ask the creator of the issue for steps to reproduce.
 1. If you can not reproduce it, investigate whether it has already been solved in develop.
 2. Comment with whether you managed to reproduce or not (including the steps you took).
-3. Think about possible causes / solutions, mention everything in the comments, @mention everyone you think might know more.
+3. Think about possible causes / solutions / tests, mention everything in the comments, @mention everyone you think might know more.
 4. If possible give an estimate of the time / effort required or ask other devs (@mention).
 5. If you know how to solve it and it is easy, assign it to yourself and solve it!
 6. Add labels (see next section)
