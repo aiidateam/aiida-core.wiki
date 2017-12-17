@@ -6,7 +6,7 @@ An issue can have one or multiple topic/* labels. They describe which part of `a
 
 ### Priority labels
 
-#### priority/critical
+#### priority/critical-blocking
 
 This label should be attached to any issue that must be resolved before a release can be made. While typically this applies to bugs that could crash aiida during normal operation, it can apply to anything that makes aiida unusable (very slow commandline, incorrect / misleading documentation, ...)
 
@@ -48,21 +48,21 @@ Unclear, everything that is not a task is a question or a wontfix, no?
 A requested feature or enhancement of a feature. Something which is not critical to the core responsibilities of `aiida_core` but would improve usability or support new usecases.
 This label implies that it has not been decided wether this feature will be implemented.
 
-#### type/feature (suggested rename to type/accepted feature)
+#### type/accepted feature
 
 An accepted feature request. An issue with this label should ideally have a priority label and be assigned to a milestone.
 
-### Additional labels (these might lose the `type/`prefix)
+### Additional label
 
-#### type/trivial (suggested: not a type, maybe rename to "good first issue"?)
+#### good first issue
 
 For issues that are very simple to solve and require next to no familiarization with the code.
 
-#### type/help wanted
+#### help wanted
 
 The current assignee requires help to solve this issue.
 
-#### type/RequiresDiscussion (suggested renaming to "requires discussion" as it is not a type per se)
+#### requires discussion
 
 For issues that require a team internal discussion about how to proceed on them.
 
