@@ -3,11 +3,22 @@ The process of creating a new release roughly consists of six steps:
 1. Decide what kind of a release needs to be created. See below for further discussion on this point
 2. Create a release branch that contains all the bug fixes and features that are to be released
 3. Push the release branch to Github, protect it and apply final changes
-4. Tag the release, merge it back into master and develop, and delete the release branch
-5. Create a new build from the release and upload it to PyPi
-6. Update other dependent repositories to reference the new release
+4. Merge release branch into master, tag the merge commit and delete the release branch
+5. Merge master back into develop
+6. Create a new build from the release and upload it to PyPi
+7. Update other dependent repositories to reference the new release
 
-The following sections will explain these steps in more detail.
+The following sections will explain these steps in more detail. In all examples we will assume the following naming conventions for the remotes:
+
+* `origin`: the main remote pointing to `aiidateam/aiida_core`
+* `fork`: the personal fork pointing to for example `sphuber/aiida_core`
+
+To check your configuration locally call the following command:
+
+    git remote -v
+
+The first column shows the remote labels on your local repository. If they differ from the definition given above, make sure to always replace the correct name in all the examples you find below. 
+
 
 ## Deciding the type of release
 First decide what kind of a release has to be created. The version number of any release adheres to the format `vM.m.p` where `M` is the major version number, `m` is the minor version number and `p` is the patch version. The type of release depends on the changes introduced in it.
@@ -68,11 +79,22 @@ the release branch, check the items of the following list:
 Commit the changes and push it to the release branch. The release branch is now fully ready to be released.
 
 ## Merging back into master and tagging the release
-Now that the release branch is ready, we can merge it back into master and tag it. That is to say tag the final merge commit of the release branch into the master branch. Make sure you have the release branch checked out and that it is fully up to date. Then do the following
+Now that the release branch is ready, we can merge it back into master and tag it. That is to say tag the final merge commit of the release branch into the master branch. Since the master branch is probably protected from direct updates, we have to go through a pull request. One way to do this is the following. Make sure you have the master and release branch checked out locally and that they are both fully up to date:
 
+    git checkout release_v0.9.0
+    git pull origin release_v0.9.0
     git checkout master
+    git pull origin master
+
+Then while on the master branch, merge the release branch and push it to your forked repository:
+
     git merge release_v0.9.0
-    git tag v0.9.0
+    git push fork master
+
+Now go to Github and create a pull request from `fork:master` into `origin:master` named `Release version v0.9.0`. After that is approved and merged pull the merge commit to your local master branch, tag it and push it to the remote:
+
+    git pull origin master
+    git tag -a v0.9.0
     git push --tags origin master
 
 If you accidentally tagged the wrong commit, you can delete the local and remote tags using the following commands.
@@ -82,15 +104,15 @@ If you accidentally tagged the wrong commit, you can delete the local and remote
 
 We now need to merge master back into develop, however, **do not do this directly through a pull request from master to develop**. This is because there is a branch protection on develop that prevents pull requests from branches which are not up to date (this would mean that you would first have to merge develop into master). Instead, create a new temporary branch from master, into which you merge develop and then create a pull request from this new branch back into develop. In the following example we assume that the remote pointing to the main repository is labeled `origin`, otherwise replace it with the appropriate label.
 
-    git checkout origin/master
-    git checkout -b merge-v0.9.0-into-develop
+    git checkout master
+    git checkout -b merge_v0.9.0_into_develop
     git pull origin develop
-    git push origin merge-v0.9.0-into-develop
+    git push origin merge_v0.9.0_into_develop
 
-After this, create a pull request from the newly created branch into develop. When the pull request is merged delete the release and the merging branch
+After this, create a pull request from the newly created branch into develop. When the pull request is merged delete the release and the merging branch. Note that you may have to remove the branch protection from the release branch first on Github.
 
     git push origin :release_v0.9.0
-    git push origin :merge-v0.9.0-into-develop
+    git push origin :merge_v0.9.0_into_develop
 
 With the release tag created, the new release can be built and uploaded to the package repository.
 
@@ -123,7 +145,7 @@ Now we have to update the `aiida-metapkg` repository to correctly reference the 
 
     git clone git@github.com:aiidateam/aiida-metapkg
 
-Update the version numbers in `setup.py` and commit the changes. Now we repeat the same steps as just completed for `aiida_core` to create the build and upload it to PyPi. Again make sure that you use a fresh cloned copy of the repository and a fresh virtual environment to assure there are no old files lingering around.
+Update the version numbers in `setup.json` and commit the changes. Now we repeat the same steps as just completed for `aiida_core` to create the build and upload it to PyPi. Again make sure that you use a fresh cloned copy of the repository and a fresh virtual environment to assure there are no old files lingering around.
 
     mkvirtualenv aiida_metapkg_release
     pip install twine
