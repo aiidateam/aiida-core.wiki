@@ -1,24 +1,20 @@
 # Creating a new release
-The process of creating a new release roughly consists of six steps:
-1. Decide what kind of a release needs to be created. See below for further discussion on this point
-2. Create a release branch that contains all the bug fixes and features that are to be released
-3. Push the release branch to Github, protect it and apply final changes
-4. Merge release branch into master, tag the merge commit and delete the release branch
-5. Merge master back into develop
-6. Create a new build from the release and upload it to PyPi
-7. Update other dependent repositories to reference the new release
 
-The following sections will explain these steps in more detail. In all examples we will assume the following naming conventions for the remotes:
+Creating a new release consists of the following steps:
+1. Decide type of release: major / minor / patch
+1. Create release branch containing all changes to be released
+1. Push release branch to Github, protect it and apply final changes
+1. Merge release branch into master, tag merge commit and delete release branch
+1. Merge master back into develop
+1. Create new build from the release and upload it to PyPi
+1. Update other dependent repositories to reference new release
 
-* `origin`: the main remote pointing to `aiidateam/aiida_core`
-* `fork`: the personal fork pointing to for example `sphuber/aiida_core`
+The following sections provide more detail. We assume the following naming conventions for remotes:
 
-To check your configuration locally call the following command:
+* `origin`: remote pointing to `aiidateam/aiida_core`
+* `fork`: remote pointing to personal fork, e.g. `sphuber/aiida_core`
 
-    git remote -v
-
-The first column shows the remote labels on your local repository. If they differ from the definition given above, make sure to always replace the correct name in all the examples you find below. 
-
+Check how your remotes are configured with `git remote -v`
 
 ## Deciding the type of release
 First decide what kind of a release has to be created. The version number of any release adheres to the format `vM.m.p` where `M` is the major version number, `m` is the minor version number and `p` is the patch version. The type of release depends on the changes introduced in it.
