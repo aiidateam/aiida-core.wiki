@@ -1,39 +1,43 @@
 # Creating a new release
 
 Creating a new release consists of the following steps:
-1. Decide type of release: major / minor / patch
-1. Create release branch containing all changes to be released
+1. Prepare release branch
 1. Push release branch to Github, protect it and apply final changes
 1. Merge release branch into master, tag merge commit and delete release branch
 1. Merge master back into develop
 1. Create new build from the release and upload it to PyPi
 1. Update other dependent repositories to reference new release
 
-The following sections provide more detail. We assume the following naming conventions for remotes:
+The following sections provide more detail. 
+
+In the following, we assume that the latest release was `v0.8.1`.
+Furthermore, we assume the following naming conventions for remotes:
 
 * `origin`: remote pointing to `aiidateam/aiida_core`
 * `fork`: remote pointing to personal fork, e.g. `sphuber/aiida_core`
 
 Check how your remotes are configured with `git remote -v`
 
-## Deciding the type of release
-First decide what kind of a release has to be created. The version number of any release adheres to the format `vM.m.p` where `M` is the major version number, `m` is the minor version number and `p` is the patch version. The type of release depends on the changes introduced in it.
+## Preparing the release branch
 
-* Patch release: `v0.8.1` to `v0.8.2` only bug fixes
-* Minor release: `v0.8.1` to `v0.9.0` bug fixes and new features that maintain backwards compatibility
-* Major release: `v0.8.1` to `v1.0.0` bug fixes and new features that break backwards compatibility
+### Deciding the type of release
+We use [semantic versioning](https://semver.org/), i.e. version labels have the form `v<major>.<minor>.<patch>`
 
-In all the following examples, we assume that the latest release was `v0.8.1`.
+* Patch release: `v0.8.1` to `v0.8.2`, only bug fixes
+* Minor release: `v0.8.1` to `v0.9.0`, bug fixes and new features that maintain backwards compatibility
+* Major release: `v0.8.1` to `v1.0.0`, bug fixes and new features that break backwards compatibility
 
-## Creating the release branch
-In the following section, we assume that the gitflow model has been used for development. This means that since the last release, new features and bug fixes will both have been merged into the `develop` branch through pull requests. In this case, the procedure for creating the release branch is different for the different types of releases. How to create the release branch will be described in detail below.
+### Creating the release branch
+We use the [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) branching model.
 
-### Patch release
-First, we create a new release branch, branching off from the latest release tag.
+In short: since the last release, new features and bug fixes will have been merged into the `develop` branch through pull requests.
+
+#### Patch release
+Branch off the new release branch from the latest release tag.
 
     git checkout tags/v0.8.1 -b release_v0.8.2
 
-Presumably, all the bug fixes that need to go in this patch release have been merged into the develop branch through pull requests. To cherry pick the associated commits into our new release branch we can make use of the `git am` command. This command allows to apply patch files, which are files that describe the changes to the repository as a result of a set of commits, to your branch. In addition, Github provides an easy way to get the patch file for a given pull request. For example, to get the patch file for pull request `624`, execute the following command
+If `develop` holds bug fixes that need to go in this patch release, we need to cherry pick the commits of the corresponding pull requests using `git am`. This command allows to apply patch files, which are files that describe the changes to the repository as a result of a set of commits, to your branch. In addition, Github provides an easy way to get the patch file for a given pull request. For example, to get the patch file for pull request `624`, execute the following command
 
     curl https://patch-diff.githubusercontent.com/raw/aiidateam/aiida_core/pull/624.patch
 
@@ -43,13 +47,13 @@ We can pass this to `git am` by piping the result from `curl`
 
 This will apply the changes introduced by pull request `624` to your current checked out branch and automatically create a new commit. Do this for all the pull requests that need to go in this patch release, making sure to start at the oldest pull requests and applying the most recent pull request last. This will minimize the chances of merge conflicts.
 
-### Major and minor version release
-For the major and minor version releases, we assume that all the changes in the current `develop` branch have to be included in the release. As such, to create the release branch, we can branch directly off of the develop branch. To do so, execute the following
+#### Major or minor release
+For major and minor releases, we assume that all the changes in the current `develop` branch have to be included in the release. As such, branch off the new release branch directly from `develop`:
 
-    git fetch origin
+    git fetch origin  # just making sure we are up to date
     git checkout origin/develop -b release_v0.9.0
 
-If the current `develop` branch contains changes that for some reason cannot be included into the release branch a different approach of creating the release branch has to be taken. One option is to follow the approach outlined in the section of creating a patch release and use pull request patches to cherry-pick only certain pull requests to be included in the release.
+If `develop` contains changes that cannot be included in the release, you'll need to take a different approach. One option is to follow the approach outlined above for the patch release, i.e. cherry-picking individual pull requests.
 
 ## Pushing the release branch to Github
 Once you have created the release branch locally with all the changes that need to be released, push the branch to Github
