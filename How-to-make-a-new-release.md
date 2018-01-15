@@ -37,15 +37,17 @@ Branch off the new release branch from the latest release tag.
 
     git checkout tags/v0.8.1 -b release_v0.8.2
 
-If `develop` holds bug fixes that need to go in this patch release, we need to cherry pick the commits of the corresponding pull requests using `git am`. This command allows to apply patch files, which are files that describe the changes to the repository as a result of a set of commits, to your branch. In addition, Github provides an easy way to get the patch file for a given pull request. For example, to get the patch file for pull request `624`, execute the following command
+If `develop` holds bug fixes that need to go in this patch release, we need to cherry pick the corresponding pull requests and apply them to the release branch.
 
-    curl https://patch-diff.githubusercontent.com/raw/aiidateam/aiida_core/pull/624.patch
+A patch file describes the changes to the repository as a result of a set of commits. For each pull request, Github provides a URL to download the corresponding patch file, e.g. for pull request 624:
 
-We can pass this to `git am` by piping the result from `curl`
+    https://patch-diff.githubusercontent.com/raw/aiidateam/aiida_core/pull/624.patch
+
+Piping the patch file to `git am`:
 
     curl https://patch-diff.githubusercontent.com/raw/aiidateam/aiida_core/pull/624.patch | git am
 
-This will apply the changes introduced by pull request `624` to your current checked out branch and automatically create a new commit. Do this for all the pull requests that need to go in this patch release, making sure to start at the oldest pull requests and applying the most recent pull request last. This will minimize the chances of merge conflicts.
+applies the changes introduced by pull request `624` to our current checked out branch and automatically creates a new commit. Do this for all the pull requests that need to go in this patch release. Make sure to start at the oldest pull requests and applying the most recent pull request last in order to minimize the chances of merge conflicts.
 
 #### Major or minor release
 For major and minor releases, we assume that all the changes in the current `develop` branch have to be included in the release. As such, branch off the new release branch directly from `develop`:
