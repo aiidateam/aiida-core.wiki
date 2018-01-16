@@ -62,20 +62,34 @@ Once you have created the release branch locally with all the changes that need 
 
     git push origin release_v0.9.0
 
-After that is done, it has to be protected from any untested merges. To do so, go in the Github `settings` tab of the repository and find the tab labeled `branches`. Select the release branch you just uploaded and check the check boxes that require any pull requests to pass the tests. Any final bug fixes or features have to be brought into a mergeable state by the developer and a pull request into the release branch has to be created. After the pull request is reviewed and the tests have passed, the pull request can be merged. After all features and bugs have been merged into 
-the release branch, check the items of the following list:
+After that is done, it has to be protected from any untested merges. To do so, go in the Github `settings` tab of the repository and find the tab labeled `branches`. Select the release branch you just uploaded and check the check boxes that require any pull requests to pass the tests. Any final bug fixes or features have to be brought into a mergeable state by the developer and a pull request into the release branch has to be created. After the pull request is reviewed and the tests have passed, the pull request can be merged.
+
+## Finalizing the release branch
+After all features and bugs have been merged into the release branch, check the items of the following list and make sure they have all been done:
 
 * Include migration scripts for database and configuration files, include documentation and manually test the scripts
 * Check that the documentation is updated to reflect the changes
-* Run the following scripts on release branch to check the headers of all source code files. The scripts are in the `helpers` folder of the `aiida_helpers` repository
+* Update the list of contributors in the `AUTHORS.txt` (for detailed instructions see [here]())
+* Update the changes in the `CHANGELOG.md` (for detailed instructions see [here]())
 
-   ```bash
-   python clean_old_headers.py -b <release_branch_name> <aiida_core_path>
-   python add_copyright_notice.py -b <release_branch_name> <aiida_core_path>
-   ```
+## Final commit
+When the release branch is fully ready, we just need to run some helper scripts, up the version number and save those changes in the final version bump commit. Check out the release branch in your repository and make sure you have loaded a virtual environment with python 2.7. Then execute the following steps:
 
-* Update the list of contributors in the `AUTHORS.txt`
-* Update the changes in the `CHANGELOG.md`
+* Clone the `aiida_helpers` repository from the `aiidateam` Github account.
+
+    ```
+    git clone git@github.com:aiidateam/aiida_helpers
+    ```
+
+* Run the following scripts from the `helpers` folder of the `aiida_helpers` repository
+
+    ```
+    python clean_old_headers.py -b <release_branch_name> <aiida_core_path>
+    python add_copyright_notice.py -b <release_branch_name> <aiida_core_path>
+    ```
+
+  where `<release_branch_name>` is the name 
+
 * Update the source code version in `aiida/__init__.py`
 
 Commit the changes and push it to the release branch. The release branch is now fully ready to be released.
