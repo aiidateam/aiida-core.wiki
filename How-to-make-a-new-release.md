@@ -110,7 +110,7 @@ Then while on the master branch, merge the release branch and push it to your fo
 Now go to Github and create a pull request from `fork:master` into `origin:master` named `Release version v0.9.0`. After that is approved and merged pull the merge commit to your local master branch, tag it and push it to the remote:
 
     git pull origin master
-    git tag -a v0.9.0
+    git tag -a v0.9.0 -m 'v0.9.0'
     git push --tags origin master
 
 If you accidentally tagged the wrong commit, you can delete the local and remote tags using the following commands.
