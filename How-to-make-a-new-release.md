@@ -3,8 +3,7 @@
 Creating a new release consists of the following steps:
 1. [Prepare release branch](#preparing-the-release-branch)
 1. [Final updates and checks](#final-updates-and-checks)
-1. [Merge release branch into master](#merge-release-branch-into-master)
-1. [Merge master back into develop](#merge-master-back-into-develop)
+1. [Merge](#merging)
 1. [Create PyPI build](#create-pypi-build)
 1. [Update dependent repositories](#update-dependent-repositories)
 
@@ -100,8 +99,10 @@ Check out the release branch in your repository and make sure you have loaded a 
 
 Finally, update the source code version in `aiida/__init__.py` by hand. Commit and push -- your branch is now ready to be released!
 
-## Merge release branch into master
-Now that the release branch is ready, we can merge it back into master and tag it. That is to say tag the final merge commit of the release branch into the master branch. Since the master branch is probably protected from direct updates, we have to go through a pull request. One way to do this is the following. Make sure you have the master and release branch checked out locally and that they are both fully up to date:
+## Merging
+
+### Merge release branch into master
+Now that the release branch is ready, merge it back into master via a pull request. Make sure you have the master and release branch checked out locally and that they are both fully up to date:
 
     git checkout release_v0.9.0
     git pull origin release_v0.9.0
@@ -113,7 +114,9 @@ Then while on the master branch, merge the release branch and push it to your fo
     git merge release_v0.9.0
     git push fork master
 
-Now go to Github and create a pull request from `fork:master` into `origin:master` named `Release version v0.9.0`. After that is approved and merged pull the merge commit to your local master branch, tag it and push it to the remote:
+Now go to Github and create a pull request from `fork:master` into `origin:master` named `Release version v0.9.0`. 
+
+After the pull request has been approved, we pull the merge commit to your local master branch, tag the final merge commit and push it to the remote:
 
     git pull origin master
     git tag -a v0.9.0 -m 'v0.9.0'
@@ -124,6 +127,7 @@ If you accidentally tagged the wrong commit, you can delete the local and remote
     git tag -d v0.9.0
     git push --delete origin v0.9.0
 
+### Merge master back into develop
 We now need to merge master back into develop, however, **do not do this directly through a pull request from master to develop**. This is because there is a branch protection on develop that prevents pull requests from branches which are not up to date (this would mean that you would first have to merge develop into master). Instead, create a new temporary branch from master, into which you merge develop and then create a pull request from this new branch back into develop. In the following example we assume that the remote pointing to the main repository is labeled `origin`, otherwise replace it with the appropriate label.
 
     git checkout master
