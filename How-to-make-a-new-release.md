@@ -72,7 +72,9 @@ Check pull requests merged into the release branch (filter by `is:pr base:releas
 
 #### Minor/major release
 Check pull requests merged into `develop`, since the release branch of the last *minor* (not bugfix) release was branched off:
-  1. Find out, when last release was branched off: `git show --summary `git merge-base release_v0.8.0 develop`
+  1. Find out, when last release was branched off  
+     ``git show --summary `git merge-base release_v0.8.0 develop` ``  
+     or, if that doesn't work: `git show v0.8.0`
   1. Use date to filter pull requests: `is:pr merged:>2017-10-18 base:develop`
 
 If a pull request introduces or changes functionality, it should be documented.
