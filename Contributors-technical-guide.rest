@@ -30,22 +30,24 @@ Start writing your contribution
 4. Commit often your changes (and if you want, push them to your github fork). 
 
 5. How to include back the work in the ``develop`` branch into your branch:
+   
    a. If you are working in a public branch, with someone else, or on a big new feature, often merge back the official ``develop`` branch into your branch, to be always up-to-date with the most recent developments in AiiDA (this will make it much easier later, to avoid conflicts): ``git pull upstream develop``. (If you know what it means, and you are the only one working on the branch, you can rebase instead of merging.)
 
    b. If instead you just want to add 1 or 2 commits that are a bug fix, and need potentially to be included in a bug fix release: (not that this applies only if you have done your changes in a branch on which nobody else is working!). It is better to rebase your work on the most recent state of develop, to avoid to have a merge commit (this is very important if then you PR needs to be cherry-picked to be brought back to some old bugfix release). In this case, you can do the following:
 
       - go to the branch in which you are working
-      - `git fetch upstream` (assuming you have configured a git remote called `upstream` pointing to the main repository of the `aiidateam` user)
-      - git rebase upstream/develop (assuming you want to rebase on the `develop` branch)
-      - git push --force (this will overwrite the commits and replace them with the rebased ones)
+      - ``git fetch upstream`` (assuming you have configured a git remote called ``upstream`` pointing to the main repository of the ``aiidateam`` user)
+      - ``git rebase upstream/develop`` (assuming you want to rebase on the `develop` branch)
+      - ``git push --force`` (this will overwrite the commits and replace them with the rebased ones)
 
       Note: rebase means you want to completely replace the current commits with new ones, applied on the tip of the `develop` branch (so the commits with the old hash, before rebasing, will disappear and you will have new commits with new hashes, but if there are no conficts, with same changes and commit logs).
 
-## In case of conflicts
-- `git status` to check the conficts
-- Resolve them as usual
-- `git add` the files you fixed
-- `git rebase --continue` to continue with the next commit in line in the rebasing operation
+      **In case of conflicts during rebase**:
+
+      - ``git status`` to check the conficts
+      - Resolve them as usual
+      - ``git add`` the files you fixed
+      - ``git rebase --continue`` to continue with the next commit in line in the rebasing operation
 
 
 
