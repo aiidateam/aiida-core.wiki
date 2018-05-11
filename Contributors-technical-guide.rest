@@ -45,7 +45,7 @@ Start writing your contribution
       **In case of conflicts during rebase**:
 
       - ``git status`` to check the conficts
-      - Resolve them as usual
+      - Resolve them as usual (see below on the "How to merge" section)
       - ``git add`` the files you fixed
       - ``git rebase --continue`` to continue with the next commit in line in the rebasing operation
 
