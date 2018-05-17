@@ -67,6 +67,14 @@ From this point onwards, any further bug fixes or features for the release need 
 ### Updating changelog and authors
 Go through the pull requests and updating the `CHANGELOG.md` file with all significant changes made.
 
+Read the following notes below; however, rather than doing it by hand from the web interface,
+use the script in the private `aiida_helpers` repository, script `API_clients/github_pr_for_release.py`.
+To use it, open it, read the header, change the few variables at the top of the file, and then run it.
+It will already produce at the bottom a MarkDown-formatted. list of issues with links etc, where
+the content is the title and body of the PR.
+
+(Of course, you still need to go through it, clean it up, etc., but most of the work is done automatically).
+
 #### Bugfix release
 Check pull requests merged into the release branch (filter by `is:pr base:release_v0.8.2`)
 
@@ -76,6 +84,8 @@ Check pull requests merged into `develop`, since the release branch of the last 
      ``git show --summary `git merge-base release_v0.8.0 develop` ``  
      or, if that doesn't work: `git show v0.8.0`
   1. Use date to filter pull requests: `is:pr merged:>2017-10-18 base:develop`
+
+NOTE: the above filter on `base:` is not fully correct:  it will not show PRs that merged in a branch during the PR, and for which that branch was merged later into `develop`. Rather, use the script inside the `aiida_helpers` repository, described a few lines above.
 
 If a pull request introduces or changes functionality, it should be documented.
 If documentation is missing, ask the author of the pull request to provide it.
