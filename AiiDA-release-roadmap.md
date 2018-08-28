@@ -1,3 +1,5 @@
+**Please note:** This is a working draft and subject to change.
+
 ## Roadmap
 
 Dates to be added at the next developer meeting on 18.9.2018.
