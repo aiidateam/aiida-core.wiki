@@ -106,9 +106,11 @@ Check out the release branch in your repository and make sure you have loaded a 
     git clone git@github.com:aiidateam/aiida_helpers
     python aiida_helpers/helpers/clean_old_headers.py -b <release_branch_name> <aiida_core_path>
     python aiida_helpers/helpers/add_copyright_notice.py -b <release_branch_name> <aiida_core_path>
-    ```
 
-Finally, update the source code version in `aiida/__init__.py` by hand. Commit and push -- your branch is now ready to be released!
+**Note:** If no new files were added, it is possible that these scripts do not result in any code changes.
+
+Finally, update the source code version in `aiida/__init__.py` by hand. 
+Commit and push -- your branch is now ready to be released!
 
 ## Merging
 
