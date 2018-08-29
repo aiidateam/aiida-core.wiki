@@ -32,6 +32,8 @@ Branch off the new release branch from the latest release tag.
 
     git checkout tags/v0.8.1 -b release_v0.8.2
 
+**Note:** Usually, this branch will already exist and you can skip this step!
+
 If `develop` holds bug fixes that need to go in this patch release, we need to cherry pick the corresponding pull requests and apply them to the release branch.
 
 A patch file describes the changes to the repository as a result of a set of commits. For each pull request, Github provides a URL to download the corresponding patch file, e.g. for pull request 624:
