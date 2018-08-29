@@ -67,15 +67,12 @@ From this point onwards, any further bug fixes or features for the release need 
 ## Final updates and checks
 
 ### Updating changelog and authors
+
 Go through the pull requests and updating the `CHANGELOG.md` file with all significant changes made.
 
-Read the following notes below; however, rather than doing it by hand from the web interface,
-use the script in the private `aiida_helpers` repository, script `API_clients/github_pr_for_release.py`.
-To use it, open it, read the header, change the few variables at the top of the file, and then run it.
-It will already produce at the bottom a MarkDown-formatted. list of issues with links etc, where
-the content is the title and body of the PR.
-
-(Of course, you still need to go through it, clean it up, etc., but most of the work is done automatically).
+**Note:** Save yourself some work by using the script `API_clients/github_pr_for_release.py` from the private [`aiida_helpers`](https://github.com/aiidateam/aiida_helpers) repository.
+Open the script, read the header, change the few variables at the top of the file, and then run it in order to produce a MarkDown-formatted list of issues with links etc, where the content is the title and body of the PR.
+All that remains is to go through the list and clean it up.
 
 #### Bugfix release
 Check pull requests merged into the release branch (filter by `is:pr base:release_v0.8.2`)
