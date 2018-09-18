@@ -2,7 +2,7 @@
 
 ## Roadmap
 
-Dates to be added at the next developer meeting on 18.9.2018.
+Dates to be added at the next developer meeting on 25.9.2018.
 
  * v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Potentially renaming ‘verdi workflow’ to something less visible (verdi legacyworkflows); at the least adding deprecation warnings for outdated workflow commands
