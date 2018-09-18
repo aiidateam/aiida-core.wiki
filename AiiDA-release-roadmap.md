@@ -5,7 +5,7 @@
 Dates to be added at the next developer meeting on 25.9.2018.
 
  * v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
-   * Potentially renaming ‘verdi workflow’ to something less visible (verdi legacyworkflows); at the least adding deprecation warnings for outdated workflow commands
+   * Few remaining critical blocking issues that need to be fixed before release
  * v1.0.0a4: [Stable new workflow engine](https://github.com/aiidateam/aiida_core/projects/1)
    * Inform mailing list about new workflow engine
    * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
