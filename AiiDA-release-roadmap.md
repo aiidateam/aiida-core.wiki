@@ -12,6 +12,7 @@ Dates to be added at the next developer meeting on 25.9.2018.
   * v1.0.0a5: sqla & import/export improvements
     * Faster SQLA implementation (setting extras/adding to groups)
     * import/export: all link types are exported, add missing info (extras, logs, comments, …)
+    * test json binary fields in django 1.11
  * v1.0.0b1: [management of new link types](https://github.com/aiidateam/aiida_core/issues/301)
 
 ## Details
