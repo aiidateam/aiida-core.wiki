@@ -19,10 +19,10 @@ Dates to be added at the next developer meeting on 25.9.2018.
     * import/export: all link types are exported, add missing info (extras, logs, comments, …)
 
  * v1.0.0b1: [management of new link types](https://github.com/aiidateam/aiida_core/issues/301)
-  * October 9th: finalize names of links, class hierarchy, etc.
-  * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test & documentation
-  * Coding week (November 12th-16th): focussed on renaming nodes & migrations
-
+    * October 9th: finalize names of links, class hierarchy, etc.
+    * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test & documentation
+    * Coding week (November 12th-16th): focussed on renaming nodes & migrations
+    * 2nd coding week (December 3rd-7th)
 ## Details
 
 As of August 2018, there are two major projects blocking the 1.0 release of aiida-core:
