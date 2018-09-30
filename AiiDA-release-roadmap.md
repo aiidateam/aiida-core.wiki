@@ -2,8 +2,6 @@
 
 ## Roadmap
 
-Dates to be added at the next developer meeting on 25.9.2018.
-
  * v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Few remaining critical blocking issues that need to be fixed before release
    * October 5th, 2018: at least know when it will be completed
@@ -31,9 +29,9 @@ As of August 2018, there are two major projects blocking the 1.0 release of aiid
 The migration of verdi to click is nearing completion, while the link types project is more complex. 
 Given that much of current aiida development is happening in the `develop` branch, it becomes ever more important to provide a pre-release from `develop` that is understood to be good for regular use and can be tested by plugin developers.
 
-Besides these two projects, there are a number of issues related to the new workflow engine that are likely to occur in everyday use and will leave the database in a state that is confusing to the user, without the tools to inspect or solve it. These have now been collected in [a project](https://github.com/aiidateam/aiida_core/projects/1) and will be fixed as soon as possible, leading to alpha release v1.0.0a3 in order to get the enormous amount of work that has gone into `develop` into the hands of AiiDA users.
+Besides these two projects, there are a number of issues related to the new workflow engine that are likely to occur in everyday use and will leave the database in a state that is confusing to the user, without the tools to inspect or solve it. These have now been collected in [a project](https://github.com/aiidateam/aiida_core/projects/1) and will be fixed as soon as possible, and made available in alpha releases in order to get the enormous amount of work that has gone into `develop` into the hands of AiiDA users.
 
-A following alpha release will fix some other crucial problems and desirable improvements:
+Other alpha releases will fix some other crucial problems and desirable improvements:
  * Fix the issue with inefficient implementation of groups and extras in SqlAlchemy
  * Improve the current export format at least to be able to export/import basic missing things: logs, extras, comments and anything missing
 
