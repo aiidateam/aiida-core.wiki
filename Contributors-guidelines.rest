@@ -31,7 +31,26 @@ Coding style
 
   The most important part is the summary under the Messages table near the end. We are slowly checking that the whole code conforms.
 
-* Each source file should start with a common header (TODO: write the common header also here)
+* Each source file should start with a common header that should follow the following order.
+
+ 1. Optional she-bang line e.g. `#!/usr/bin/env python`
+ 2. Coding declaration conforming to PEP 263: e.g. `# -*- coding: utf-8 -*-`
+ 3. A copyright header defined below
+ 4. Linter directives e.g. `# pylint: disable=too-many-arguments`
+ 5. Module docstrings(TODO: write the common header also here)
+
+The copyright header is currently defined to be:
+```
+###########################################################################
+# Copyright (c), The AiiDA team. All rights reserved.                     #
+# This file is part of the AiiDA code.                                    #
+#                                                                         #
+# The code is hosted on GitHub at https://github.com/aiidateam/aiida_core #
+# For further information on the license, see the LICENSE.txt file        #
+# For further information please visit http://www.aiida.net               #
+###########################################################################
+```
+Note that these do not have to be added manually by developers for new files, as they will be added automatically by helper scripts that are run just before a new release.
 
 Documentation
 ^^^^^^^^^^^^^
