@@ -37,7 +37,7 @@ Coding style
 2. Coding declaration conforming to PEP 263: e.g. `# -*- coding: utf-8 -*-`
 3. A copyright header defined below
 4. Linter directives e.g. `# pylint: disable=too-many-arguments`
-5. Module docstrings(TODO: write the common header also here)
+5. Module docstrings
 
 The copyright header is currently defined to be:
 ```
