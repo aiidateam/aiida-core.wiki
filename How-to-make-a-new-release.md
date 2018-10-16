@@ -165,7 +165,7 @@ To ensure we build from a clean repository, clone a new copy of the repository a
 Create a new virtual environment to run the build in. For example if you have the `virtualenvwrapper`:
 
     mkvirtualenv aiida_release
-    pip install --update twine wheel  # need `wheel >= 0.31` and `twine >= 1.11.0`
+    pip install --upgrade twine wheel  # need `wheel >= 0.31` and `twine >= 1.11.0`
 
 Then, create the build and upload it:
 
