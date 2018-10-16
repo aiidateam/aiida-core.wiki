@@ -33,11 +33,11 @@ Coding style
 
 * Each source file should start with a common header that should follow the following order.
 
- 1. Optional she-bang line e.g. `#!/usr/bin/env python`
- 2. Coding declaration conforming to PEP 263: e.g. `# -*- coding: utf-8 -*-`
- 3. A copyright header defined below
- 4. Linter directives e.g. `# pylint: disable=too-many-arguments`
- 5. Module docstrings(TODO: write the common header also here)
+1. Optional she-bang line e.g. `#!/usr/bin/env python`
+2. Coding declaration conforming to PEP 263: e.g. `# -*- coding: utf-8 -*-`
+3. A copyright header defined below
+4. Linter directives e.g. `# pylint: disable=too-many-arguments`
+5. Module docstrings(TODO: write the common header also here)
 
 The copyright header is currently defined to be:
 ```
