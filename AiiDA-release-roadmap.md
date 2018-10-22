@@ -4,7 +4,7 @@
 
  * v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Few remaining critical blocking issues that need to be fixed before release
-   * October 5th, 2018: at least know when it will be completed
+   * **Released October 16th, 2018**
  * v1.0.0a4: [python3 migration](https://github.com/aiidateam/aiida_core/projects/6)
    * Release after coding week October 23th-26th, 2018
  * v1.0.0a5: [Stable new workflow engine](https://github.com/aiidateam/aiida_core/projects/1)
