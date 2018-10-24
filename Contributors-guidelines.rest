@@ -57,7 +57,10 @@ Specific AiiDA Conventions
 
 In addition to the coding style guidelines described above, there are a number of specific conventions which you should adhere to when contributing to AiiDA or to an AiiDA plugin. 
 
-* Opening files: In order to prepare for the end of Python 2 support, when a file must be opened for reading or writing [[io.open|https://docs.python.org/2/library/io.html#io.open]]  should be used. When a file should be opened from the AiiDA repository, aiida.common.folders.Folder.open() should be used. 
+* Opening files: In order to prepare for the end of Python 2 support
+
+  * When opening a general file for reading or writing, use [[io.open|https://docs.python.org/2/library/io.html#io.open]].
+  * When opening a file from the AiiDA repository, use aiida.common.folders.Folder.open().
 
 
 Documentation
