@@ -59,7 +59,7 @@ In addition to the coding style guidelines described above, there are a number o
 
 * Opening files: In order to prepare for the end of Python 2 support
 
-  * When opening a general file for reading or writing, use [[io.open|https://docs.python.org/2/library/io.html#io.open]], and specify UTF-8 encoding for formatted files ( e.g. io.open(path, 'w', encoding='utf8') 
+  * When opening a general file for reading or writing, use [[io.open|https://docs.python.org/2/library/io.html#io.open]], and specify UTF-8 encoding for formatted files ( e.g. io.open(path, 'w', encoding='utf8'). 
   * When opening a file from the AiiDA repository, use aiida.common.folders.Folder.open().
 
 
