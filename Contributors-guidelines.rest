@@ -52,6 +52,14 @@ The copyright header is currently defined to be:
 ```
 Note that these do not have to be added manually by developers for new files, as they will be added automatically by helper scripts that are run just before a new release.
 
+Specific AiiDA Conventions
+^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+In addition to the coding style guidelines described above, there are a number of specific conventions which you should adhere to when contributing to AiiDA or to an AiiDA plugin. 
+
+* Opening files: In order to prepare for the end of Python 2 support, when a file must be opened for reading or writing [[io.open|https://docs.python.org/2/library/io.html#io.open]]  should be used. When a file should be opened from the AiiDA repository, aiida.common.folders.Folder.open() should be used. 
+
+
 Documentation
 ^^^^^^^^^^^^^
 There are a number of different types of documentation associated with the distribution and all relevant ones should be updated and extended to reflect modifications and additions to the code.
