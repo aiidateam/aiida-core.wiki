@@ -30,7 +30,7 @@ contribution can be merged.
 
 How to run the pre-commit hooks
 +++++++++++++++++++++++++++++++
-Just try to `git add` the files you prepared, and `git commit` some changes - 
+Just try to ``git add`` the files you prepared, and ``git commit`` some changes - 
 the pre-commit hooks will run (on the files you modified).
 
 If there was nothing to do, you will go through with your commit.
@@ -46,10 +46,10 @@ Fix the problem manually, and then commit again.
 
 **Note**: if, while developing, you prefer for some reason to
 commit without running the pre-commit/fprettify, you can commit 
-with `git commit --no-verify`
+with ``git commit --no-verify``
 
-If you want to manually run the pre-commit scripts, run `pre-commit run` (note 
-that you have to `git add` the files first).
+If you want to manually run the pre-commit scripts, run ``pre-commit run`` (note 
+that you have to ``git add`` the files first).
 
 Start writing your contribution
 -------------------------------
