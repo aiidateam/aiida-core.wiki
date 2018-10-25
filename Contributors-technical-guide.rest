@@ -10,6 +10,47 @@ To start contributing, you must first create a fork, on which you can work and p
 
     git remote add upstream https://github.com/aiidateam/aiida_core.git
 
+Installing the precommit hooks
+++++++++++++++++++++++++++++++
+To install the pre-commit hooks, so that they run automatically at every commit,
+install the optional ``dev_precommit`` dependencies. E.g. if you installed an editable version:
+```bash
+pip install -e .[dev_precommit]
+```
+And then install the pre-commits:
+```bash
+pre-commit install 
+```
+
+**Note**: While installing the pre-commit hooks is not required, it is strongly suggested:
+if you installed the pre-commit hooks, you will see the problems immediately and will be
+able to fix them before committing. Otherwise, the travis tests (that also run the same 
+pre-commit scripts) will fail and you will anyway have to fix the problem before your
+contribution can be merged.
+
+How to run the pre-commit hooks
++++++++++++++++++++++++++++++++
+Just try to `git add` the files you prepared, and `git commit` some changes - 
+the pre-commit hooks will run (on the files you modified).
+
+If there was nothing to do, you will go through with your commit.
+
+In some cases (e.g. ``yapf``, for code reformatting) if there is a wrong formatting,
+it will reformat your code. In this case, you will be presented with an 
+error message, and the files will be automatically changed in your folder. 
+Just add them and commit again.
+
+For other pre-commits, e.g. prospector, you will get a series of error messages,
+indicating the problem and the error line where they occurred. 
+Fix the problem manually, and then commit again.
+
+**Note**: if, while developing, you prefer for some reason to
+commit without running the pre-commit/fprettify, you can commit 
+with `git commit --no-verify`
+
+If you want to manually run the pre-commit scripts, run `pre-commit run` (note 
+that you have to `git add` the files first).
+
 Start writing your contribution
 -------------------------------
 1. [[Check if there is already an issue|https://github.com/aiidateam/aiida_core/issues]] for the problem/feature you want to contribute. If there is, comment there what you plan to do, so as to avoid double contributions. Otherwise, [[create an issue|https://github.com/aiidateam/aiida_core/issues/new]] *on the official repository*. 
