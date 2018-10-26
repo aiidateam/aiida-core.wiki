@@ -40,6 +40,12 @@ it will reformat your code. In this case, you will be presented with an
 error message, and the files will be automatically changed in your folder. 
 Just add them and commit again.
 
+**Note**: In some cases, like for very long strings, yapf will not split the string, 
+and then prospector will complain. In this case just split manually the string. 
+See discussion in `#2114`_.
+
+.. _#2114: https://github.com/aiidateam/aiida_core/issues/2114
+
 For other pre-commits, e.g. prospector, you will get a series of error messages,
 indicating the problem and the error line where they occurred. 
 Fix the problem manually, and then commit again.
