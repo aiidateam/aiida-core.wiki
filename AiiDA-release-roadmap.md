@@ -6,7 +6,7 @@
    * Few remaining critical blocking issues that need to be fixed before release
    * **Released October 16th, 2018**
  * v1.0.0a4: [python3 migration](https://github.com/aiidateam/aiida_core/projects/6)
-   * Release after coding week October 23th-26th, 2018
+   * **Released November 5th, 2018**
  * v1.0.0a5: [Stable new workflow engine](https://github.com/aiidateam/aiida_core/projects/1)
    * Inform mailing list about new workflow engine
    * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
