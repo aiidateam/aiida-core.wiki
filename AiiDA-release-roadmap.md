@@ -5,19 +5,23 @@
  * v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Few remaining critical blocking issues that need to be fixed before release
    * **Released October 16th, 2018**
+ 
  * v1.0.0a4: [python3 migration](https://github.com/aiidateam/aiida_core/projects/6)
    * **Released November 5th, 2018**
+ 
  * v1.0.0a5: [Stable new workflow engine](https://github.com/aiidateam/aiida_core/projects/1)
    * Inform mailing list about new workflow engine
    * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
-   * Re-evaluate after October coding week
+   * Re-evaluate after November coding week
+ 
   * v1.0.0a6: sqla & import/export improvements
     * evaluate performance of json binary fields in django 1.11 (bulk operations: adding nodes to group, setting extras on nodes) & how much the codebase would need to change
     * Faster SQLA implementation (setting extras/adding to groups)
     * import/export: all link types are exported, add missing info (extras, logs, comments, …)
+    * Will be worked on during November coding week
 
  * v1.0.0b1: [management of new link types](https://github.com/aiidateam/aiida_core/issues/301)
-    * October 9th: finalize names of links, class hierarchy, etc.
+    * November 12th: finalize names of links, class hierarchy, etc.
     * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test & documentation
     * Coding week (November 12th-16th): focussed on renaming nodes & migrations
     * 2nd coding week (December 3rd-7th)
