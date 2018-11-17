@@ -25,6 +25,7 @@
     * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test & documentation
     * Coding week (November 12th-16th): focussed on renaming nodes & migrations
     * 2nd coding week (December 3rd-7th)
+    * after this release, the API of AiiDA 1.0 should remain stable (changes only when problems are discovered)
 ## Details
 
 As of August 2018, there are two major projects blocking the 1.0 release of aiida-core:
