@@ -1,0 +1,29 @@
+Updating the documentation
+--------------------------
+
+* Modify relevant doc strings or ``.rst`` files in
+  the ``/docs/source/`` folder, not in ``/docs/build``
+
+* Make sure that all relevant ``.rst`` files are added
+  to relevant ``index.rst`` files (table of contents)
+
+* Run ``make`` in the ``/docs`` folder
+
+* Fix warnings, if any
+
+.. note:: By default, the build will exit at the first warning encountered.
+   ``make debug`` in order to continue the build when warnings are encountered.
+
+How To Format Docstrings
+------------------------
+
+Much of the work will be done automatically by Sphinx, just format the docstrings with the same syntax used here,
+a few extra examples of use would include::
+
+    :param parameter: some notes on input parameter
+    :type parameter: str
+
+    :return returned: some note on what is returned
+    :rtype: str
+
+    :raise Errors: Notes on warnings raised
