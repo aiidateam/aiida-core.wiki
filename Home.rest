@@ -10,10 +10,10 @@ Contributor wiki - please read before making a pull request!
 * [[Setting up your development environment|Development environment]]
 * [[Branch descriptions]]
 * [[Making a pull request]]
-* [[Contributor guidelines|Contributors-guidelines]]
 * [[Technical contribution guide|Contributors-technical-guide]]
 * [[Developer's checklist|Contributors-technical-guide]]
-* [[AiiDA plugin registry|https://aiidateam.github.io/aiida-registry/]]
+
+* [[Writing Code]]
 * [[Writing tests]]
 * [[Writing documentation]]
 
@@ -28,6 +28,7 @@ Maintainer wiki
 Useful resources
 ----------------
 
+* [[AiiDA plugin registry|https://aiidateam.github.io/aiida-registry/]]
 * [[Git cheatsheet]]
 * [[How to migrate from BitBucket to GitHub]]
 * [[RST tutorial for GitHub|https://github.com/kiith-sa/RestructuredText-tutorial/blob/master/README.rst]]
@@ -35,6 +36,5 @@ Useful resources
 TODO
 ----
 
-* [[How to write tests|Writing-new-tests]] (and how to run them) - most things can be taken from http://aiida-core.readthedocs.io/en/stable/developer_guide/developers.html#creating-a-new-test (and we can set the wiki page format to ReST so it's really copy-paste), but with adaptations for the new testing infrastructure (in particular: new location of tests, and how to do a ``verdi setup`` to create a test profile.
 * Database migrations (move from sphinx docs)
 * Guidelines on deprecation from here: http://aiida-core.readthedocs.io/en/stable/developer_guide/developers.html#deprecated-features-renaming-and-adding-new-methods
