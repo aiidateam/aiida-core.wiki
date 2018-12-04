@@ -14,8 +14,9 @@
     git checkout -b issue_1234_short_description_of_issue
 ```
 5. Add your changes and **commit** them to your issue branch.
-   * If it's a bug, [[add a test|Writing new tests]]
-   * If it's a new feature, [[add tests|Writing new tests]]
+   * If it's a bug fix [[add a test|Writing tests]]
+   * If it's a new feature, [[document it|Writing documentation]] and [[add tests|Writing tests]]!
+
 6. When you're ready, **push** your local branch to your fork
 ```
     git push fork issue_1234_short_description_of_issue
