@@ -1,9 +1,6 @@
 .. highlight:: rst
 
-===================================
-The AiiDA development wiki
-===================================
-This wiki collects some discussions about various details of the AiiDA code. It is mainly of interest if you plan to contribute to the code development.
+This wiki collects practical guidelines and tips for **developing** AiiDA. For information on how to use AiiDA, please see the [[AiiDA documentation|https://aiida-core.readthedocs.io/en/stable/]].
 
 
 How to contribute - please read before doing a pull request!
