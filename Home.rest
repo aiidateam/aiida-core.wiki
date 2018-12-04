@@ -14,7 +14,7 @@ Contributor wiki - please read before making a pull request!
 * [[Technical contribution guide|Contributors-technical-guide]]
 * [[Developer's checklist|Contributors-technical-guide]]
 * [[AiiDA plugin registry|https://aiidateam.github.io/aiida-registry/]]
-* [[Writing new tests]]
+* [[Writing tests]]
 * [[Writing documentation]]
 
 Maintainer wiki
