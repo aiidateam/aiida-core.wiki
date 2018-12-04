@@ -14,6 +14,7 @@ When you want to contribute a feature or a bug fix to `aiida_core`:
     git checkout -b issue_1234_short_description_of_issue
 ```
 5. Add your changes and **commit** them to your issue branch.
+   * If it's a new feature, [[add tests|Writing new tests]]
 6. When all commits are in place, **push** your local branch to your fork
 ```
     git push fork issue_1234_short_description_of_issue
