@@ -1,8 +1,11 @@
-| AiiDA uses [[Sphinx|http://www.sphinx-doc.org]] for the documentation. See:
+| AiiDA uses [[Sphinx|http://www.sphinx-doc.org]]. See:
 
-* the [[AiiDA sphinx cheatsheet|http://aiida-core.readthedocs.io]]
 * a great introduction to `ReStructured Text (RST) <http://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html>`_
 * the official `Sphinx documentation <http://sphinx-doc.org>`_
+* the [[AiiDA sphinx cheatsheet|http://aiida-core.readthedocs.io]]
+
+In particular, sphinx produces html versions of both the handwritten documentation located in ``/docs/``
+and the API documentation, which is extracted automatically from the AiiDA source code (e.g. from `python docstrings of classes and functions <#How-to-format-docstrings>`_).
 
 Updating the documentation
 --------------------------
@@ -23,8 +26,7 @@ Use ``make debug`` in order to continue the build when warnings are encountered.
 How To Format Docstrings
 ------------------------
 
-Much of the work will be done automatically by Sphinx, just format the docstrings with the same syntax used here,
-a few extra examples of use would include::
+Sphinx will do most of the work for you, if you format the docstrings appropriately::
 
     :param parameter: some notes on input parameter
     :type parameter: str
