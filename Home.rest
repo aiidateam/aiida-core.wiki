@@ -9,13 +9,10 @@ Contributor wiki - please read before making a pull request!
 
 * [[Setting up your development environment|Development environment]]
 * [[Branch descriptions]]
-* [[Making a pull request]]
-* [[Technical contribution guide|Contributors-technical-guide]]
-* [[Developer's checklist|Contributors-technical-guide]]
-
 * [[Writing Code]]
 * [[Writing tests]]
 * [[Writing documentation]]
+* [[Making a pull request]]
 
 Maintainer wiki
 ---------------
