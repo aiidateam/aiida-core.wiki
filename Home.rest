@@ -14,19 +14,23 @@ Contributor wiki - please read before making a pull request!
 * [[Technical contribution guide|Contributors-technical-guide]]
 * [[Developer's checklist|Contributors-technical-guide]]
 * [[AiiDA plugin registry|https://aiidateam.github.io/aiida-registry/]]
-* [[RST tutorial for GitHub|https://github.com/kiith-sa/RestructuredText-tutorial/blob/master/README.rst]]
-* [[Sphinx How To]]
 * [[Writing new tests]]
 
 Maintainer wiki
 ---------------
 
-* [[How to migrate from BitBucket to GitHub]]
 * [[How to make a new release]]
 * [[Issue labels]]
 * [[Issue triage]]
 * [[Updating aiida dependencies]]
 
+Useful resources
+----------------
+
+* [[Git cheatsheet]]
+* [[How to migrate from BitBucket to GitHub]]
+* [[Sphinx How To]]
+* [[RST tutorial for GitHub|https://github.com/kiith-sa/RestructuredText-tutorial/blob/master/README.rst]]
 
 TODO
 ----
