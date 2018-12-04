@@ -1,7 +1,7 @@
 .. highlight:: rst
 
-| This wiki collects practical guidelines and tips for *developing* AiiDA.  
-| For information on how to use AiiDA, please see the [[AiiDA documentation|https://aiida-core.readthedocs.io/en/stable/]].
+| This wiki collects practical tips and guidelines on how to *contribute* to ``aiida-core``.  
+| For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[AiiDA documentation|https://aiida-core.readthedocs.io/en/stable/]].
 
 
 Contributor wiki - please read before making a pull request!
@@ -28,9 +28,3 @@ Useful resources
 * [[Git cheatsheet]]
 * [[How to migrate from BitBucket to GitHub]]
 * [[RST tutorial for GitHub|https://github.com/kiith-sa/RestructuredText-tutorial/blob/master/README.rst]]
-
-TODO
-----
-
-* Database migrations (move from sphinx docs)
-* Guidelines on deprecation from here: http://aiida-core.readthedocs.io/en/stable/developer_guide/developers.html#deprecated-features-renaming-and-adding-new-methods
