@@ -25,3 +25,5 @@ When you want to contribute a feature or a bug fix to `aiida_core`:
 
  * Open your pull request only once you believe your changes are ready to be merged.  
    If you keep pushing changes to an open PR, developers are flooded with emails.
+ * All PRs undergo continuous integration testing using [[Travis|http://travis-ci.org]].
+   If your PR fails a test (no worries), you are expected to fix them before a developer reviews your PR.
