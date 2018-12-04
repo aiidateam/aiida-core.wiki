@@ -24,6 +24,7 @@ Maintainer wiki
 * [[How to make a new release]]
 * [[Issue labels]]
 * [[Issue triage]]
+* [[Updating aiida dependencies]]
 
 
 TODO
