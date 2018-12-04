@@ -135,52 +135,34 @@ then under "Branches".
   (this removes one commit only, and you should have no local modifications;
   if you do it, be sure to avoid losing your modifications!)
   
-Merge from a different repository
----------------------------------
-  
-It is possible to do a pull request of a forked repository from the GitHub
-web interface. However, if one just wants to keep in sync, e.g., the main
-AiiDA repository with a fork you are working into without creating a pull
-request (e.g., for daily merge of your fork's develop into the main repo's
-develop), you can:
-  
-* commit and pull all your changes in your fork
-* from the GitHub web interface, sync your fork with the main repository,
-  if needed
-* go in a local cloned version of the main repository
-* [*only the first time*] add a remote pointing to the new repository, with
-  the name you prefer (here: ``myfork``)::
-    
-    git remote add myfork git@github.com:GITHUBUSER/FORKEDREPO.git
-    
-* checkout to the correct branch you want to merge into (``git
-  checkout develop``)
-* do a ``git pull`` (just in case)
-* Fetch the correct branch of the other repository (e.g., the develop branch)::
-  
-    git fetch myfork develop
-    
-  (this will fetch that branch into a temporary location called ``FETCH_HEAD``).
-* Merge the modifications::
+Syncing a fork with the official repository
+-------------------------------------------
 
-    git merge FETCH_HEAD
- 
-* Fix any merge conflicts (if any) and commit.
-* Finally, push the merged result into the main repository::
- 
-     git push
-   
-   (or, if you did not use the default remote with ``--set-upstream``, specify
-   the correct remote branch, e.g. ``git push origin develop``).
-   
-   
-**Note**: If you want to fetch and transfer also tags,
-  use instead::
+Syncing a fork with the official repository currently (Dec 2018) can not
+be done via the GitHub web interface.
+You will need to:
 
-    git fetch -t myfork develop
-    git merge FETCH_HEAD
-    git push --tags
-     
-  to get the tags from myfork and then push them in the current repository.
-     
-     
+* commit all your changes (and if you want, also push them to your fork)
+* run ``git pull upstream develop`` to merge all "official" changes in your branch
+
+At this stage, three things can happen:
+
+* Changes have happened only on different files. Then they are ported into your branch, you can continue to work happily.
+* Changes have also happened to files you edited, but git could merge without problems. It will ask you then to store a message for a commit that represents the merge, you can simply accept the default message.
+* There are some conflicts you have to resolve. Then, do a git status, files already 'added' are successfully merged, while files marked as 'both modified' need to be fixed - open them, fix all conflicts (your version and the official version are marked with ``<<<<<<`` and ``>>>>>>`` signs). When you fix everything, add these files and then commit + push to finish the merge operation.
+
+**Note!** If, while merging, you notice there are other things to fix, it's good practice to first complete the merge, commit, and then continue to fix (you can push at the end). Otherwise, your fixes will be "hidden" inside the commit representing the merge.
+
+Checking out a pull request locally
+-----------------------------------
+
+If you want to be able to pull/checkout from pull requests sent on the ``upstream`` repository, to test them or rebase on them locally, add the following line to the ``[remote "upstream"]`` section of your ``.git/config`` file, in the top folder of your repo::
+
+  fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*
+
+Once you do this, you can merge from a pull request using:
+
+* ``git fetch upstream`` followed by 
+* ``git merge upstream/pr/8`` (replace 8 with the pull request ID you want to merge from)
+
+More information (e.g. on how to continue working on a inactive pull request) [[here|https://help.github.com/articles/checking-out-pull-requests-locally/]]
