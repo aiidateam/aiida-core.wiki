@@ -19,3 +19,8 @@ When you want to contribute a feature or a bug fix to `aiida_core`:
     git push fork issue_1234_short_description_of_issue
 ```
 7. Create a **pull request** on GitHub from the branch in your fork to the correct release branch of `aiidateam/aiida_core`
+
+## Etiquette
+
+ * Open your pull request only once you believe your changes are ready to be merged.  
+   If you keep pushing changes to an open PR, developers are flooded with emails.
