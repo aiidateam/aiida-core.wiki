@@ -7,8 +7,7 @@
 Contributor wiki - please read before making a pull request!
 ------------------------------------------------------------
 
-* [[Development environment]]
-* [[Branch descriptions]]
+* [[Setting up your development environment|Development environment]]
 * [[Making a pull request]]
 * [[Contributor guidelines|Contributors-guidelines]]
 * [[Technical contribution guide|Contributors-technical-guide]]
