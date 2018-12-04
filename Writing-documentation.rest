@@ -1,3 +1,9 @@
+| AiiDA uses [[Sphinx|http://www.sphinx-doc.org]] for the documentation. See:
+
+* the [[AiiDA sphinx cheatsheet|http://aiida-core.readthedocs.io]]
+* a great introduction to `ReStructured Text (RST) <http://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html>`_
+* the official `Sphinx documentation <http://sphinx-doc.org>`_
+
 Updating the documentation
 --------------------------
 
@@ -11,8 +17,8 @@ Updating the documentation
 
 * Fix warnings, if any
 
-.. note:: By default, the build will exit at the first warning encountered.
-   ``make debug`` in order to continue the build when warnings are encountered.
+**Note:** By default, the build will exit at the first warning encountered.
+Use ``make debug`` in order to continue the build when warnings are encountered.
 
 How To Format Docstrings
 ------------------------
