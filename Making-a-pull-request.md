@@ -1,5 +1,9 @@
-This guide assumes you know how to [fork a repository](https://help.github.com/articles/fork-a-repo/) 
-and how to [create a pull request](https://help.github.com/articles/creating-a-pull-request/)  on github.
+## Prerequisites
+
+* [fork](https://help.github.com/articles/fork-a-repo/) the [aiida_core](https://github.com/aiidateam/aiida_core) repository
+* `git clone` your fork to have a local copy
+* set up a remote `upstream` to the official `aiida_core` repository:  
+  `git remote add upstream https://github.com/aiidateam/aiida_core.git`
 
 ## Step-by-step
 
@@ -10,8 +14,9 @@ and how to [create a pull request](https://help.github.com/articles/creating-a-p
 3. **Check out** the correct branch locally:
    ```
    git checkout release_vX.Y.Z
-   git pull origin release_vX.Y.Z
+   git pull upstream release_vX.Y.Z
    ```
+   * Here, `upstream` is a remote pointing to the `aiidateam/aiida_core` repository
 4. Create a **new issue branch** using the following naming convention:
    ```
    git checkout -b issue_1234_short_description_of_issue
@@ -22,12 +27,12 @@ and how to [create a pull request](https://help.github.com/articles/creating-a-p
 
 6. When you're ready, **push** your local branch to your fork
    ```
-   git push fork issue_1234_short_description_of_issue
+   git push origin issue_1234_short_description_of_issue
    ```
    * In order to enable the [automatic integration tests](#automatic-tests) directly on your fork,
      simply register on [[Travis|http://travis-ci.org]] and add your repository
 
-7. Create a **pull request** on GitHub from the branch in your fork to the correct branch of `aiidateam/aiida_core`
+7. [Create a **pull request**](https://github.com/aiidateam/aiida_core/compare) on GitHub from the branch in your fork to the correct branch of `aiidateam/aiida_core`
    * Open your pull request only once you believe your changes are ready to be merged.  
      If you keep pushing changes to an open PR, developers are flooded with emails.
    * Use the PR title to describe its contents (**bad:** "Fix issue 1234", **good:** "quicksetup now works without sudo")
