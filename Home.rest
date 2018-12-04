@@ -38,7 +38,5 @@ List of important pages to write
 
 * [[How to write tests|Writing-new-tests]] (and how to run them) - most things can be taken from http://aiida-core.readthedocs.io/en/stable/developer_guide/developers.html#creating-a-new-test (and we can set the wiki page format to ReST so it's really copy-paste), but with adaptations for the new testing infrastructure (in particular: new location of tests, and how to do a ``verdi setup`` to create a test profile.
 * [[How to make a new release|How-to-make-a-new-release]] How to make a new release
-* Remove some old docs from the sphinx doc, move them here
 * Database migrations (move from sphinx docs)
 * Guidelines on deprecation from here: http://aiida-core.readthedocs.io/en/stable/developer_guide/developers.html#deprecated-features-renaming-and-adding-new-methods
-* Might also move the git and sphinx cheatsheets to pages here
