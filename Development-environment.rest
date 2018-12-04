@@ -17,13 +17,18 @@ Set up the hooks as follows::
    cd aiida_core
    pip install -e .[dev_precommit]
    pre-commit install
-   # from now on, every git commit the checks will be run on changed files
+   pre-commit run  # test running the hooks
+   # from now on, hooks will check changed files on every commit
+
+**Note**:
+ * If you work in a ``conda`` environment, you may need to ``conda install virtualenv`` to avoid problems with virtualenv inside conda.
+ * On Ubuntu-18.04 you may need to ``sudo apt install ruby-dev``
 
 
-* Use ``pre-commit run`` to run the checks without committing
-* If you ever need to commit a 'work in progress' you may skip the checks via ``git commit --no-verify``. Yet, keep in mind that the pre-commit hooks will also run (and fail) at the continuous integration stage when you push them upstream.
-* For historical reasons, some code files are excluded from pre-commit checks in aiida. When touching such a file, please try to remove them from the exclude list ``.pre-commit-config.yaml``.
-* If you are working work in a ``conda`` environment, you may need to ``conda install virtualenv`` to avoid problems with virtualenv inside conda.
+**Useful commands**:
+ * Use ``pre-commit run`` to run the checks without committing
+ * If you ever need to commit a 'work in progress' you may skip the checks via ``git commit --no-verify``. Yet, keep in mind that the pre-commit hooks will also run (and fail) at the continuous integration stage when you push them upstream.
+ * For historical reasons, some code files are excluded from pre-commit checks in aiida. When touching such a file, please try to remove them from the exclude list ``.pre-commit-config.yaml``.
 
 
 .. _yapf: https://github.com/google/yapf
