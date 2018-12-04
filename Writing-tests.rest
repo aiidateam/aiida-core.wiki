@@ -32,6 +32,18 @@ Linux (Ubuntu)
 * ``ssh localhost`` should now work
 
 
+
+Testing philosophy
+++++++++++++++++++
+
+* Whenever you encounter a bug, add a (failing) test for it. Then fix the bug.
+* Whenever you modify or add a feature, write a test for it!
+  Writing tests `before writing the actual implementation`_ helps keeping your API clean.
+* Make `unit tests <https://en.wikipedia.org/wiki/Software_testing#Testing_levels>`_ as atomic as possible. A unit test should run in the blink of an eye.
+* Document why you wrote your test - developers will thank you for it once it fails.
+
+.. _before writing the actual implementation: http://en.wikipedia.org/wiki/Test_Driven_Development
+
 Writing a new test
 ++++++++++++++++++
 
@@ -88,11 +100,11 @@ adapted to run smoothly with AiiDA.
   * populating the database with default data for each test class (in particular, a computer and a user; see the ``AiidaTestCase.setUpClass()`` method).
   * cleaning the database when all tests of the class have finished
 
-* Run these tests **only** using ``verdi devel tests`` - or you risk to corrupting your database.
+* Run these tests **only** using ``verdi devel tests`` - or you risk corrupting your database.
 
 
-3. Tests that need the database
--------------------------------
+3. Tests that require the submission of jobs
+--------------------------------------------
 
 These tests require an external engine to submit the calculations and then
 check the results at job completion. We use for this a continuous integration
@@ -110,15 +122,3 @@ available transport plugins (testing e.g., to copy files, remove folders, etc.) 
 in addition to the plugin specific tests
 inside ``aiida.transport.plugins.test_ssh`` and ``aiida.transport.plugins.test_local``.
 
-
-
-Testing philosophy
-++++++++++++++++++
-
-* Whenever you encounter a bug, add a (failing) test for it. Then fix the bug.
-* Whenever you modify or add a feature, write a test for it!
-  Writing tests `before writing the actual implementation`_ helps keeping your API clean.
-* Make `unit tests <https://en.wikipedia.org/wiki/Software_testing#Testing_levels>`_ as atomic as possible. A unit test should run in the blink of an eye.
-* Document why you wrote your test - developers will thank you for it once it fails.
-
-.. _before writing the actual implementation: http://en.wikipedia.org/wiki/Test_Driven_Development
