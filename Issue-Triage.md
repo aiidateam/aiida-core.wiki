@@ -1,4 +1,4 @@
-# How we [triage](https://www.merriam-webster.com/dictionary/triage) issues
+Good practises for [triaging](https://www.merriam-webster.com/dictionary/triage) issues.
 
 ## Before assigning a developer
 
