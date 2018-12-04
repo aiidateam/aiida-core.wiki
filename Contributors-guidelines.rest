@@ -14,7 +14,6 @@ Pull requests made on the `develop` branch will be considered for merging. Here 
 * the documentation has been updated with new sections for new features
 * the documentation compiles without warnings
 * existing tests pass, and new tests have been written (and pass!) to cover as much as possible the possible cases of the current code
-* You should also go through [[this checklist|Developers-checklist]]
 
 A detailed description for each point follows below.
 
@@ -85,11 +84,3 @@ Tests
 In general you should not change the existing tests, unless you discover a test is wrong, or you changed the code behavior so deeply that also the tests need to change (but then, hopefully you have discussed your changes with other developers on a corresponding issue).
 
 On the other hand, it's mandatory that you add new tests if you add a feature, and suggested that you add new tests anyway if you think some cases are not covered. A guide on how to write new tests can be [[found here|Writing-new-tests]] (TODO!)
-
-
-GitHub repository and management of pull requests
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-We adopt the branching model [[described here|http://nvie.com/posts/a-successful-git-branching-model/]].
-This means in particular that the main development branch is called ``develop`` (while ``master`` only points to the most recent released version).  Also, new official releases of the code will be tagged as ``vX.Y.Z``.
-
-More information on how this process works and should be managed, and some tips and tricks, can be found on the [[Contributors technical guide]].
