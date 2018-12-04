@@ -89,10 +89,6 @@ adapted to run smoothly with AiiDA.
   * cleaning the database when all tests of the class have finished
 
 * Run these tests **only** using ``verdi devel tests`` - or you risk to corrupting your database.
-* By default, the temporary test database is created using in-memory SQLite.
-  This is good for most purposes, but you can also test using your actual test database using::
-
-       verdi devel setproperty tests.use_sqlite false
 
 
 3. Tests that need the database
