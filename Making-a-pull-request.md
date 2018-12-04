@@ -1,3 +1,6 @@
+This guide assumes you know how to [fork a repository](https://help.github.com/articles/fork-a-repo/) 
+and how to [create a pull request](https://help.github.com/articles/creating-a-pull-request/)  on github.
+
 ## Step-by-step
 
 1. Does your bug fix or feature have a **corresponding GitHub issue**? If not, [open one](https://github.com/aiidateam/aiida_core/issues)!
