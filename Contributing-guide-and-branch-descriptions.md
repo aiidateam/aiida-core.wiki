@@ -17,12 +17,3 @@ When you want to contribute a feature or a bug fix to `aiida_core` follow this c
     git push fork issue_XXX_short_description_of_issue
 ```
 7. Create a **pull request** on GitHub from the branch in your fork to the correct release branch of `aiidateam/aiida_core`
-
-## Branch descriptions
-* **master**: this contains the latest stable release. This is the branch that users should use.
-
-* **develop**: the main development branch.  Pull requests from forks/branches should be made into this branch which will be checked by Travis-CI as a condition of merging.
-
-* **release_v0.10.0rc2**: the next release will be `v0.10.0` and this is the current release candidate
-
-* **workflows**: updating workflows engine to use plumpy and apricotpy
