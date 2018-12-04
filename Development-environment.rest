@@ -18,7 +18,7 @@ Set up the hooks as follows::
    pip install -e .[dev_precommit]
    pre-commit install
    pre-commit run  # test running the hooks
-   # from now on, hooks will check changed files on every commit
+   # from now on, hooks will check the *changed* files on every commit
 
 **Note**:
 
@@ -32,6 +32,15 @@ Useful commands
 * Use ``pre-commit run`` to run the checks without committing
 * If you ever need to commit a 'work in progress' you may skip the checks via ``git commit --no-verify``. Yet, keep in mind that the pre-commit hooks will also run (and fail) at the continuous integration stage when you push them upstream.
 * For historical reasons, some code files are excluded from pre-commit checks in aiida. When touching such a file, please try to remove them from the exclude list ``.pre-commit-config.yaml``.
+
+Troubleshooting
+---------------
+
+* In some cases of very long strings, yapf will not be able to split the string and then prospector will complain. 
+  In this case just split the string manually. See discussion in `#2114`_.
+
+.. _#2114: https://github.com/aiidateam/aiida_core/issues/2114
+
 
 
 .. _yapf: https://github.com/google/yapf
