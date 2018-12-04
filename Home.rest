@@ -8,7 +8,8 @@ Contributor wiki - please read before making a pull request!
 ------------------------------------------------------------
 
 * [[Branch descriptions]]
-* [[Pull request guidelines|Contributors-guidelines]]
+* [[Making a pull request]]
+* [[Contributor guidelines|Contributors-guidelines]]
 * [[Technical contribution guide|Contributors-technical-guide]]
 * [[Developer's checklist|Contributors-technical-guide]]
 * [[AiiDA plugin registry|https://aiidateam.github.io/aiida-registry/]]
