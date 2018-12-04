@@ -1,4 +1,4 @@
-When you want to contribute a feature or a bug fix to `aiida_core`:
+## Step-by-step
 
 1. Does your bug fix or feature have a **corresponding GitHub issue**? If not, [open one](https://github.com/aiidateam/aiida_core/issues)!
 2. Is it a **bug fix** or a **feature**?
@@ -14,12 +14,15 @@ When you want to contribute a feature or a bug fix to `aiida_core`:
     git checkout -b issue_1234_short_description_of_issue
 ```
 5. Add your changes and **commit** them to your issue branch.
+   * If it's a bug, [[add a test|Writing new tests]]
    * If it's a new feature, [[add tests|Writing new tests]]
-6. When all commits are in place, **push** your local branch to your fork
+6. When you're ready, **push** your local branch to your fork
 ```
     git push fork issue_1234_short_description_of_issue
 ```
-7. Create a **pull request** on GitHub from the branch in your fork to the correct release branch of `aiidateam/aiida_core`
+7. Create a **pull request** on GitHub from the branch in your fork to the correct branch of `aiidateam/aiida_core`
+   * Use the PR title to describe its contents (**bad:** "Fix issue 1234", **good:** "quicksetup now works without sudo")
+   * Mention the issue number in the *description* of the PR
 
 ## Etiquette
 
