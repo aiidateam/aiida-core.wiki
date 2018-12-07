@@ -31,16 +31,6 @@ Linux (Ubuntu)
   Edit ``/etc/ssh/sshd_config``, changing ``#ListenAddress 0.0.0.0`` to ``ListenAddress 127.0.0.1`` (note the missing ``#``).
 * ``ssh localhost`` should now work
 
-Running tests in Windows Subsystem for Linux
---------------------------------------------
-
-Please refer to the documentation for the installation of AiiDA on WSL.
-The servies are not started automatically on windows,
-including the *postgres*, *ssh*, *rabbitmq* which are essential for running tests.
-The ssh and postgres services can be be started manually with ``sudo service ssh start && sudo service postgresql start``.
-RabbitMQ should be install natively on windows and started from windows.
-In addition, the file open limit may need to be raised using ``sudo ulimit -n 2048`` (default is 1024) before running the tests.
-
 
 Testing philosophy
 ++++++++++++++++++
