@@ -19,14 +19,17 @@ Use TAB completion to get the full list of tests.
 Transport tests
 ---------------
 
-For transport tests, you need to be able to ssh into your local machine (``localhost``).
+For transport tests, you need to be able to ssh into your local machine (``localhost``) without password, i.e.
 
+* Make sure to have a ssh server running.
+* Configure a ssh key for your user on your machine, and add your public key to the authorized keys of localhost.
 
 Linux (Ubuntu)
 ==============
 
 * ``sudo apt install openssh-server``
-* Create an ssh key (if you don't have one already), and add it to ``~/.ssh/authorized_keys``
+* Create an ssh key (if you don't have one already)
+* Add it to ``~/.ssh/authorized_keys``, e.g. using ``ssh-copy-id localhost``
 * For **security** reasons, you might want to disallow ssh connections from outside your local machine:
   Edit ``/etc/ssh/sshd_config``, changing ``#ListenAddress 0.0.0.0`` to ``ListenAddress 127.0.0.1`` (note the missing ``#``).
 * ``ssh localhost`` should now work
