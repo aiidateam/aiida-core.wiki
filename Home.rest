@@ -24,6 +24,7 @@ Maintainer wiki
 Useful resources
 ----------------
 
+* [[AiiDA release roadmap]]
 * [[AiiDA plugin registry|https://aiidateam.github.io/aiida-registry/]]
 * [[Git cheatsheet]]
 * [[How to migrate from BitBucket to GitHub]]
