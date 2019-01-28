@@ -10,23 +10,37 @@
    * **Released November 5th, 2018**
  
  * v1.0.0a5: [Stable new workflow engine](https://github.com/aiidateam/aiida_core/projects/1)
-   * Inform mailing list about new workflow engine
-   * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
-   * work continues in `provenance_redesign`
+   * Completed in `provenance_redesign`, **will be released in v1.0.0b1**
  
+ * v1.0.0b1: [finalize names of links, class hierarchy, etc.](https://github.com/aiidateam/aiida_core/projects/10)
+   * work included:
+     * finalize names of links, class hierarchy, etc.
+     * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test
+     * documentate breaking changes
+     * [management of new link types](https://github.com/aiidateam/aiida_core/issues/301)
+     * import/export: all link types are exported, add missing info (extras, logs, comments, …)
+already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
+   * Coding week Nov 12th-16th focussed on renaming nodes & migrations
+   * Coding week Dec 3rd-7th focussed on fixing issues & documentation
+   * release scheduled for **February 28th**
+   * steps for release:
+     * merging `provenance_redesign` into `develop`
+     * release from `develop`
+     * notify developers
+       * include link to wiki page with main backward-incompatible changes
+     * notify users
+       * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced 
+   * after this release, the API of AiiDA 1.0 should remain stable (changes only when problems are discovered)
+
   * v1.0.0a6: sqla & import/export improvements
     * evaluate performance of json binary fields in django 1.11 (bulk operations: adding nodes to group, setting extras on nodes) & how much the codebase would need to change
     * Faster SQLA implementation (setting extras/adding to groups)
-    * import/export: all link types are exported, add missing info (extras, logs, comments, …)
     * work continues in `provenance_redesign`
 
- * v1.0.0b1: [management of new link types](https://github.com/aiidateam/aiida_core/issues/301)
-    * November 12th: finalize names of links, class hierarchy, etc.
-    * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test & documentation
-    * after this release, the API of AiiDA 1.0 should remain stable (changes only when problems are discovered)
-    * Coding week Nov 12th-16th focussed on renaming nodes & migrations
-    * Coding week Dec 3rd-7th focussed on fixing issues & documentation
-    * release scheduled for end of 2018
+ * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
+   * features
+     * enable migration of AiiDA export files from v0.3 to v0.4
+
 ## Details
 
 As of August 2018, there are two major projects blocking the 1.0 release of aiida-core:
