@@ -32,14 +32,13 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
        * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced 
    * after this release, the API of AiiDA 1.0 should remain stable (changes only when problems are discovered)
 
-  * v1.0.0a6: sqla & import/export improvements
-    * evaluate performance of json binary fields in django 1.11 (bulk operations: adding nodes to group, setting extras on nodes) & how much the codebase would need to change
-    * Faster SQLA implementation (setting extras/adding to groups)
-    * work continues in `provenance_redesign`
-
  * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
    * features
      * enable migration of AiiDA export files from v0.3 to v0.4
+
+ * [v1.1](https://github.com/aiidateam/aiida_core/milestone/17):
+    * Faster SQLA implementation (setting extras/adding to groups)
+    * Django with jsonb fields
 
 ## Details
 
