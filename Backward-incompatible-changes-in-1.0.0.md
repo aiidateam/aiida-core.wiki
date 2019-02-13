@@ -7,3 +7,12 @@ Before the release we will convert them to a nice doc.
 - [ ] Most of the imports have been moved. See what is the simplest way of explaining this (probably explain the new structure of the aiida code and the fact that one should use only functions from aiida and aiida.xxx and not deeper down). See e.g. #2357
 - [ ] Most of the command line -> mention renames, changes, ...
 - [ ] Dropped legacy workflows
+
+General 
+=======
+Confirmed 
+---------
+
+Maybe
+-----
+
