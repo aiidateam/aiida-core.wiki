@@ -15,5 +15,3 @@ Confirmed
 
 Maybe
 -----
-
-Hello world
