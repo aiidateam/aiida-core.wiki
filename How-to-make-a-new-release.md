@@ -5,7 +5,7 @@ Creating a new release consists of the following steps:
 1. [Final updates and checks](#final-updates-and-checks)
 1. [Merge](#merging)
 1. [Create PyPI build](#create-pypi-build)
-1. [Update dependent repositories](#update-dependent-repositories)
+1. [Dependent repositories and announcements](#dependent-repositories-and-announcements)
 
 In the following, we assume that the latest release was `v0.8.1`.
 Furthermore, we assume the following naming conventions for remotes:
@@ -197,8 +197,15 @@ Finally, to verify that everything worked, create a fresh virtual environment an
 
 The output should reference the new released version of AiiDA.
 
-## Update dependent repositories
-1. Update the repositories for docker ([aiida_core_base-docker](https://github.com/aiidateam/aiida_core_base-docker), [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)) tagging them properly both on GitHub and on DockerHub
-2. You should update the text of the aiida.net download page. It should provide links to the changelog, github and a download link (via github) pointing to the release tag. You can update the links & text of the previous release. Don't forget to update the old releases list.
-3. Add a new entry to the news section of aiida.net referencing the new release.
-4. Send a new message on Mailinglist, Facebook & Twitter (AiiDA account) for the new release.
+## Dependent repositories and announcements
+1. Update dependent repositories:
+  * [aiida_core_base-docker](https://github.com/aiidateam/aiida_core_base-docker)
+  * [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)
+  * [aiidalab-metapkg](https://github.com/aiidalab/aiidalab-metapkg)
+2. Update [aiida.net](http://www.aiida.net/wp-admin/)
+  * Download page: provide links to the changelog, github and a download link (via github) pointing to the release tag. Update the list of previous releases.
+  * Add a news entry referencing the new release.
+4. Announcements 
+  * Send a new message on Mailinglist
+  * Facebook
+  * Twitter
