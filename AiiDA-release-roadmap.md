@@ -13,6 +13,7 @@
    * Completed in `provenance_redesign`, **will be released in v1.0.0b1**
  
  * v1.0.0b1: [finalize names of links, class hierarchy, etc.](https://github.com/aiidateam/aiida_core/projects/10)
+   * release scheduled for ~~**February 28th**~~ **March 13th**
    * work included:
      * finalize names of links, class hierarchy, etc.
      * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test
@@ -22,7 +23,7 @@
 already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
    * Coding week Nov 12th-16th focussed on renaming nodes & migrations
    * Coding week Dec 3rd-7th focussed on fixing issues & documentation
-   * release scheduled for **February 28th**
+
    * steps for release:
      * merging `provenance_redesign` into `develop`
      * release from `develop`
@@ -30,7 +31,7 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
        * include link to wiki page with main backward-incompatible changes
      * notify users
        * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced 
-   * after this release, the API of AiiDA 1.0 should remain stable (changes only when problems are discovered)
+   * after this release, **the API of AiiDA 1.0 should remain stable** (changes only when problems are discovered)
 
  * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
    * features
