@@ -39,7 +39,6 @@ launch.run_get_pid
 launch.submit
 
 [aiida.manage]
-fixtures? (ready?)
 
 [aiida.orm]
 Node
