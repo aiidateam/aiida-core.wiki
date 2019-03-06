@@ -1,6 +1,8 @@
 This is a (sub set) of the backward incompatible changes between `aiida-core==0.*` and `aiida-core==1.0.0`.
 For a list of added features and improvements, please refer to the `CHANGELOG.md`.
 
+**Important!** If you are upgrading from a previous version of AiiDA, and you installed with `pip install -e .`, remember to delete all the `.pyc` files or you will get *a lot* of weird errors!
+
 # General
 - Reorganization of some second-level modules. Various classes and functions have been moved, renamed or replaced, for the [current policy see the documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/developer_guide/design/changes.html#the-module-hierarchy-and-importing) [[#2357]](https://github.com/aiidateam/aiida_core/pull/2357)
 - The module `aiida.work` has been renamed to `aiida.engine` and reorganized significantly [[#2524]](https://github.com/aiidateam/aiida_core/pull/2524)
