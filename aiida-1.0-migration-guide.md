@@ -1,4 +1,9 @@
-# Migrating `JobCalculations` to `CalcJobs`
+# Table of contents
+
+ * [[Migrating `JobCalculation` to `CalcJob`]]
+ * [[Migrating the `Parser`]]
+
+# Migrating `JobCalculation` to `CalcJob`
 
 ## 1. Subclass from `aiida.engine.CalcJob` instead of `JobCalculation` 
 You can keep the name of your sub class
@@ -139,7 +144,7 @@ The standard input and output filenames as well as the default parser can be def
 Note that the `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed.
 In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
-# Adapting the `Parser` implementation
+# Migrating the `Parser`
 ## 1. Change the name and signature of the method `parse_from_retrieved`
 The method has changed name from `parse_from_retrieved` to `parse` and the signature of `parse` is now `parse(self, **kwargs)`.
 
