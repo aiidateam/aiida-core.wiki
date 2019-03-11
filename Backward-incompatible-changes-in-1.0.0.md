@@ -1,6 +1,6 @@
 This is a (sub set of) the backward incompatible changes between `aiida-core==0.*` and `aiida-core==1.0.0`.
 
- * See the [[AiiDA 1.0 migration guide]] for instructions on how to migrate plugins
+ * See the [[AiiDA 1.0 plugin migration guide]] for instructions on how to migrate plugins
  * For a list of added features and improvements, please refer to the `CHANGELOG.md`.
 
 **Important!** If you are upgrading from a previous version of AiiDA installed from the git repository with `pip install -e .`, remember to delete all the `.pyc` files (`find . -name "*.pyc" -delete`) or you will get *a lot* of weird errors!
