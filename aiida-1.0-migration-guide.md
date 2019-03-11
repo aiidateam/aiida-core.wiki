@@ -1,7 +1,7 @@
 # Table of contents
 
- * [[Migrating `JobCalculation` to `CalcJob`]]
- * [[Migrating the `Parser`]]
+ * [[Migrating JobCalculation to CalcJob]]
+ * [[Migrating the Parser]]
 
 # Migrating `JobCalculation` to `CalcJob`
 
