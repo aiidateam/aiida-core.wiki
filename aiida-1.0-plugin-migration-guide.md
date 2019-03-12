@@ -116,13 +116,12 @@ Typically this was done as follows:
     local_copy_list = [(single_file.get_file_abs_path(), os.path.join('some/relative/folder', single_file.filename)]
 
 However, this is currently no longer possible as the `get_file_abs_path` method has been removed. (By extension this is also true for sub classes like `UpfData`, `CifData` etc.)
-Currently, a good replacement is not yet in place, but for now one can do:
+The structure of the `local_copy_list` has changed to accommodate this and you can now do:
 
     single_file = SinglefileData()
-    filepath = os.path.join(single_file._repository._get_base_folder().abspath, single_file.filename)
-    local_copy_list = [(filepath, os.path.join('some/relative/folder', single_file.filename)]
+    local_copy_list = [(single_file.uuid, single_file.filename, single_file.filename)]
 
-The interface of the `local_copy_list` and other comparable lists will be changed to simplify this.
+Each tuple in the `local_copy_list` should have length 3, where the first element is the UUID of the node (`SinglefileNode` or `FolderData`), the second element is the relative filepath within the node repository (for the `SinglefileData` this is given by its `filename` attribute) and the final element is the relative path where the file should be copied in the remote folder that is being used for the execution of the `CalcJob`.
 
 
 ## 6. Defining metadata inputs on the spec
