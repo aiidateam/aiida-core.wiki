@@ -9,16 +9,9 @@
 You can keep the name of your sub class
 
 ## 2. Replace `use_methods` with the `define` class method.
-The `define` method works exactly as for `WorkChains`, for detailed explanation see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains)
+The `define` method works exactly as for `WorkChains`, see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains) for details.
 
-In short the `define` method looks like the following:
-
-    @classmethod
-    def define(cls, spec):
-        super(SomeCalcJob, cls).define(spec)
-        spec.input('some_input', valid_type=orm.Int, help='A simple imput')
-
-For example, if you had the following use method:
+Consider the following use method:
 
     @classproperty
     def _use_methods(cls):
@@ -31,16 +24,21 @@ For example, if you had the following use method:
             }
         }
 
-This would translate to:
+This translates to the `define` method:
 
     @classmethod
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
-        spec.input('structure', valid_type=StructureData, help='the input structure')
+        spec.input('some_input', valid_type=orm.Int,
+                   help='A simple input')
+
+All input ports that are defined via `spec.input` are required by default. 
+Use `required=False` in order to make an input port optional.
 
 
-For use methods that used the `additional_parameter` keyword, the `CalcJob` process spec provide input namespaces.
-For example, consider the following use method definition:
+For `use_methods` that used the `additional_parameter` keyword, 
+spec provides input namespaces.
+Consider the following `use_method`:
 
     @classproperty
     def _use_methods(cls):
@@ -58,11 +56,11 @@ This can be translated to the new process spec as follows:
     @classmethod
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
-        spec.input_namespace('pseudos', valid_type=UpfData, help='the input pseudo potentials', dynamic=True)
+        spec.input_namespace('pseudos', valid_type=UpfData, 
+                 help='the input pseudo potentials', dynamic=True)
 
-Note the `dynamic=True` keyword which is essential. This let's the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed.
+Note the `spec.input_namespace` and the `dynamic=True` keyword. This lets the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed.
 
-Note: all input ports that are defined through `spec.input` are required by default. If you want to define an optional port, use `required=False` as a keyword in the `spec.input` call
 
 ## 3. Change the name and signature of the method `_prepare_for_submission`
 The name has change to `prepare_for_submission` and the signature is as follows:
