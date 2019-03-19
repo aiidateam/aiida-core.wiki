@@ -1,17 +1,79 @@
 # Table of contents
 
+ * [Migrating the data types](#migrating-the-data-types)
  * [Migrating `JobCalculation` to `CalcJob`](#Migrating-JobCalculation-to-CalcJob)
  * [Migrating the `Parser`](#migrating-the-parser)
+
+# Migrating the data types
+
+## 1 Run plugin migrator
+Before you actually start modifying imports of AiiDA objects, please run [AiiDA plugin migrator](https://github.com/aiidateam/aiida-plugin-migrator) (click on the link to find the instructions) that will take care of some tedious & boring changes that needs to be performed.
+
+## 2 Make sure the imports are correct.
+Here is a list of some frequent import changes that you may use in your plugin:
+
+replace:
+```
+from aiida.common.datastructures import CalcInfo, CodeInfo
+from aiida.common.exceptions import InputValidationError
+```
+with:
+```
+from aiida.common import CalcInfo, CodeInfo, InputValidationError
+```
+
+replace:
+```
+from aiida.orm.data.structure import StructureData
+from aiida.orm.data.parameter import ParameterData
+from aiida.orm.data.singlefile import SinglefileData
+from aiida.orm.data.remote import RemoteData
+```
+with:
+```
+from aiida.orm import Dict, SinglefileData, StructureData, RemoteData
+```
 
 # Migrating `JobCalculation` to `CalcJob`
 
 ## 1. Subclass from `aiida.engine.CalcJob` instead of `JobCalculation` 
-You can keep the name of your sub class
+You can keep the name of your sub class. Make also sure that it is imported correctly.
 
-## 2. Replace `use_methods` with the `define` class method.
-The `define` method works exactly as for `WorkChains`, see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains) for details.
+replace:
+```
+from aiida.orm.calculation.job import JobCalculation
+```
+with:
+```
+from aiida.engine import CalcJob
+```
 
-Consider the following use method:
+## 2. Remove `_init_internal_param` method
+Instead of using `_init_internal_param` you should specify the default variables as a class variables:
+```
+def _init_internal_params(self):
+    super(SomeCalculation, self)._init_internal_params()
+    self._INPUT_FILE_NAME = 'aiida.inp'
+```
+should be replaced with class variable definition:
+```
+class SomeCalculation(CalcJob):
+...
+    _DEFAULT_INPUT_FILE = 'aiida.inp'
+```
+Which can further be accessed through: `cls._DEFAULT_INPUT_FILE` or `self._DEFAULT_INPUT_FILE`
+
+## 3. Replace `use_methods` with the `define` class method.
+The `define` method works exactly as for `WorkChains`, for detailed explanation see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains)
+
+In short the `define` method looks like the following:
+
+    @classmethod
+    def define(cls, spec):
+        super(SomeCalcJob, cls).define(spec)
+        spec.input('some_input', valid_type=orm.Int, help='A simple imput')
+
+For example, if you had the following use method:
 
     @classproperty
     def _use_methods(cls):
@@ -24,21 +86,16 @@ Consider the following use method:
             }
         }
 
-This translates to the `define` method:
+This would translate to:
 
     @classmethod
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
-        spec.input('some_input', valid_type=orm.Int,
-                   help='A simple input')
-
-All input ports that are defined via `spec.input` are required by default. 
-Use `required=False` in order to make an input port optional.
+        spec.input('structure', valid_type=StructureData, help='the input structure')
 
 
-For `use_methods` that used the `additional_parameter` keyword, 
-spec provides input namespaces.
-Consider the following `use_method`:
+For use methods that used the `additional_parameter` keyword, the `CalcJob` process spec provide input namespaces.
+For example, consider the following use method definition:
 
     @classproperty
     def _use_methods(cls):
@@ -56,13 +113,15 @@ This can be translated to the new process spec as follows:
     @classmethod
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
-        spec.input_namespace('pseudos', valid_type=UpfData, 
-                 help='the input pseudo potentials', dynamic=True)
+        spec.input_namespace('pseudos', valid_type=UpfData, help='the input pseudo potentials', dynamic=True)
 
-Note the `spec.input_namespace` and the `dynamic=True` keyword. This lets the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed.
+Note the `dynamic=True` keyword which is essential. This let's the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed.
 
+Note: all input ports that are defined through `spec.input` are required by default. If you want to define an optional port, use `required=False` as a keyword in the `spec.input` call
 
-## 3. Change the name and signature of the method `_prepare_for_submission`
+Note: some inputs are pre-defined by CalcJob class. Please check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) to get the full list of default inputs.
+
+## 4. Change the name and signature of the method `_prepare_for_submission`
 The name has change to `prepare_for_submission` and the signature is as follows:
 
     def prepare_for_submission(self, folder):
@@ -72,7 +131,7 @@ The name has change to `prepare_for_submission` and the signature is as follows:
         :return: `aiida.common.datastructures.CalcInfo` instance
         """
 
-## 4. Changes in the implementation of `prepare_for_submission`.
+## 5. Changes in the implementation of `prepare_for_submission`.
 The first big change is that as you saw in the previous point, the inputs are no longer passed in as a dictionary.
 Instead, these can be retrieved through `self.inputs`.
 If you are already familiar with `WorkChains`, this works exactly the same.
@@ -106,7 +165,7 @@ In that case you will have to check for the presence of the key in the dictionar
         else:
             optional = None
 
-## 5. Changes in file management and defining the `CalcInfo` datastructure
+## 6. Changes in file management and defining the `CalcInfo` datastructure
 When constructing the `local_copy_list` to be added to the `CalcInfo` datastructure, sometimes one wants to add the content of a `SinglefileData`.
 Typically this was done as follows:
 
@@ -122,7 +181,7 @@ The structure of the `local_copy_list` has changed to accommodate this and you c
 Each tuple in the `local_copy_list` should have length 3, where the first element is the UUID of the node (`SinglefileNode` or `FolderData`), the second element is the relative filepath within the node repository (for the `SinglefileData` this is given by its `filename` attribute) and the final element is the relative path where the file should be copied in the remote folder that is being used for the execution of the `CalcJob`.
 
 
-## 6. Defining metadata inputs on the spec
+## 7. Defining metadata inputs on the spec
 The standard input and output filenames as well as the default parser can be defined through the `spec`:
 
     class SomeCalcJob(engine.CalcJob):
@@ -140,6 +199,29 @@ The standard input and output filenames as well as the default parser can be def
 
 Note that the `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed.
 In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
+
+## 8. Restarting from a previous calculation
+There are two ways of restarting from a previous calculation. The first way would be to make a symlink from the folder with previous calculation. The advantage of this approach is that it is fast (copying files is not performed, only symlink is created). The disadvantage of this approach is that it is not always applicable. You cannot do this if the parent calculation was run on a different machine. Also, if your new calculation may modify the input data - you shouldn't use this approach either.
+
+To implement this approach modify the old way of doing it:
+```
+if parent_calc_folder is not None:
+    comp_uuid = parent_calc_folder.get_computer().uuid
+    remote_path = parent_calc_folder.get_remote_path()
+    calcinfo.remote_symlink_list.append((comp_uuid, remote_path, self._DEFAULT_PARENT_CALC_FLDR_NAME))
+```
+To the new one:
+```
+if 'parent_calc_folder' in self.inputs:
+    comp_uuid = self.inputs.parent_calc_folder.computer.uuid
+    remote_path = self.inputs.parent_calc_folder.get_remote_path()
+    calcinfo.remote_symlink_list.append((comp_uuid, remote_path, self._DEFAULT_PARENT_CALC_FLDR_NAME))
+```
+
+In case you want to run the calculation on a different machine or you are afraid that the old data could be modified by a new run -- you should copy the entire folder. The disadvantage of this approach is that (a) it requires some time to copy the data (b) and it increased the usage of disk space. To implement this in your plugin you should:
+```
+...
+```
 
 # Migrating the `Parser`
 ## 1. Change the name and signature of the method `parse_from_retrieved`
