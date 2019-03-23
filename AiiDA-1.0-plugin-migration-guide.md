@@ -1,38 +1,14 @@
 # Table of contents
 
- * [Migrating the data types](#migrating-the-data-types)
+ * [Migrating imports](#migrating-imports)
  * [Migrating `JobCalculation` to `CalcJob`](#Migrating-JobCalculation-to-CalcJob)
  * [Migrating the `Parser`](#migrating-the-parser)
 
-# Migrating the data types
+# Migrating imports
 
-## 1 Run plugin migrator
-Before you actually start modifying imports of AiiDA objects, please run [AiiDA plugin migrator](https://github.com/aiidateam/aiida-plugin-migrator) (click on the link to find the instructions) that will take care of some tedious & boring changes that needs to be performed.
+Before you start modifying imports of AiiDA objects, please run the [AiiDA plugin migrator](https://github.com/aiidateam/aiida-plugin-migrator) (click on the link to find the instructions) in order to take care of a number of tedious search/replace operations.
 
-## 2 Make sure the imports are correct.
-Here is a list of some frequent import changes that you may use in your plugin:
-
-replace:
-```
-from aiida.common.datastructures import CalcInfo, CodeInfo
-from aiida.common.exceptions import InputValidationError
-```
-with:
-```
-from aiida.common import CalcInfo, CodeInfo, InputValidationError
-```
-
-replace:
-```
-from aiida.orm.data.structure import StructureData
-from aiida.orm.data.parameter import ParameterData
-from aiida.orm.data.singlefile import SinglefileData
-from aiida.orm.data.remote import RemoteData
-```
-with:
-```
-from aiida.orm import Dict, SinglefileData, StructureData, RemoteData
-```
+Note: The plugin migrator will bring you only some of the way. If you discover some replacements that are missing, it's easy to [add them](https://github.com/aiidateam/aiida-plugin-migrator/blob/master/aiida-plugin-migrator.py#L69)!
 
 # Migrating `JobCalculation` to `CalcJob`
 
