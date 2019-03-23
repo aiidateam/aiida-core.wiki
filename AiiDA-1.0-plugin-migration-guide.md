@@ -93,7 +93,7 @@ Note the `spec.input_namespace` and the `dynamic=True` keyword. This lets the en
 
 Note also that some inputs are pre-defined by CalcJob class. Please check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) to get the full list of default inputs.
 
-## 4. Change the name and signature of the method `_prepare_for_submission`
+## 4. Change name, signature and implementation of the method `_prepare_for_submission`
 Please remove the leading underscore and adjust to the new signature:
 
     def prepare_for_submission(self, folder):
@@ -103,13 +103,11 @@ Please remove the leading underscore and adjust to the new signature:
         :return: `aiida.common.datastructures.CalcInfo` instance
         """
 
-## 5. Changes in the implementation of `prepare_for_submission`.
-The first big change is that as you saw in the previous point, the inputs are no longer passed in as a dictionary.
-Instead, these can be retrieved through `self.inputs`.
-If you are already familiar with `WorkChains`, this works exactly the same.
-The inputs will already have been validated, which means that if the spec defined the inputs as required, it is a guarantee that the input will be present in the attribute dictionary returned by `self.inputs`.
-So remove all the custom validation for presence and type in the implementation of `prepare_for_submission`.
-For example, if the spec defines an input `structure` of type `StructureData` that is required, do *not* do the following:
+Inputs are no longer passed in as a dictionary but retrieved through `self.inputs` (same as with `WorkChains`).
+
+Importantly, the inputs provided as well as their type have already been validated - if the spec defined an input as required the input is guaranteed to be present in `self.inputs`. All boilerplate code for validation of presence and type can be removed in `prepare_for_submission`.
+
+For example, if the spec defines an input `structure` of type `StructureData` that is required, instead of:
 
     try:
         structure = inputdict.pop('structure')
@@ -119,12 +117,11 @@ For example, if the spec defines an input `structure` of type `StructureData` th
     if not isinstance(structure, StructureData):
         raise InputValidationError('the input structure should be a StructureData')
 
-Instead, to get the structure you can simply get it:
+Simply do:
 
     structure = self.inputs.structure
 
-The exception is of course for input ports that are *not* required *and* do not specify a default.
-In that case you will have to check for the presence of the key in the dictionary.
+Only for input ports that are *not* required *and* do not specify a default you still need to check for the presence of the key in the dictionary.
 
     @classmethod
     def define(cls, spec):
@@ -136,6 +133,8 @@ In that case you will have to check for the presence of the key in the dictionar
             optional = self.inputs.optional
         else:
             optional = None
+
+(In this simple example, the check could be avoided by setting `default=None` for the optional input).
 
 ## 6. Changes in file management and defining the `CalcInfo` datastructure
 When constructing the `local_copy_list` to be added to the `CalcInfo` datastructure, sometimes one wants to add the content of a `SinglefileData`.
