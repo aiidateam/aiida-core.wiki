@@ -134,8 +134,6 @@ Only for input ports that are *not* required *and* do not specify a default you 
         else:
             optional = None
 
-(In this simple example, the check could be avoided by setting `default=None` for the optional input).
-
 ## 6. Changes in file management and defining the `CalcInfo` datastructure
 When constructing the `local_copy_list` to be added to the `CalcInfo` datastructure, sometimes one wants to add the content of a `SinglefileData`.
 Typically this was done as follows:
