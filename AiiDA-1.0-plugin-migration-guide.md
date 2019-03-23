@@ -170,10 +170,10 @@ Naturally, this procedure also works for subclasses of `SinglefileData` such as 
 ## 5. Restarting from a previous calculation
 There are two ways of restarting from a previous calculation
 
- A. Make a symlink from the folder with previous calculation.
- B. Copy the folder from the previous calculation.
+ 1. Make a symlink from the folder with previous calculation.
+ 2. Copy the folder from the previous calculation.
 
-The advantage of approach A is that symlinking is fast. The disadvantage is that it won't work if the parent calculation was run on a different machine, and you shouldn't use it if your new calculation can modify data in the symlinked folder.
+The advantage of approach 1 is that symlinking is fast. The disadvantage is that it won't work if the parent calculation was run on a different machine, and you shouldn't use it if your new calculation can modify data in the symlinked folder.
 
 The old way of symlinking was:
 ```
@@ -190,7 +190,7 @@ if 'parent_calc_folder' in self.inputs:
     calcinfo.remote_symlink_list.append((comp_uuid, remote_path, self._DEFAULT_PARENT_CALC_FLDR_NAME))
 ```
 
-If you want to run the calculation on a different machine or you are afraid that the old data could be modified by a new run you should choose approach B, taking into account that this requires time and disk space to copy the data. To implement this in your plugin you should:
+If you want to run the calculation on a different machine or you are afraid that the old data could be modified by a new run you should choose approach 2, taking into account that this requires time and disk space to copy the data. To implement this in your plugin you should:
 ```
 ...to write
 ```
