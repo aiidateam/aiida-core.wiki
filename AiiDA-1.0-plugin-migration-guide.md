@@ -25,19 +25,19 @@ from aiida.engine import CalcJob
 ```
 
 ## 2. Remove `_init_internal_param` method
-Instead of using `_init_internal_param` you should specify the default variables as a class variables:
+Instead of defining default variables in `_init_internal_param`:
 ```
 def _init_internal_params(self):
     super(SomeCalculation, self)._init_internal_params()
     self._INPUT_FILE_NAME = 'aiida.inp'
 ```
-should be replaced with class variable definition:
+include them as class variables:
 ```
 class SomeCalculation(CalcJob):
 ...
     _DEFAULT_INPUT_FILE = 'aiida.inp'
 ```
-Which can further be accessed through: `cls._DEFAULT_INPUT_FILE` or `self._DEFAULT_INPUT_FILE`
+And access them via `cls._DEFAULT_INPUT_FILE` or `self._DEFAULT_INPUT_FILE`
 
 ## 2. Replace `use_methods` with the `define` class method.
 The `define` method works exactly as for `WorkChains`, see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains) for details.
