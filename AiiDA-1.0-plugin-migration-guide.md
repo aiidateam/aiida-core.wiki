@@ -134,21 +134,25 @@ Only for input ports that are *not* required *and* do not specify a default you 
         else:
             optional = None
 
-## 4. Changes in file management and defining the `CalcInfo` datastructure
-When constructing the `local_copy_list` to be added to the `CalcInfo` datastructure, sometimes one wants to add the content of a `SinglefileData`.
-Typically this was done as follows:
+## 4. Changes to the `local_copy_list`
+
+This is an example of adding a `SinglefileData` to the `local_copy_list` of the `CalcInfo` in 0.12:
 
     single_file = SinglefileData()
-    local_copy_list = [(single_file.get_file_abs_path(), os.path.join('some/relative/folder', single_file.filename)]
+    local_copy_list = [(single_file.get_file_abs_path(), 
+        os.path.join('some/relative/folder', single_file.filename)]
 
-However, this is currently no longer possible as the `get_file_abs_path` method has been removed. (By extension this is also true for sub classes like `UpfData`, `CifData` etc.)
-The structure of the `local_copy_list` has changed to accommodate this and you can now do:
+The `get_file_abs_path` method has been removed, and the structure of the `local_copy_list` has changed to accommodate this. You can now do:
 
     single_file = SinglefileData()
     local_copy_list = [(single_file.uuid, single_file.filename, single_file.filename)]
 
-Each tuple in the `local_copy_list` should have length 3, where the first element is the UUID of the node (`SinglefileNode` or `FolderData`), the second element is the relative filepath within the node repository (for the `SinglefileData` this is given by its `filename` attribute) and the final element is the relative path where the file should be copied in the remote folder that is being used for the execution of the `CalcJob`.
+Each tuple in the `local_copy_list` should have length 3 and contain:
+ 1. the UUID of the node (`SinglefileNode` or `FolderData`)
+ 2. the relative file path within the node repository (for the `SinglefileData` this is given by its `filename` attribute)
+ 4. the relative path where the file should be copied in the remote folder used for the execution of the `CalcJob`
 
+Naturally, this procedure also works for subclasses of `SinglefileData` such as `UpfData`, `CifData` etc.
 
 ## 5. Defining metadata inputs on the spec
 The standard input and output filenames as well as the default parser can be defined through the `spec`:
