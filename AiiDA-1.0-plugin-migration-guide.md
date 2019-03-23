@@ -93,7 +93,7 @@ Note the `spec.input_namespace` and the `dynamic=True` keyword. This lets the en
 
 Note also that some inputs are pre-defined by CalcJob class. Please check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) to get the full list of default inputs.
 
-## 4. Change name, signature and implementation of the method `_prepare_for_submission`
+## 3. Change name, signature and implementation of the method `_prepare_for_submission`
 Please remove the leading underscore and adjust to the new signature:
 
     def prepare_for_submission(self, folder):
@@ -134,7 +134,7 @@ Only for input ports that are *not* required *and* do not specify a default you 
         else:
             optional = None
 
-## 6. Changes in file management and defining the `CalcInfo` datastructure
+## 4. Changes in file management and defining the `CalcInfo` datastructure
 When constructing the `local_copy_list` to be added to the `CalcInfo` datastructure, sometimes one wants to add the content of a `SinglefileData`.
 Typically this was done as follows:
 
@@ -150,7 +150,7 @@ The structure of the `local_copy_list` has changed to accommodate this and you c
 Each tuple in the `local_copy_list` should have length 3, where the first element is the UUID of the node (`SinglefileNode` or `FolderData`), the second element is the relative filepath within the node repository (for the `SinglefileData` this is given by its `filename` attribute) and the final element is the relative path where the file should be copied in the remote folder that is being used for the execution of the `CalcJob`.
 
 
-## 7. Defining metadata inputs on the spec
+## 5. Defining metadata inputs on the spec
 The standard input and output filenames as well as the default parser can be defined through the `spec`:
 
     class SomeCalcJob(engine.CalcJob):
@@ -169,7 +169,7 @@ The standard input and output filenames as well as the default parser can be def
 Note that the `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed.
 In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
-## 8. Restarting from a previous calculation
+## 6. Restarting from a previous calculation
 There are two ways of restarting from a previous calculation. The first way would be to make a symlink from the folder with previous calculation. The advantage of this approach is that it is fast (copying files is not performed, only symlink is created). The disadvantage of this approach is that it is not always applicable. You cannot do this if the parent calculation was run on a different machine. Also, if your new calculation may modify the input data - you shouldn't use this approach either.
 
 To implement this approach modify the old way of doing it:
