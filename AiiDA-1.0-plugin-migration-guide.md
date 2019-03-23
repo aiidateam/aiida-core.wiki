@@ -94,7 +94,7 @@ Note the `spec.input_namespace` and the `dynamic=True` keyword. This lets the en
 Note also that some inputs are pre-defined by CalcJob class. Please check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) to get the full list of default inputs.
 
 ## 4. Change the name and signature of the method `_prepare_for_submission`
-The name has change to `prepare_for_submission` and the signature is as follows:
+Please remove the leading underscore and adjust to the new signature:
 
     def prepare_for_submission(self, folder):
         """Create the input files from the input nodes passed to this instance of the `CalcJob`.
