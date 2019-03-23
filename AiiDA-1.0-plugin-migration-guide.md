@@ -23,20 +23,32 @@ from aiida.engine import CalcJob
 ```
 You can keep the name of your subclass.
 
-## 2. Remove `_init_internal_param` method
-Instead of defining default variables in `_init_internal_param`:
+## 2. Replace `_init_internal_params` method by `define` class method
+
+Instead of defining default variables in `_init_internal_params`:
 ```
 def _init_internal_params(self):
     super(SomeCalculation, self)._init_internal_params()
     self._INPUT_FILE_NAME = 'aiida.inp'
+    self._OUTPUT_FILE_NAME = 'aiida.out'
+    self._default_parser = 'quantumespresso.pw'
 ```
-include them as class variables:
-```
-class SomeCalculation(CalcJob):
-...
-    _DEFAULT_INPUT_FILE = 'aiida.inp'
-```
-And access them via `cls._DEFAULT_INPUT_FILE` or `self._DEFAULT_INPUT_FILE`
+include them via class variables & the metadata of the input spec:
+
+    class SomeCalcJob(engine.CalcJob):
+
+        # Default input and output files
+        _DEFAULT_INPUT_FILE = 'aiida.in'
+        _DEFAULT_OUTPUT_FILE = 'aiida.out'
+
+        @classmethod
+        def define(cls, spec):
+            super(SomeCalcJob, cls).define(spec)
+            spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE, non_db=True)
+            spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE, non_db=True)
+            spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw', non_db=True)
+
+The `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed. In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
 ## 2. Replace `use_methods` with the `define` class method.
 The `define` method works exactly as for `WorkChains`, see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains) for details.
@@ -154,36 +166,23 @@ Each tuple in the `local_copy_list` should have length 3 and contain:
 
 Naturally, this procedure also works for subclasses of `SinglefileData` such as `UpfData`, `CifData` etc.
 
-## 5. Defining metadata inputs on the spec
-The standard input and output filenames as well as the default parser can be defined through the `spec`:
 
-    class SomeCalcJob(engine.CalcJob):
+## 5. Restarting from a previous calculation
+There are two ways of restarting from a previous calculation
 
-        # Default input and output files
-        _DEFAULT_INPUT_FILE = 'aiida.in'
-        _DEFAULT_OUTPUT_FILE = 'aiida.out'
+ A. Make a symlink from the folder with previous calculation.
+ B. Copy the folder from the previous calculation.
 
-        @classmethod
-        def define(cls, spec):
-            super(SomeCalcJob, cls).define(spec)
-            spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE, non_db=True)
-            spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE, non_db=True)
-            spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw', non_db=True)
+The advantage of approach A is that symlinking is fast. The disadvantage is that it won't work if the parent calculation was run on a different machine, and you shouldn't use it if your new calculation can modify data in the symlinked folder.
 
-Note that the `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed.
-In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
-
-## 6. Restarting from a previous calculation
-There are two ways of restarting from a previous calculation. The first way would be to make a symlink from the folder with previous calculation. The advantage of this approach is that it is fast (copying files is not performed, only symlink is created). The disadvantage of this approach is that it is not always applicable. You cannot do this if the parent calculation was run on a different machine. Also, if your new calculation may modify the input data - you shouldn't use this approach either.
-
-To implement this approach modify the old way of doing it:
+The old way of symlinking was:
 ```
 if parent_calc_folder is not None:
     comp_uuid = parent_calc_folder.get_computer().uuid
     remote_path = parent_calc_folder.get_remote_path()
     calcinfo.remote_symlink_list.append((comp_uuid, remote_path, self._DEFAULT_PARENT_CALC_FLDR_NAME))
 ```
-To the new one:
+Replace this by:
 ```
 if 'parent_calc_folder' in self.inputs:
     comp_uuid = self.inputs.parent_calc_folder.computer.uuid
@@ -191,9 +190,9 @@ if 'parent_calc_folder' in self.inputs:
     calcinfo.remote_symlink_list.append((comp_uuid, remote_path, self._DEFAULT_PARENT_CALC_FLDR_NAME))
 ```
 
-In case you want to run the calculation on a different machine or you are afraid that the old data could be modified by a new run -- you should copy the entire folder. The disadvantage of this approach is that (a) it requires some time to copy the data (b) and it increased the usage of disk space. To implement this in your plugin you should:
+If you want to run the calculation on a different machine or you are afraid that the old data could be modified by a new run you should choose approach B, taking into account that this requires time and disk space to copy the data. To implement this in your plugin you should:
 ```
-...
+...to write
 ```
 
 # Migrating the `Parser`
