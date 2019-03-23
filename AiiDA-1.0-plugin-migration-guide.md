@@ -13,9 +13,7 @@ Note: The plugin migrator will bring you only some of the way. If you discover s
 # Migrating `JobCalculation` to `CalcJob`
 
 ## 1. Subclass from `aiida.engine.CalcJob` instead of `JobCalculation` 
-You can keep the name of your sub class. Make also sure that it is imported correctly.
-
-replace:
+In case the plugin migrator hasn't already taken care of this,  replace:
 ```
 from aiida.orm.calculation.job import JobCalculation
 ```
@@ -23,6 +21,7 @@ with:
 ```
 from aiida.engine import CalcJob
 ```
+You can keep the name of your subclass.
 
 ## 2. Remove `_init_internal_param` method
 Instead of defining default variables in `_init_internal_param`:
