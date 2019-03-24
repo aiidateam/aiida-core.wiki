@@ -243,24 +243,23 @@ Note: We recommend defining exit codes in the `spec`. It is also possible to def
 
 
 ## 4. Adding output nodes to the calculation
-Instead of returning a tuple of outputs at the end of the parser function, one can use the function `self.out` at anytime during the `parse` function to attach an output to the `CalcJobNode` that represent the execution of the `CalcJob` class.
-For example, calling the following:
+Instead of returning a tuple of outputs after parsing is completed,
+use the function `self.out` at any point in the `parse` function in order to attach an output node to the `CalcJobNode` representing the execution of the `CalcJob` class.
+
+For example, this adds a `Dict` node as an output with the link label `results`.
 
     output_results = {'some_key': 1}
     self.out('results', Dict(dict=output_results))
 
-Will add a `Dict` node as an output with the label `results`.
-
-Since the `CalcJob` is expected to produce some outputs, it is a best practice to also define those on the process spec.
-At the end of the parsing these will be validated.
-Like inputs, an output can both be required or not.
-If a required output is missing after parsing, the calculation will be marked as failed.
+If you would like aiida to check that your parser has returned the expected outputs, you can define those in the Process `spec`:
 
     @classmethod
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
-        spec.ouput('results', valid_type=Dict, required=True, help='the results of the calculation')
-        spec.ouput('structure', valid_type=StructureData, required=False, help='optional relaxed structure')
+        spec.output('results', valid_type=Dict, required=True, help='the results of the calculation')
+        spec.output('structure', valid_type=StructureData, required=False, help='optional relaxed structure')
+
+Like inputs, outputs can be required or not. If a required output is missing after parsing, the calculation is marked as failed.
 
 ## 5. Accessing the `CalcJobNode` itself from the parser
 To access the `CalcJobNode` to access any of the input nodes, you can use the property `self.node`.
