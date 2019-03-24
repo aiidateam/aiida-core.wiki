@@ -44,9 +44,9 @@ include them via class variables & the metadata of the input spec:
         @classmethod
         def define(cls, spec):
             super(SomeCalcJob, cls).define(spec)
-            spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE, non_db=True)
-            spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE, non_db=True)
-            spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw', non_db=True)
+            spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE)
+            spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE)
+            spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw')
 
 The `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed. In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
@@ -72,7 +72,7 @@ This translates to the `define` method:
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
         spec.input('some_input', valid_type=orm.Int,
-                   help='A simple input')
+            help='A simple input')
 
 All input ports that are defined via `spec.input` are required by default.
 Use `required=False` in order to make an input port optional.
@@ -99,7 +99,7 @@ This can be translated to the new process spec as follows:
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
         spec.input_namespace('pseudos', valid_type=UpfData,
-                 help='the input pseudo potentials', dynamic=True)
+            help='the input pseudo potentials', dynamic=True)
 
 Note the `spec.input_namespace` and the `dynamic=True` keyword. This lets the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed.
 
