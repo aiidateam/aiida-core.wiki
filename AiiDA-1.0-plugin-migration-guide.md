@@ -197,7 +197,7 @@ If you want to run the calculation on a different machine or you are afraid that
 
 # Migrating the `Parser`
 ## 1. Change the name and signature of the method `parse_from_retrieved`
-The method has changed name from `parse_from_retrieved` to `parse` and the signature of `parse` is now `parse(self, **kwargs)`.
+The method has changed name from `parse_from_retrieved` to `parse` and the signature is now `parse(self, **kwargs)`.
 
 ## 2. Accessing the raw output files retrieved by the engine
 To get the `FolderData` node with the raw data retrieved by the engine, use the following:
@@ -207,18 +207,26 @@ To get the `FolderData` node with the raw data retrieved by the engine, use the 
     except exceptions.NotExistent:
         return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
 
-## 3. Signalling the result of parsing
-As you can see in the above example, the return signature of the `parse` function has also changed.
-One used to return a boolean and a tuple to indicate parsing successfullness and the parsed nodes that should be attached as outputs.
-In the new parser, one should return *nothing* or an instance of `aiida.engine.ExitCode` to indicate that the calculation and/or parsing failed.
-One can construct an `ExitCode` very easily and return it, for example:
+## 3. Signalling errors during parsing
+
+As shown in the above example, the return signature of `parse` has changed as well.
+In aiida 0.12., we used to return a boolean (signalling whether parsing was successful) plus the list of output nodes:
+
+    def parse(self, **kwargs):
+        success = False
+        node_list = []
+
+        if some_problem:
+            self.logger.error("No retrieved folder found")
+            return success, node_list
+
+This has been replaced by returning an `aiida.engine.ExitCode` - or *nothing*, if parsing is successful. Adding output nodes is handled by `self.out` (see next section).
 
     def parse(self, **kwargs):
         if some_error:
-            return aiida.engine.ExitCode(418)
+            return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
 
-What number to use is up to the developer, but it is advised to not define them in the parser, but rather on the `CalcJob` class.
-Just as the `WorkChain` the spec of a `CalcJob` allows you to define exit codes like so:
+Here, we are using an exit code defined in the `spec` of a `CalcJob` like so:
 
     class SomeCalcJob(engine.CalcJob):
 
@@ -227,13 +235,12 @@ Just as the `WorkChain` the spec of a `CalcJob` allows you to define exit codes 
             super(SomeCalcJob, cls).define(spec)
             spec.exit_code(100, 'ERROR_NO_RETRIEVED_FOLDER', message='The retrieved folder data node could not be accessed.')
 
-In the parser, these exit codes can then easily be referenced to be returned as shown in the earlier example:
+Note: We recommend defining exit codes in the `spec`. It is also possible to define them directly in the parser, however:
 
     def parse(self, **kwargs):
         if some_error:
-            return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
+            return aiida.engine.ExitCode(418)
 
-This will tell the engine that `CalcJob` failed and it will set the exit status to the integer defined by the exit code on the process specification.
 
 ## 4. Adding output nodes to the calculation
 Instead of returning a tuple of outputs at the end of the parser function, one can use the function `self.out` at anytime during the `parse` function to attach an output to the `CalcJobNode` that represent the execution of the `CalcJob` class.
