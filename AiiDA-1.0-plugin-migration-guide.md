@@ -296,5 +296,6 @@ If you would like aiida to check that your parser has returned the expected outp
 
 Like inputs, outputs can be required or not. If a required output is missing after parsing, the calculation is marked as failed.
 
-## 5. Accessing the `CalcJobNode` itself from the parser
-To access the `CalcJobNode` to access any of the input nodes, you can use the property `self.node`.
+## 5. Accessing the `CalcJobNode` and its inputs from the parser
+
+In order to access inputs of the original calculation, you can use the property `self.node` to get the `CalcJobNode`. Example: `self.node.inputs.structure`.
