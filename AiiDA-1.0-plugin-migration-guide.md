@@ -10,6 +10,10 @@ Before you start modifying imports of AiiDA objects, please run the [AiiDA plugi
 
 Note: The plugin migrator will bring you only some of the way. If you discover some replacements that are missing, it's easy to [add them](https://github.com/aiidateam/aiida-plugin-migrator/blob/master/aiida-plugin-migrator.py#L69)!
 
+## Currently not covered by plugin migrator
+
+ * `DataFactory('parameter')` => `DataFactory('dict')`
+
 # Migrating `JobCalculation` to `CalcJob`
 
 ## 1. Subclass from `aiida.engine.CalcJob` instead of `JobCalculation` 
