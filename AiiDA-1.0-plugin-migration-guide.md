@@ -1,6 +1,7 @@
 # Table of contents
 
  * [Migrating imports](#migrating-imports)
+ * [Migrating `Data` sub classes](#migrating-data-sub-classes)
  * [Migrating `JobCalculation` to `CalcJob`](#Migrating-JobCalculation-to-CalcJob)
  * [Migrating the `Parser`](#migrating-the-parser)
 
@@ -13,6 +14,32 @@ Note: The plugin migrator will bring you only some of the way. If you discover s
 ## Currently not covered by plugin migrator
 
  * `DataFactory('parameter')` => `DataFactory('dict')`
+
+# Migration `Data` sub classes
+In `aiida-core<=0.12.*`, the `Data` node sub class, implemented some magic to automatically call certain methods if the corresponding keywords were passed in the constructor, while making sure that those specific keywords were also not passed on to the parent's constructor. For example, for a `Data` sub class `Dict`, if one constructed it with the keyword `dict`, the constructor would call `set_dict` and remove the keyword from the `kwargs` before calling the constructor of the `Data` base class.
+
+This is no longer supported and now, for any `Data` sub classes, you have to implement the constructor yourself and do whatever you want. Take as an example the `Dict` data sub class:
+```
+class Dict(Data):
+    """`Data` sub class to represent a dictionary."""
+
+    def __init__(self, **kwargs):
+        """Store a dictionary as a `Node` instance.
+
+        :param dict: the dictionary to set
+        """
+        dictionary = kwargs.pop('dict', None)
+        super(Dict, self).__init__(**kwargs)
+        if dictionary:
+            self.set_dict(dictionary)
+```
+Note that we allow the user to pass the keyword `dict` with a dictionary.
+We first pop this value from the `kwargs`, using the `pop(key, None)` syntax to make sure it will simply return `None` instead of excepting if the key is not present.
+Then we pass the remaining `kwargs` to the parent constructor.
+**This step is very important and if you forget this line, the node will be unusable and except.**
+Finally, after having called the super, we can do something with the `dictionary` if it was actually passed.
+Here you are no longer restricted to the name of the method, `set_dict`, as it is no longer called automatically, and you can in principle choose whatever you like
+
 
 # Migrating `JobCalculation` to `CalcJob`
 
