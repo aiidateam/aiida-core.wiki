@@ -21,7 +21,7 @@ In `aiida-core<=0.12.*`, the `Data` Node class implemented some magic to automat
 
 Take `Dict` (formerly `ParameterData`) as an example: if constructed with the keyword `dict`, the constructor would call `set_dict` and remove the keyword from the `kwargs` before calling the constructor of the `Data` base class.
 
-This magic has been dropped in favor of the standard python approch - you have the freedom (but also the duty) to implement your constructor as needed by your class. Take as an example the new `Dict` data sub class:
+This magic has been dropped in favor of the standard python approach - you now have the freedom (but also the duty) to implement the constructor as needed by your class. Take as an example the new `Dict` data sub class:
 ```
 class Dict(Data):
     """`Data` sub class to represent a dictionary."""
