@@ -84,7 +84,13 @@ Parser
 
 [aiida.plugins]
 entry_point
-factories
+CalculationFactory
+DataFactory
+DbImporterFactory
+ParserFactory
+SchedulerFactory
+TransportFactory
+WorkflowFactory
 
 [aiida.restapi]
 
