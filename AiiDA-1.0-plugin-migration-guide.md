@@ -85,6 +85,10 @@ include them via class variables & the metadata of the input spec:
 
 The `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed. In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
+To access the value of the other metadata options:
+- if you are inside a method of the `CalcJob` class (e.g. in `parse_for_submission`), you can do `self.inputs.metadata.options.output_filename`);
+- from a stored `CalcJobNode`, instead, you can do `node.get_option('output_filename')`.
+
 ## 2. Replace `use_methods` with the `define` class method.
 The `define` method works exactly as for `WorkChains`, see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains) for details.
 
