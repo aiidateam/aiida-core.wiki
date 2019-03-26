@@ -248,10 +248,8 @@ To get the `FolderData` node with the raw data retrieved by the engine, use the 
     except exceptions.NotExistent:
         return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
 
-    # Note: you'll be able to switch to "with" soon
-    handle = output_folder.open('output_file_name')
-    self.out('output_link_label', SinglefileData(file=handle))
-    handle.close()
+    with output_folder.open('output_file_name') as handle:
+        self.out('output_link_label', SinglefileData(file=handle))
 
 ## 3. Signalling errors during parsing
 
