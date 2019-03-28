@@ -142,9 +142,16 @@ This can be translated to the new process spec as follows:
         spec.input_namespace('pseudos', valid_type=UpfData,
             help='the input pseudo potentials', dynamic=True)
 
-Note the `spec.input_namespace` and the `dynamic=True` keyword. This lets the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed.
+The `spec.input_namespace` and the `dynamic=True` keyword lets the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed. Example usage when setting up the calculation:
 
-Note also that some inputs are pre-defined by CalcJob class. Please check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) to get the full list of default inputs.
+    inputs = {
+         ...
+         'pseudos': { 'Si': si_upf, 'C': c_upf },
+         ...
+    }
+
+
+**Note:** some inputs are **pre-defined by CalcJob** class. Check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) for the full list of default inputs.
 
 ## 3. Change name, signature and implementation of the method `_prepare_for_submission`
 Please remove the leading underscore and adjust to the new signature:
