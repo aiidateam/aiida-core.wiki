@@ -304,7 +304,7 @@ For example, this adds a `Dict` node as an output with the link label `results`.
     output_results = {'some_key': 1}
     self.out('results', Dict(dict=output_results))
 
-If you would like aiida to check that your parser has returned the expected outputs, you can define those in the Process `spec`:
+By default, you will need to declare your outputs in the spec of the Process:
 
     @classmethod
     def define(cls, spec):
@@ -314,6 +314,12 @@ If you would like aiida to check that your parser has returned the expected outp
         spec.default_output_node = 'results'
 
 Like inputs, outputs can be required or not. If a required output is missing after parsing, the calculation is marked as failed.
+
+You can choose to forego this check to gain flexibility by making the outputs dynamic in the spec:
+
+        spec.outputs.dynamic = True
+        spec.outputs.valid_type = Data
+
 
 ## 5. Accessing the `CalcJobNode` and its inputs from the parser
 
