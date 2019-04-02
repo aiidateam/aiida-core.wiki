@@ -82,6 +82,9 @@ include them via class variables & the metadata of the input spec:
             spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE)
             spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE)
             spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw')
+            # Override default withmpi=False
+            spec.input('metadata.options.withmpi', valid_type=bool, default=True)
+
 
 The `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed. In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
