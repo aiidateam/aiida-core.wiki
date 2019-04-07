@@ -217,6 +217,10 @@ Each tuple in the `local_copy_list` should have length 3 and contain:
 
 Naturally, this procedure also works for subclasses of `SinglefileData` such as `UpfData`, `CifData` etc.
 
+**Note:** If you are creating an input file inside the `Calculation` and don't want to go through a node, you can simply use the `folder`:
+
+        with io.StringIO(configure.configure_string) as handle:
+            folder.create_file_from_filelike(handle, filename='input.txt', mode='w')
 
 ## 5. Restarting from a previous calculation
 There are two ways of restarting from a previous calculation
