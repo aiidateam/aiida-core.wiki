@@ -181,12 +181,14 @@ inputs = {
 ## 3. Change name, signature and implementation of the method `_prepare_for_submission`
 Please remove the leading underscore and adjust to the new signature:
 
-    def prepare_for_submission(self, folder):
-        """Create the input files from the input nodes passed to this instance of the `CalcJob`.
+```python
+def prepare_for_submission(self, folder):
+    """Create the input files from the input nodes passed to this instance of the `CalcJob`.
 
-        :param folder: an `aiida.common.folders.Folder` to temporarily write files on disk
-        :return: `aiida.common.datastructures.CalcInfo` instance
-        """
+    :param folder: an `aiida.common.folders.Folder` to temporarily write files on disk
+    :return: `aiida.common.datastructures.CalcInfo` instance
+    """
+```
 
 Inputs are no longer passed in as a dictionary but retrieved through `self.inputs` (same as with `WorkChains`).
 
@@ -194,43 +196,53 @@ Importantly, the inputs provided as well as their type have already been validat
 
 For example, if the spec defines an input `structure` of type `StructureData` that is required, instead of:
 
-    try:
-        structure = inputdict.pop('structure')
-    except KeyError:
-        raise InputValidationError('No structure was passed in the inputs')
+```python
+try:
+    structure = inputdict.pop('structure')
+except KeyError:
+    raise InputValidationError('No structure was passed in the inputs')
 
-    if not isinstance(structure, StructureData):
-        raise InputValidationError('the input structure should be a StructureData')
+if not isinstance(structure, StructureData):
+    raise InputValidationError('the input structure should be a StructureData')
+```
 
 Simply do:
 
-    structure = self.inputs.structure
+```python
+structure = self.inputs.structure
+```
 
 Only for input ports that are *not* required *and* do not specify a default you still need to check for the presence of the key in the dictionary.
 
-    @classmethod
-    def define(cls, spec):
-        super(SomeCalcJob, cls).define(spec)
-        spec.input('optional', valid_type=Int, required=False, help='an optional input')
+```python
+@classmethod
+def define(cls, spec):
+    super(SomeCalcJob, cls).define(spec)
+    spec.input('optional', valid_type=Int, required=False, help='an optional input')
 
-    def prepare_for_submission(self, folder):
-        if 'optional' in self.inputs:
-            optional = self.inputs.optional
-        else:
-            optional = None
+def prepare_for_submission(self, folder):
+    if 'optional' in self.inputs:
+        optional = self.inputs.optional
+    else:
+        optional = None
+```
 
 ## 4. Changes to the `local_copy_list`
 
 This is an example of adding a `SinglefileData` to the `local_copy_list` of the `CalcInfo` in 0.12:
 
-    single_file = SinglefileData()
-    local_copy_list = [(single_file.get_file_abs_path(), 
-        os.path.join('some/relative/folder', single_file.filename)]
+```python
+single_file = SinglefileData()
+local_copy_list = [(single_file.get_file_abs_path(), 
+    os.path.join('some/relative/folder', single_file.filename)]
+```
 
 The `get_file_abs_path` method has been removed, and the structure of the `local_copy_list` has changed to accommodate this. You can now do:
 
-    single_file = SinglefileData()
-    local_copy_list = [(single_file.uuid, single_file.filename, single_file.filename)]
+```python
+single_file = SinglefileData()
+local_copy_list = [(single_file.uuid, single_file.filename, single_file.filename)]
+```
 
 Each tuple in the `local_copy_list` should have length 3 and contain:
  1. the UUID of the node (`SinglefileNode` or `FolderData`)
@@ -241,9 +253,11 @@ Naturally, this procedure also works for subclasses of `SinglefileData` such as 
 
 **Note:** If you are creating an input file inside the `Calculation` and don't want to go through a node, you can simply use the `folder` argument of `prepare_for_submission`:
 
-    import io
-    with io.StringIO("my string") as handle:
-        folder.create_file_from_filelike(handle, filename='input.txt', mode='w')
+```python
+import io
+with io.StringIO("my string") as handle:
+    folder.create_file_from_filelike(handle, filename='input.txt', mode='w')
+```
 
 ## 5. Restarting from a previous calculation
 There are two ways of restarting from a previous calculation
