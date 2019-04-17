@@ -45,6 +45,18 @@ We first pop this value from the `kwargs`, using the `pop(key, None)` syntax to 
 Finally, after having called `super`, we can process the `dictionary` (if it was actually passed).
 You can choose to continue to do so in a `set_dict` method but you can in principle choose whatever you like.
 
+## An important note on the `__init__` method of `Data` nodes
+Note that not `__init__` is called only when constructing a **new** node, but **not** when reloading an existing node.
+
+Therefore, you cannot use `__init__` to set properties on the class that you need to use also for reloaded nodes, as these will not be there when (re)loading a node from the database. E.g., by doing by `self.my_property = xxx` in the `__init__`, then `load_node(yyy).my_property` will *not* be available. Instead, for instance, define `my_property` as a property:
+
+```python
+class MyData(Data):
+    @property
+    def my_property(self):
+        return xxx
+```
+
 # Migrating `JobCalculation` to `CalcJob`
 
 ## 1. Subclass from `aiida.engine.CalcJob` instead of `JobCalculation` 
