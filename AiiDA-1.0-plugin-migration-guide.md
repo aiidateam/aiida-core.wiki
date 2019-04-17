@@ -92,9 +92,9 @@ class SomeCalcJob(engine.CalcJob):
     @classmethod
     def define(cls, spec):
         super(SomeCalcJob, cls).define(spec)
-        spec.input('metadata.options.input_filename', valid_type=six.string_t
-        spec.input('metadata.options.output_filename', valid_type=six.string_
-        spec.input('metadata.options.parser_name', valid_type=six.string_type
+        spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE)
+        spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE)
+        spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw')
         # Override default withmpi=False
         spec.input('metadata.options.withmpi', valid_type=bool, default=True)
 ```
