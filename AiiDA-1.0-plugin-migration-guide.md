@@ -82,21 +82,22 @@ def _init_internal_params(self):
 ```
 include them via class variables & the metadata of the input spec:
 
-    class SomeCalcJob(engine.CalcJob):
+```python
+class SomeCalcJob(engine.CalcJob):
 
-        # Default input and output files
-        _DEFAULT_INPUT_FILE = 'aiida.in'
-        _DEFAULT_OUTPUT_FILE = 'aiida.out'
+    # Default input and output files
+    _DEFAULT_INPUT_FILE = 'aiida.in'
+    _DEFAULT_OUTPUT_FILE = 'aiida.out'
 
-        @classmethod
-        def define(cls, spec):
-            super(SomeCalcJob, cls).define(spec)
-            spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE)
-            spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE)
-            spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw')
-            # Override default withmpi=False
-            spec.input('metadata.options.withmpi', valid_type=bool, default=True)
-
+    @classmethod
+    def define(cls, spec):
+        super(SomeCalcJob, cls).define(spec)
+        spec.input('metadata.options.input_filename', valid_type=six.string_t
+        spec.input('metadata.options.output_filename', valid_type=six.string_
+        spec.input('metadata.options.parser_name', valid_type=six.string_type
+        # Override default withmpi=False
+        spec.input('metadata.options.withmpi', valid_type=bool, default=True)
+```
 
 The `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed. In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
@@ -111,24 +112,27 @@ The `define` method works exactly as for `WorkChains`, see its [documentation](h
 
 Consider the following use method:
 
-    @classproperty
-    def _use_methods(cls):
-        return {
-            'structure': {
-                'valid_types': StructureData,
-                'additional_parameter': None,
-                'linkname': 'structure',
-                'docstring': 'the input structure',
-            }
+```python
+@classproperty
+def _use_methods(cls):
+    return {
+        'structure': {
+            'valid_types': StructureData,
+            'additional_parameter': None,
+            'linkname': 'structure',
+            'docstring': 'the input structure',
         }
+    }
+```
 
 This translates to the `define` method:
-
-    @classmethod
-    def define(cls, spec):
-        super(SomeCalcJob, cls).define(spec)
-        spec.input('some_input', valid_type=orm.Int,
-            help='A simple input')
+```python
+@classmethod
+def define(cls, spec):
+    super(SomeCalcJob, cls).define(spec)
+    spec.input('some_input', valid_type=orm.Int,
+        help='A simple input')
+```
 
 All input ports that are defined via `spec.input` are required by default.
 Use `required=False` in order to make an input port optional.
@@ -138,32 +142,38 @@ For `use_methods` that used the `additional_parameter` keyword,
 spec provides input namespaces.
 Consider the following `use_method`:
 
-    @classproperty
-    def _use_methods(cls):
-        return {
-            'structure': {
-                'valid_types': UpfData,
-                'additional_parameter': 'kind',
-                'linkname': 'pseudos',
-                'docstring': 'the input pseudo potentials',
-            }
+```python
+@classproperty
+def _use_methods(cls):
+    return {
+        'structure': {
+            'valid_types': UpfData,
+            'additional_parameter': 'kind',
+            'linkname': 'pseudos',
+            'docstring': 'the input pseudo potentials',
         }
+    }
+```
 
 This can be translated to the new process spec as follows:
 
-    @classmethod
-    def define(cls, spec):
-        super(SomeCalcJob, cls).define(spec)
-        spec.input_namespace('pseudos', valid_type=UpfData,
-            help='the input pseudo potentials', dynamic=True)
+```python
+@classmethod
+def define(cls, spec):
+    super(SomeCalcJob, cls).define(spec)
+    spec.input_namespace('pseudos', valid_type=UpfData,
+        help='the input pseudo potentials', dynamic=True)
+```
 
 The `spec.input_namespace` and the `dynamic=True` keyword lets the engine know that the namespace can receive inputs that are not yet explicitly defined, because at the time of definition we do not know how many or under which keys the `UpfData` will be passed. Example usage when setting up the calculation:
 
-    inputs = {
-         ...
-         'pseudos': { 'Si': si_upf, 'C': c_upf },
-         ...
-    }
+```python
+inputs = {
+     ...
+     'pseudos': { 'Si': si_upf, 'C': c_upf },
+     ...
+}
+```
 
 
 **Note:** some inputs are **pre-defined by CalcJob** class. Check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) for the full list of default inputs.
