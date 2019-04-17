@@ -22,7 +22,7 @@ In `aiida-core<=0.12.*`, the `Data` Node class implemented some magic to automat
 Take `Dict` (formerly `ParameterData`) as an example: if constructed with the keyword `dict`, the constructor would call `set_dict` and remove the keyword from the `kwargs` before calling the constructor of the `Data` base class.
 
 This magic has been dropped in favor of the standard python approach - you now have the freedom (but also the duty) to implement the constructor as needed by your class. Take as an example the new `Dict` data sub class:
-```
+```python
 class Dict(Data):
     """`Data` sub class to represent a dictionary."""
 
@@ -61,11 +61,11 @@ class MyData(Data):
 
 ## 1. Subclass from `aiida.engine.CalcJob` instead of `JobCalculation` 
 In case the plugin migrator hasn't already taken care of this,  replace:
-```
+```python
 from aiida.orm.calculation.job import JobCalculation
 ```
 with:
-```
+```python
 from aiida.engine import CalcJob
 ```
 You can keep the name of your subclass.
@@ -73,7 +73,7 @@ You can keep the name of your subclass.
 ## 2. Replace `_init_internal_params` method by `define` class method
 
 Instead of defining default variables in `_init_internal_params`:
-```
+```python
 def _init_internal_params(self):
     super(SomeCalculation, self)._init_internal_params()
     self._INPUT_FILE_NAME = 'aiida.inp'
@@ -244,14 +244,14 @@ There are two ways of restarting from a previous calculation
 The advantage of approach 1 is that symlinking is fast. The disadvantage is that it won't work if the parent calculation was run on a different machine, and you shouldn't use it if your new calculation can modify data in the symlinked folder.
 
 The old way of symlinking was:
-```
+```python
 if parent_calc_folder is not None:
     comp_uuid = parent_calc_folder.get_computer().uuid
     remote_path = parent_calc_folder.get_remote_path()
     calcinfo.remote_symlink_list.append((comp_uuid, remote_path, self._DEFAULT_PARENT_CALC_FLDR_NAME))
 ```
 Replace this by:
-```
+```python
 if 'parent_calc_folder' in self.inputs:
     comp_uuid = self.inputs.parent_calc_folder.computer.uuid
     remote_path = self.inputs.parent_calc_folder.get_remote_path()
