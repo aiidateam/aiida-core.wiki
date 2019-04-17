@@ -275,11 +275,14 @@ If you want to run the calculation on a different machine or you are afraid that
 
 # Migrating the `Parser`
 ## 1. Change the name and signature of the method `parse_from_retrieved`
-The method has changed name from `parse_from_retrieved` to `parse` and the signature is now `parse(self, retrieved_temporary_folder, **kwargs)`.
+The method has changed name from `parse_from_retrieved` to `parse` and the signature is now `parse(self, retrieved_temporary_folder=None, **kwargs)`, the `retrieved_temporary_folder` argument will be passed as a keyword argument to the parse function.
 
 The `retrieved_temporary_folder` is an absolute path to a temporary folder on disk (that will be automatically deleted after the parsing is done) that is by default empty (but can contain data if you specify file to temporarily retrieve in the `retrieve_temporary_list` attribute on the `CalcInfo` instance in `CalcJob.prepare_for_submission`).
 
 ## 2. Accessing the raw output files retrieved by the engine
+
+> `output_folder.open(relative_path)` replaces the deprecated `output_folder.get_abs_path(relative_path)`.
+
 To get the `FolderData` node with the raw data retrieved by the engine, use the following:
 
     try:
