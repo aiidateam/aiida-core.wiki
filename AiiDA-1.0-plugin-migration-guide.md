@@ -295,52 +295,61 @@ The `retrieved_temporary_folder` is an absolute path to a temporary folder on di
 
 ## 2. Accessing the raw output files retrieved by the engine
 
-> `output_folder.open(relative_path)` replaces the deprecated `output_folder.get_abs_path(relative_path)`.
+`output_folder.open(relative_path)` replaces the deprecated `output_folder.get_abs_path(relative_path)`.
 
 To get the `FolderData` node with the raw data retrieved by the engine, use the following:
 
-    try:
-        output_folder = self.retrieved
-    except exceptions.NotExistent:
-        return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
+```python
+try:
+    output_folder = self.retrieved
+except exceptions.NotExistent:
+    return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
 
-    with output_folder.open('output_file_name') as handle:
-        self.out('output_link_label', SinglefileData(file=handle))
+with output_folder.open('output_file_name') as handle:
+    self.out('output_link_label', SinglefileData(file=handle))
+```
 
 ## 3. Signalling errors during parsing
 
 As shown in the above example, the return signature of `parse` has changed as well.
 In aiida 0.12., we used to return a boolean (signalling whether parsing was successful) plus the list of output nodes:
 
-    def parse(self, **kwargs):
-        success = False
-        node_list = []
+```python
+def parse(self, **kwargs):
+    success = False
+    node_list = []
 
-        if some_problem:
-            self.logger.error("No retrieved folder found")
-            return success, node_list
+    if some_problem:
+        self.logger.error("No retrieved folder found")
+        return success, node_list
+```
 
 This has been replaced by returning an `aiida.engine.ExitCode` - or *nothing*, if parsing is successful. Adding output nodes is handled by `self.out` (see next section).
 
-    def parse(self, **kwargs):
-        if some_error:
-            return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
+```python
+def parse(self, **kwargs):
+    if some_error:
+        return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
+```
 
 Here, we are using an exit code defined in the `spec` of a `CalcJob` like so:
 
-    class SomeCalcJob(engine.CalcJob):
+```python
+class SomeCalcJob(engine.CalcJob):
 
-        @classmethod
-        def define(cls, spec):
-            super(SomeCalcJob, cls).define(spec)
-            spec.exit_code(100, 'ERROR_NO_RETRIEVED_FOLDER', message='The retrieved folder data node could not be accessed.')
+    @classmethod
+    def define(cls, spec):
+        super(SomeCalcJob, cls).define(spec)
+        spec.exit_code(100, 'ERROR_NO_RETRIEVED_FOLDER', message='The retrieved folder data node could not be accessed.')
+```
 
 Note: We recommend defining exit codes in the `spec`. It is also possible to define them directly in the parser, however:
 
-    def parse(self, **kwargs):
-        if some_error:
-            return aiida.engine.ExitCode(418)
-
+```python
+def parse(self, **kwargs):
+    if some_error:
+        return aiida.engine.ExitCode(418)
+```
 
 ## 4. Adding output nodes to the calculation
 Instead of returning a tuple of outputs after parsing is completed,
@@ -348,25 +357,30 @@ use the function `self.out` at any point in the `parse` function in order to att
 
 For example, this adds a `Dict` node as an output with the link label `results`.
 
-    output_results = {'some_key': 1}
-    self.out('results', Dict(dict=output_results))
+```python
+output_results = {'some_key': 1}
+self.out('results', Dict(dict=output_results))
+```
 
 By default, you will need to declare your outputs in the spec of the Process:
 
-    @classmethod
-    def define(cls, spec):
-        super(SomeCalcJob, cls).define(spec)
-        spec.output('results', valid_type=Dict, required=True, help='the results of the calculation')
-        spec.output('structure', valid_type=StructureData, required=False, help='optional relaxed structure')
-        spec.default_output_node = 'results'
+```python
+@classmethod
+def define(cls, spec):
+    super(SomeCalcJob, cls).define(spec)
+    spec.output('results', valid_type=Dict, required=True, help='the results of the calculation')
+    spec.output('structure', valid_type=StructureData, required=False, help='optional relaxed structure')
+    spec.default_output_node = 'results'
+```
 
 Like inputs, outputs can be required or not. If a required output is missing after parsing, the calculation is marked as failed.
 
 You can choose to forego this check to gain flexibility by making the outputs dynamic in the spec:
 
-        spec.outputs.dynamic = True
-        spec.outputs.valid_type = Data
-
+```python
+    spec.outputs.dynamic = True
+    spec.outputs.valid_type = Data
+```
 
 ## 5. Accessing the `CalcJobNode` and its inputs from the parser
 
