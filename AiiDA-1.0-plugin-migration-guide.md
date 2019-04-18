@@ -102,7 +102,7 @@ class SomeCalcJob(engine.CalcJob):
 The `parser_name` key will be used by the engine to load the correct parser class after the calculation has completed. In this example, the engine will call `ParserFactory('quantumespresso.pw')` which will load the `PwParser` class of the `aiida-quantumespresso` package.
 
 To access the value of the other metadata options:
-- if you are inside a method of the `CalcJob` class (e.g. in `parse_for_submission`), you can do `self.inputs.metadata.options.output_filename`);
+- if you are inside a method of the `CalcJob` class (e.g. in `prepare_for_submission`), you can do `self.inputs.metadata.options.output_filename`);
 - from a stored `CalcJobNode`, instead, you can do `node.get_option('output_filename')`.
 
 **Note:** The code above is just an example - you don't *need* to expose filenames via `metadata.options` if you don't want users to be able to modify them.
@@ -288,8 +288,8 @@ If you want to run the calculation on a different machine or you are afraid that
 ```
 
 # Migrating the `Parser`
-## 1. Change the name and signature of the method `parse_from_retrieved`
-The method has changed name from `parse_from_retrieved` to `parse` and the signature is now `parse(self, retrieved_temporary_folder=None, **kwargs)`, the `retrieved_temporary_folder` argument will be passed as a keyword argument to the parse function.
+## 1. Change the name and signature of the method `parse_with_retrieved`
+The method has changed name from `parse_with_retrieved` to `parse` and the signature is now `parse(self, retrieved_temporary_folder=None, **kwargs)`, the `retrieved_temporary_folder` argument will be passed as a keyword argument to the parse function.
 
 The `retrieved_temporary_folder` is an absolute path to a temporary folder on disk (that will be automatically deleted after the parsing is done) that is by default empty (but can contain data if you specify file to temporarily retrieve in the `retrieve_temporary_list` attribute on the `CalcInfo` instance in `CalcJob.prepare_for_submission`).
 
