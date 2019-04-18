@@ -105,7 +105,7 @@ To access the value of the other metadata options:
 - if you are inside a method of the `CalcJob` class (e.g. in `parse_for_submission`), you can do `self.inputs.metadata.options.output_filename`);
 - from a stored `CalcJobNode`, instead, you can do `node.get_option('output_filename')`.
 
-**Note:** The code above is just an example - you don't *need* to expose filenames via `medatadat.options` if you don't want users to be able to modify them.
+**Note:** The code above is just an example - you don't *need* to expose filenames via `metadata.options` if you don't want users to be able to modify them.
 
 ## 2. Replace `use_methods` with the `define` class method.
 The `define` method works exactly as for `WorkChains`, see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains) for details.
