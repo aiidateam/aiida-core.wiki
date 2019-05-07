@@ -9,9 +9,10 @@ Contributor wiki - please read before making a pull request!
 
 * [[Setting up your development environment|Development environment]]
 * [[Branch descriptions]]
-* [[Writing Code]]
+* [[Writing code]]
 * [[Writing tests]]
 * [[Writing documentation]]
+* [[Git style requirements]]
 * [[Making a pull request]]
 
 Maintainer wiki
