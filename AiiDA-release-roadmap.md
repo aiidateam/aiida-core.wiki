@@ -34,7 +34,7 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
    * after this release, **the API of AiiDA 1.0 should remain stable** (changes only when problems are discovered)
 
  * v1.0.0b2: updates & usability improvements from the plugin migration workshop
-   * release scheduled for **April 8th**
+   * released **April 9th**
 
  * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
    * features
