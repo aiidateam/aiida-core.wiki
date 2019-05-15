@@ -28,7 +28,7 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
  * v1.0.0b2: updates & usability improvements from the plugin migration workshop
    * released **April 9th, 2019**
 
- * v1.0.0b3: bug fixes for the AiiDA workflow tutorial
+ * v1.0.0b3: bug fixes & usability improvements for the AiiDA workflow tutorial
    * released **May 15th, 2019**
 
 
