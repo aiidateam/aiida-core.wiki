@@ -23,7 +23,7 @@
 already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
    * Coding week Nov 12th-16th focussed on renaming nodes & migrations
    * Coding week Dec 3rd-7th focussed on fixing issues & documentation
-   * after this release, **the API of AiiDA 1.0 should remain stable** (changes only when problems are discovered)
+   * **After this release, the API of AiiDA 1.0 should remain stable** (changes only when problems are discovered). This enables plugin authors to start migrating plugins.
 
  * v1.0.0b2: updates & usability improvements from the plugin migration workshop
    * released **April 9th, 2019**
