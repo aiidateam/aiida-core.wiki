@@ -13,7 +13,7 @@
    * Completed in `provenance_redesign`, **will be released in v1.0.0b1**
  
  * v1.0.0b1: [finalize names of links, class hierarchy, etc.](https://github.com/aiidateam/aiida_core/projects/10)
-   * released **March 12th**
+   * released **March 12th, 2019**
    * work included:
      * finalize names of links, class hierarchy, etc.
      * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test
@@ -23,39 +23,25 @@
 already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight syntax changes)
    * Coding week Nov 12th-16th focussed on renaming nodes & migrations
    * Coding week Dec 3rd-7th focussed on fixing issues & documentation
-
-   * steps for release:
-     * merging `provenance_redesign` into `develop`
-     * release from `develop`
-     * notify developers
-       * include link to wiki page with main backward-incompatible changes
-     * notify users
-       * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`, introduced 
    * after this release, **the API of AiiDA 1.0 should remain stable** (changes only when problems are discovered)
 
  * v1.0.0b2: updates & usability improvements from the plugin migration workshop
-   * released **April 9th**
+   * released **April 9th, 2019**
+
+ * v1.0.0b3: bug fixes for the AiiDA workflow tutorial
+   * released **May 15th, 2019**
+
 
  * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
    * features
      * enable migration of AiiDA export files from v0.3 to v0.4
+   * steps for release
+     * notify developers
+       * include link to wiki page with main backward-incompatible changes
+     * notify users
+       * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`)
+
 
  * [v1.1](https://github.com/aiidateam/aiida_core/milestone/17):
     * Faster SQLA implementation (setting extras/adding to groups)
     * Django with jsonb fields
-
-## Details
-
-As of August 2018, there are two major projects blocking the 1.0 release of aiida-core:
-[The management of link types](https://github.com/aiidateam/aiida_core/issues/301) and [the migration of the verdi command line interface to click](https://github.com/aiidateam/aiida_core/projects/3).
-
-The migration of verdi to click is nearing completion, while the link types project is more complex. 
-Given that much of current aiida development is happening in the `develop` branch, it becomes ever more important to provide a pre-release from `develop` that is understood to be good for regular use and can be tested by plugin developers.
-
-Besides these two projects, there are a number of issues related to the new workflow engine that are likely to occur in everyday use and will leave the database in a state that is confusing to the user, without the tools to inspect or solve it. These have now been collected in [a project](https://github.com/aiidateam/aiida_core/projects/1) and will be fixed as soon as possible, and made available in alpha releases in order to get the enormous amount of work that has gone into `develop` into the hands of AiiDA users.
-
-Other alpha releases will fix some other crucial problems and desirable improvements:
- * Fix the issue with inefficient implementation of groups and extras in SqlAlchemy
- * Improve the current export format at least to be able to export/import basic missing things: logs, extras, comments and anything missing
-
-Addressing the management of link types will allow to release the first beta v1.0.0b1.
