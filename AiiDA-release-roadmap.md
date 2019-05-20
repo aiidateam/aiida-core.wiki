@@ -40,8 +40,6 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
        * include link to wiki page with main backward-incompatible changes
      * notify users
        * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`)
-
-
- * [v1.1](https://github.com/aiidateam/aiida_core/milestone/17):
+  * Django with jsonb fields:
     * Faster SQLA implementation (setting extras/adding to groups)
     * Django with jsonb fields
