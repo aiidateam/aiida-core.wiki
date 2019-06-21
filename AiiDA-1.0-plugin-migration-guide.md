@@ -107,7 +107,7 @@ To access the value of the other metadata options:
 
 **Note:** The code above is just an example - you don't *need* to expose filenames via `metadata.options` if you don't want users to be able to modify them.
 
-## 2. Replace `use_methods` with the `define` class method.
+## 3. Replace `use_methods` with the `define` class method.
 The `define` method works exactly as for `WorkChains`, see its [documentation](https://aiida-core.readthedocs.io/en/provenance_redesign/concepts/workflows.html#workchains) for details.
 
 Consider the following use method:
@@ -178,7 +178,7 @@ inputs = {
 
 **Note:** some inputs are **pre-defined by CalcJob** class. Check [here](https://github.com/aiidateam/aiida_core/blob/059e326dbe8c10c78615417fa0bbafb0099eab02/aiida/engine/processes/calcjobs/calcjob.py#L45) for the full list of default inputs.
 
-## 3. Change name, signature and implementation of the method `_prepare_for_submission`
+## 4. Change name, signature and implementation of the method `_prepare_for_submission`
 Please remove the leading underscore and adjust to the new signature:
 
 ```python
@@ -227,7 +227,7 @@ def prepare_for_submission(self, folder):
         optional = None
 ```
 
-## 4. Changes to the `local_copy_list`
+## 5. Changes to the `local_copy_list`
 
 This is an example of adding a `SinglefileData` to the `local_copy_list` of the `CalcInfo` in 0.12:
 
@@ -259,7 +259,25 @@ with io.StringIO("my string") as handle:
     folder.create_file_from_filelike(handle, filename='input.txt', mode='w')
 ```
 
-## 5. Restarting from a previous calculation
+## 6. Replacing the deprecated `retrieve_singlefile_list`
+The `retrieve_singlefile_list` has been deprecated. The reason for its existence was to fix an intrinsic inefficiency with the `retrieve_list`. Imagine a code that produces an output file that you want to retrieve, but you do not want to parse and store a derivation of the content as a node, but rather you just want to store the file as a `SinglefileData` node as a whole. Any file that gets retrieved through the `retrieve_list` is *also* stored in the repo of the calculation node. When you then create a `SinglefileData` node out of those, you are again storing the content of the file, effectively duplicating the content. If this is done often, the repository bloats unnecessarily.
+
+The `retrieve_singlefile_list` was the solution, where the specified files would not be stored in the `retrieved` folder but the engine would automatically turn them into `SinglefileData` nodes and attach them as outputs.
+
+This behavior can be reproduced with the more general `retrieve_temporary_list`. Just like files in the `retrieve_singlefile_list`, they will be retrieved, but not permanently stored in the `retrieved` folder. The files will be stored in a temporary folder and passed to the `Parser.parse` method as the `retrieved_temporary_folder` argument. Here you will find the files from the `retrieve_temporary_list`. You can now do whatever you want with these. Parse their content and store them in whatever node types you want. For the `SinglefileData` it would look something like:
+```python
+def parse(self, **kwargs):
+    from aiida.orm import SinglefileData
+
+    temporary_folder = kwargs['retrieved_temporary_folder']
+
+    with temporary_folder.open('some_output_file.txt', 'rb') as handle:
+        node = orm.SinglefileData(file=handle)
+        self.out('output_file', node)
+```
+
+
+## 7. Restarting from a previous calculation
 There are two ways of restarting from a previous calculation
 
  1. Make a symlink to the folder with the previous calculation.
