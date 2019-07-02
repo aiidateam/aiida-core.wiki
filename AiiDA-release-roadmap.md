@@ -31,8 +31,14 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
  * v1.0.0b3: bug fixes & usability improvements for the AiiDA workflow tutorial
    * released **May 15th, 2019**
 
+ * v1.0.0b4: bug fixes including two major ones
+   * released **June 24th, 2019**
+
+ * v1.0.0b5: bug fixes
+   * scheduled **Mid July 2019**
 
  * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
+   * scheduled **End July 2019**
    * features
      * enable migration of AiiDA export files from v0.3 to v0.4
    * steps for release
