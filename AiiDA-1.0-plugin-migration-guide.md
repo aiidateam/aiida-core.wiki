@@ -95,7 +95,7 @@ class SomeCalcJob(engine.CalcJob):
         spec.input('metadata.options.input_filename', valid_type=six.string_types, default=cls._DEFAULT_INPUT_FILE)
         spec.input('metadata.options.output_filename', valid_type=six.string_types, default=cls._DEFAULT_OUTPUT_FILE)
         spec.input('metadata.options.parser_name', valid_type=six.string_types, default='quantumespresso.pw')
-        # Override default withmpi=False
+        # withmpi defaults to "False" in aiida-core 1.0. Below, we override to default to withmpi=True
         spec.input('metadata.options.withmpi', valid_type=bool, default=True)
 ```
 
