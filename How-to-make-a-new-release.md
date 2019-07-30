@@ -115,21 +115,11 @@ Commit and push -- your branch is now ready to be released!
 ## Merging
 
 ### Merge release branch into master
-Now that the release branch is ready, merge it back into master via a pull request. Make sure you have the master and release branch checked out locally and that they are both fully up to date:
+Now that the release branch is ready, merge it back into master via a pull request:
+Make sure the `release_v0.9.0` branch in your fork is up to date, go to Github and create a pull request to the `master` branch of the official repository named `Release version v0.9.0`
+(Note: you can also create the PR from the `release_v0.9.0` branch of the official repository, if you have access to it).
 
-    git checkout release_v0.9.0
-    git pull origin release_v0.9.0
-    git checkout master
-    git pull origin master
-
-Then while on the master branch, merge the release branch and push it to your forked repository:
-
-    git merge release_v0.9.0
-    git push fork master
-
-Now go to Github and create a pull request from `fork:master` into `origin:master` named `Release version v0.9.0`. 
-
-After the pull request has been approved, we pull the merge commit to your local master branch, tag the final merge commit and push it to the remote:
+After the pull request has been approved and merged, pull the changes into your local master branch, tag the final merge commit and push it to the remote:
 
     git pull origin master
     git tag -a v0.9.0 -m 'v0.9.0'
