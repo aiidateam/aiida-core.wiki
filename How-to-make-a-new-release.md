@@ -189,7 +189,8 @@ The output should reference the new released version of AiiDA.
 
 ## Dependent repositories and announcements
 1. Update dependent repositories:
-  * [aiida_core_base-docker](https://github.com/aiidateam/aiida_core_base-docker)
+  * [aiida-docker-base](https://github.com/aiidateam/aiida-docker-base)
+  * [aiida-docker-stack](https://github.com/aiidateam/aiida-docker-stack)
   * [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)
   * [aiidalab-metapkg](https://github.com/aiidalab/aiidalab-metapkg)
 2. Update [aiida.net](http://www.aiida.net/wp-admin/)
