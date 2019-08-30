@@ -4,7 +4,6 @@ Creating a new release consists of the following steps:
 1. [Prepare release branch](#preparing-the-release-branch)
 1. [Final updates and checks](#final-updates-and-checks)
 1. [Merge](#merging)
-1. [Create PyPI build](#create-pypi-build)
 1. [Dependent repositories and announcements](#dependent-repositories-and-announcements)
 
 In the following, we assume that the latest release was `v0.8.1`.
@@ -146,7 +145,24 @@ After this, create a pull request from the newly created branch into develop. Wh
 
 With the release tag created, the new release can be built and uploaded to the package repository.
 
-## Create PyPI build
+## Dependent repositories and announcements
+1. PyPI build: There is an automatic travis hook that should deploy your latest version to PyPI. Nothing to be done! For reference, the old instructions are included [below](#manual-pypi-deployment)
+1. Update dependent repositories:
+   * [aiida-docker-base](https://github.com/aiidateam/aiida-docker-base)
+   * [aiida-docker-stack](https://github.com/aiidateam/aiida-docker-stack)
+   * [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)
+   * [aiidalab-metapkg](https://github.com/aiidalab/aiidalab-metapkg)
+1. Update [aiida.net](http://www.aiida.net/wp-admin/)
+   * Download page: provide links to the changelog, github and a download link (via github) pointing to the release tag. Update the list of previous releases.
+   * Add a news entry referencing the new release.
+1. Announcements 
+   * Send a new message on Mailinglist
+   * Facebook
+   * Twitter
+
+
+## Manual PyPI deployment
+
 To ensure we build from a clean repository, clone a new copy of the repository and checkout the latest release
 
     git clone git@github.com:aiidateam/aiida_core release
@@ -187,17 +203,3 @@ Finally, to verify that everything worked, create a fresh virtual environment an
     pip install aiida
 
 The output should reference the new released version of AiiDA.
-
-## Dependent repositories and announcements
-1. Update dependent repositories:
-  * [aiida-docker-base](https://github.com/aiidateam/aiida-docker-base)
-  * [aiida-docker-stack](https://github.com/aiidateam/aiida-docker-stack)
-  * [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)
-  * [aiidalab-metapkg](https://github.com/aiidalab/aiidalab-metapkg)
-2. Update [aiida.net](http://www.aiida.net/wp-admin/)
-  * Download page: provide links to the changelog, github and a download link (via github) pointing to the release tag. Update the list of previous releases.
-  * Add a news entry referencing the new release.
-4. Announcements 
-  * Send a new message on Mailinglist
-  * Facebook
-  * Twitter
