@@ -152,6 +152,7 @@ With the release tag created, the new release can be built and uploaded to the p
    * [aiida-docker-stack](https://github.com/aiidateam/aiida-docker-stack)
    * [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)
    * [aiidalab-metapkg](https://github.com/aiidalab/aiidalab-metapkg) (also has travis hook for PyPI deployment)
+   * [aiidalab-registry](https://github.com/aiidalab/aiidalab-registry) **Just for aiida-1.0:** edit `plugins.json` to point back to master branch, and remove version from `pip_url`
 1. Update [aiida.net](http://www.aiida.net/wp-admin/)
    * Download page: provide links to the changelog, github and a download link (via github) pointing to the release tag. Update the list of previous releases.
    * Add a news entry referencing the new release.
