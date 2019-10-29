@@ -9,7 +9,7 @@ Contributor wiki - please read before making a pull request!
 
 * [[Setting up your development environment|Development environment]]
 * [[Branch descriptions]]
-* [[Writing code]]
+* [[Coding style]]
 * [[Writing tests]]
 * [[Writing documentation]]
 * [[Git style requirements]]
