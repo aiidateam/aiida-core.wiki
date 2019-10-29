@@ -2,10 +2,10 @@ Getting the code
 ++++++++++++++++
 
 * [[fork|https://help.github.com/articles/fork-a-repo/]] the [[aiida_core|https://github.com/aiidateam/aiida_core)]] repository
-* ``git clone`` your fork to have a local copy
-* | set up a remote ``upstream`` to the official ``aiida_core`` repository:  
-  ``git remote add upstream https://github.com/aiidateam/aiida-core.git``
-
+* ``git clone`` your fork to have a local copy. 
+* Check out [[the right branch|Branch-descriptions]] and create a new one for your development:
+  ``git checkout develop``
+  ``git checkout -b my-new-addition``
 
 Pre-commit hooks
 ++++++++++++++++
