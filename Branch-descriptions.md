@@ -1,9 +1,9 @@
-AiiDA adopts the [[gitflow|http://nvie.com/posts/a-successful-git-branching-model/]] branching model.
+AiiDA adopts the [[gitflow|http://nvie.com/posts/a-successful-git-branching-model/]] branching model and uses the following main branches:
 
-Brief description of the branches on the `aiida_core` repository:
+* **develop**: contains the latest development version of the code (the default branch when cloning the repository). Contributors should **make pull requests for new features, documentation improvements and bug fixes to this branch.**
 
-* **master**: contains the latest stable release. Releases are tagged, e.g. `v0.12.2`.
+* **master**: points to the latest stable release tag, e.g. `v0.12.2`. Only updated by maintainers.
 
-* **develop**: the main development branch. Pull requests from forks/branches should be made to this branch.
+* **release_v1.0.0**: release branch for the next stable release, e.g. `v1.0.0`. Only updated by maintainers.
 
-* **release_v0.12.3**: release branch (next release: `v0.12.3`), created and released by maintainers.
+* **support/v0.12.x**: branch for bug fixes for earlier AiiDA versions, e.g. `v0.12.x`. Pull requests with bug fixes for aiida-core `v0.12.x` should be made to this branch.
