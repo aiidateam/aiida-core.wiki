@@ -1,7 +1,5 @@
-.. highlight:: rst
-
-| This wiki collects practical tips and guidelines on how to *contribute* to ``aiida-core``.  
-| For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[AiiDA documentation|https://aiida-core.readthedocs.io/en/stable/]].
+This wiki collects practical tips and guidelines on how to *contribute* to ``aiida-core``.  
+For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[AiiDA documentation|https://aiida-core.readthedocs.io/en/stable/]].
 
 
 Contributor wiki - please read before making a pull request!
