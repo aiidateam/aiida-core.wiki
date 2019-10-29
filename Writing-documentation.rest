@@ -1,32 +1,36 @@
-| AiiDA uses [[Sphinx|http://www.sphinx-doc.org]]. See:
+Improving the documentation to AiiDA is both straightforward and valuable.
 
-* a great introduction to `ReStructured Text (RST) <http://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html>`_
+AiiDA uses [[Sphinx|http://www.sphinx-doc.org]]. See:
+
+* a great `introduction to ReStructured Text (RST) <http://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html>`_
 * the official `Sphinx documentation <http://sphinx-doc.org>`_
 * the [[AiiDA sphinx cheatsheet|http://aiida-core.readthedocs.io]]
 
-In particular, sphinx produces html versions of both the handwritten documentation located in ``/docs/``
-and the API documentation, which is extracted automatically from the AiiDA source code (e.g. from `python docstrings of classes and functions <#How-to-format-docstrings>`_).
-
-Updating the documentation
---------------------------
+Updating the handwritten documentation
+--------------------------------------
 
 * Modify relevant doc strings or ``.rst`` files in
-  the ``/docs/source/`` folder, not in ``/docs/build``
+  the ``/docs/source/`` folder (not in ``/docs/build``)
 
-* Make sure that all relevant ``.rst`` files are added
-  to relevant ``index.rst`` files (table of contents)
+* Add new ``.rst`` files to the relevant ``index.rst`` files (table of contents)
 
-* Run ``make`` in the ``/docs`` folder
+* Run ``make html`` in the ``/docs`` folder
 
-* Fix warnings, if any
+* Open ``build/html/index.html`` to check the result
 
-**Note:** By default, the build will exit at the first warning encountered.
-Use ``make debug`` in order to continue the build when warnings are encountered.
+* | Fix warnings, if any.  
+  **Note:** The continuous integration tests on your PR will fail, if warnings are encountered while building the documentation.
 
-How To Format Docstrings
-------------------------
+Updating the automatic API documentation
+----------------------------------------
 
-Sphinx will do most of the work for you, if you format the docstrings appropriately::
+The AiiDA documentation includes an [[documentation of the entire AiiDA API|https://aiida-core.readthedocs.io/en/latest/apidoc/aiida.html]] that is extracted automatically from the AiiDA source code,
+namely from the python docstrings of modules, functions and classes.
+
+If the docstrings are formatted appropriately, sphinx will do most of the work for you::
+
+    """
+    Description of the function.
 
     :param parameter: some notes on input parameter
     :type parameter: str
@@ -34,4 +38,5 @@ Sphinx will do most of the work for you, if you format the docstrings appropriat
     :return returned: some note on what is returned
     :rtype: str
 
-    :raise Errors: Notes on warnings raised
+    :raises ValueError: Notes on the type of exception raised
+    """
