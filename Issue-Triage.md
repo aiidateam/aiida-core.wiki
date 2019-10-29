@@ -1,3 +1,9 @@
+[![Percentage of issues still open](https://isitmaintained.com/badge/open/aiidateam/aiida-core.svg)](https://isitmaintained.com/project/aiidateam/aiida-core "Percentage of issues still open") 
+[![Bugs](https://img.shields.io/github/issues/aiidateam/aiida-core/type%2Fbug.svg)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aopen+is%3Aissue+label%3A%22type%2Fbug%22+sort%3Areactions-%2B1-desc)
+[![Feature Requests](https://img.shields.io/github/issues/aiidateam/aiida-core/type%2Ffeature%20request.svg)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aopen+is%3Aissue+label%3A%22type%2Ffeature%20request%22+sort%3Areactions-%2B1-desc)
+[![Average time to resolve an issue](http://isitmaintained.com/badge/resolution/aiidateam/aiida-core.svg)](http://isitmaintained.com/project/aiidateam/aiida-core "Average time to resolve an issue")
+
+
 Good practises for [triaging](https://www.merriam-webster.com/dictionary/triage) issues.
 
 ## Before assigning a developer
