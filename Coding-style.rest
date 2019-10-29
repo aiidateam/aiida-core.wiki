@@ -1,9 +1,9 @@
-Coding style
-^^^^^^^^^^^^
+If you follow the instructions to [[set up your development environment|Development environment]], the AiiDA coding style is largely **enforced automatically using pre-commit hooks**.
 
-The AiiDA coding style is largely enforced **automatically** using [[pre-commit hooks|Development environment]].
+This document mainly acts as a reference.
 
-This document 
+AiiDA Coding Style
+^^^^^^^^^^^^^^^^^^
 
 * Code should conform to the PEP8 guidelines (https://www.python.org/dev/peps/pep-0008/).
 * When compatible, adhere to the [[Google Python Styleguide|https://github.com/google/styleguide/blob/gh-pages/pyguide.md]]
