@@ -35,10 +35,13 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
    * released **June 24th, 2019**
 
  * v1.0.0b5: bug fixes
-   * scheduled **Mid July 2019**
+   * scheduled **July 16th 2019**
+
+ * v1.0.0b6: bug fixes
+   * scheduled **August 29th 2019**
 
  * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
-   * ~~scheduled **End July 2019**~~ hard limit: **1st of November 2019**; exact day in October to be decided before MARVEL review in September
+   * ~~scheduled **End July 2019**~~ hard limit: **1st of November 2019**
    * features
      * enable migration of AiiDA export files from v0.3 to v0.4
    * steps for release
