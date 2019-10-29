@@ -10,12 +10,12 @@ Contributor wiki - please read before making a pull request!
 * [[Coding style]]
 * [[Writing tests]]
 * [[Writing documentation]]
-* [[Git style requirements]]
 * [[Making a pull request]]
 
 Maintainer wiki
 ---------------
 
+* [[Git style requirements]]
 * [[How to make a new release]]
 * [[Issue triage]]
 * [[Updating aiida dependencies]]
