@@ -4,6 +4,6 @@ AiiDA adopts the [[gitflow|http://nvie.com/posts/a-successful-git-branching-mode
 
 * **master**: points to the latest stable release tag, e.g. `v0.12.2`. Only updated by maintainers.
 
-* **release_v1.0.0**: release branch for the next stable release, e.g. `v1.0.0`. Only updated by maintainers.
+* **release/1.0.0**: release branch for the next stable release, e.g. `v1.0.0`. Only updated by maintainers.
 
-* **support/v0.12.x**: branch for bug fixes for earlier AiiDA versions, e.g. `v0.12.x`. Pull requests with bug fixes for aiida-core `v0.12.x` should be made to this branch.
+* **support/0.12.x**: branch for bug fixes for earlier AiiDA versions, e.g. `v0.12.x`. Pull requests with bug fixes for aiida-core `v0.12.x` should be made to this branch.
