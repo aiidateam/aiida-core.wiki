@@ -148,6 +148,7 @@ With the release tag created, the new release can be built and uploaded to the p
 ## Dependent repositories and announcements
 1. PyPI build: There is an automatic travis hook that should deploy your latest version to PyPI. Nothing to be done! For reference, the old instructions are included [below](#manual-pypi-deployment)
 1. Update dependent repositories:
+   * [aiida-metapkg](https://github.com/aiidateam/aiida-metapkg) (also has travis hook for PyPI deployment)
    * [aiida-docker-base](https://github.com/aiidateam/aiida-docker-base)
    * [aiida-docker-stack](https://github.com/aiidateam/aiida-docker-stack)
    * [aiida_docker_compose](https://github.com/aiidateam/aiida_docker_compose)
