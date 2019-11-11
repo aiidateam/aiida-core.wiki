@@ -29,3 +29,4 @@ Useful resources
 * [[How to migrate from BitBucket to GitHub]]
 * [[RST tutorial for GitHub|https://github.com/kiith-sa/RestructuredText-tutorial/blob/master/README.rst]]
 * [[AiiDA 1.0 plugin migration guide]]
+* [[Tips on writing good documentation|https://www.divio.com/blog/documentation/]].
