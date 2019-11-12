@@ -13,7 +13,7 @@
 
  * [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17): first feature release for v1.x
 
- * [v2.0.0](https://github.com/aiidateam/aiida-core/milestone/18): next major release
+ * [next major release](https://github.com/aiidateam/aiida-core/milestone/18): 
    * multiple repositories per profile?
    * object store repositories?
 
