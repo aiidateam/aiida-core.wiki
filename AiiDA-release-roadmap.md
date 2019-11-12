@@ -1,6 +1,26 @@
 **Please note:** This is a working draft and subject to change.
 
-## Roadmap
+## Roadmap for aiida-core
+
+ * [v1.0](https://github.com/aiidateam/aiida_core/milestone/7): stable release with [major improvements](https://github.com/aiidateam/aiida-core/blob/develop/CHANGELOG.md)
+   * released **October 31st 2019**
+
+ * January 2020: drop python2 support
+ 
+ * May 1st 2020: end of life for aiida-core 0.12.x
+
+ * [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22): database schema reset
+
+ * [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17): first feature release for v1.x
+
+ * [v2.0.0](https://github.com/aiidateam/aiida-core/milestone/18): next major release
+   * multiple repositories per profile?
+   * object store repositories?
+
+
+## Historic
+
+#### 1.0 pre-releases
 
  * v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Few remaining critical blocking issues that need to be fixed before release
@@ -35,20 +55,10 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
    * released **June 24th, 2019**
 
  * v1.0.0b5: bug fixes
-   * scheduled **July 16th 2019**
+   * released **July 16th 2019**
 
  * v1.0.0b6: bug fixes
-   * scheduled **August 29th 2019**
+   * released **August 29th 2019**
 
  * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
-   * ~~scheduled **End July 2019**~~ hard limit: **1st of November 2019**
-   * features
-     * enable migration of AiiDA export files from v0.3 to v0.4
-   * steps for release
-     * notify developers
-       * include link to wiki page with main backward-incompatible changes
-     * notify users
-       * Be clear about terms: "Legacy workflows" (`verdi workflow`), vs "New workflows" (`verdi work`)
-   * Improved DB performance
-     * Faster SQLA implementation (setting extras/adding to groups)
-     * Django with jsonb fields
+   * released **October 31st 2019**
