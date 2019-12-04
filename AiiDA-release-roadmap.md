@@ -7,6 +7,7 @@
  * **2019-Dec-2nd**: [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22) bugfix release
  * **2020-Jan-1st**: The support for Python 2.7 is officially discontinued.
    *Important* security and bug fixes are released on aiida-core 1.0.x with Python 2.7 support.
+   Next release will be AiiDA 1.1.0.
  * **2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
  * **2020-Jul-1st**: Security and bug fix releases on aiida-core 1.0.x with Python 2.7 support are discontinued.
 
