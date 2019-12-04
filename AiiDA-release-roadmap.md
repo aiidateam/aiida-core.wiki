@@ -2,21 +2,20 @@
 
 ## Roadmap for aiida-core
 
- * [v1.0](https://github.com/aiidateam/aiida_core/milestone/7): stable release with [major improvements](https://github.com/aiidateam/aiida-core/blob/develop/CHANGELOG.md)
-   * released **October 31st 2019**
+ * **2019-Oct-31st**: [v1.0](https://github.com/aiidateam/aiida_core/milestone/7) stable release with [major improvements](https://github.com/aiidateam/aiida-core/blob/develop/CHANGELOG.md)
+ * **2019-Dec-1st**: The development of new features with support for Python 2.7 is discontinued.
+ * **2019-Dec-2nd**: [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22) bugfix release
+ * **2020-Jan-1st**: The support for Python 2.7 is officially discontinued.
+   *Important* security and bug fixes are released on aiida-core 1.0.x with Python 2.7 support.
+ * **2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
+ * **2020-Jul-1st**: Security and bug fix releases on aiida-core 1.0.x with Python 2.7 support are discontinued.
 
- * January 2020: drop python2 support
- 
- * May 1st 2020: end of life for aiida-core 0.12.x
-
- * [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22): database schema reset
+## Projects for future releases
 
  * [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17): first feature release for v1.x
-
  * [next major release](https://github.com/aiidateam/aiida-core/milestone/18): 
    * multiple repositories per profile?
-   * object store repositories?
-
+   * file repository on object store?
 
 ## Historic
 
