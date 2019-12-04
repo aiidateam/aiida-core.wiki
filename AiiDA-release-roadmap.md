@@ -21,20 +21,14 @@
 
 #### 1.0 pre-releases
 
- * v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
+ * **2018-Oct-16th**: v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Few remaining critical blocking issues that need to be fixed before release
-   * **Released October 16th, 2018**
+
+ * **2018-Nov-5th**: v1.0.0a4: [python3 migration](https://github.com/aiidateam/aiida_core/projects/6)
  
- * v1.0.0a4: [python3 migration](https://github.com/aiidateam/aiida_core/projects/6)
-   * **Released November 5th, 2018**
- 
- * v1.0.0a5: [Stable new workflow engine](https://github.com/aiidateam/aiida_core/projects/1)
-   * Completed in `provenance_redesign`, **will be released in v1.0.0b1**
- 
- * v1.0.0b1: [finalize names of links, class hierarchy, etc.](https://github.com/aiidateam/aiida_core/projects/10)
-   * released **March 12th, 2019**
-   * work included:
-     * finalize names of links, class hierarchy, etc.
+ * **2019-Mar-12th**: v1.0.0b1
+     * [Stable new workflow engine](https://github.com/aiidateam/aiida_core/projects/1)
+     * [finalize names of links, class hierarchy, etc.](https://github.com/aiidateam/aiida_core/projects/10)
      * rename classes, start differentiating new link types (e.g. get_inputs), database migrations, test
      * documentate breaking changes
      * [management of new link types](https://github.com/aiidateam/aiida_core/issues/301)
@@ -44,20 +38,12 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
    * Coding week Dec 3rd-7th focussed on fixing issues & documentation
    * **After this release, the API of AiiDA 1.0 should remain stable** (changes only when problems are discovered). This enables plugin authors to start migrating plugins.
 
- * v1.0.0b2: updates & usability improvements from the plugin migration workshop
-   * released **April 9th, 2019**
+ * **2019-Apr-9th**: v1.0.0b2: updates & usability improvements from the plugin migration workshop
 
- * v1.0.0b3: bug fixes & usability improvements for the AiiDA workflow tutorial
-   * released **May 15th, 2019**
+ * **2019-May-15th**: v1.0.0b3: bug fixes & usability improvements for the AiiDA workflow tutorial
 
- * v1.0.0b4: bug fixes including two major ones
-   * released **June 24th, 2019**
+ * **2019-Jun-24th**: v1.0.0b4: bug fixes including two major ones
 
- * v1.0.0b5: bug fixes
-   * released **July 16th 2019**
+ * **2019-Jul-16th**: v1.0.0b5: bug fixes
 
- * v1.0.0b6: bug fixes
-   * released **August 29th 2019**
-
- * v1.0: [bug fixes](https://github.com/aiidateam/aiida_core/milestone/7)
-   * released **October 31st 2019**
+ * **2019-Aug-29th**: v1.0.0b6: bug fixes
