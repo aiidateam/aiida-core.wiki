@@ -12,7 +12,7 @@ A commit
 **Commentary:**
 While working on a problem, you often find new problems along the way that can make it difficult to isolate certain changes without touching others.
 That is why `git` provides powerful tools (e.g. `git rebase`) to revise your local, potentially dirty commit history after you are done with your changes. 
-If you are not familiar with `git rebase`, we strongly recommend having a look at one of the many tutorials out there ([1](https://git-scm.com/book/en/v2/Git-Branching-Rebasing),[2](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase),3) - it will be a worthwhile investment of your time.
+If you are not familiar with `git rebase`, we strongly recommend having a look at one of the many tutorials out there ([1](https://git-scm.com/book/en/v2/Git-Branching-Rebasing),[2](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase),[3](https://drive.google.com/open?id=1Mg6m0aWs51OW_cASmcE1s3X3A_SVRsQq)) - it will be a worthwhile investment of your time.
 
 
 # Commit messages
