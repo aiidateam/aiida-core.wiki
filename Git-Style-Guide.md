@@ -17,7 +17,7 @@ If you are not familiar with `git rebase`, we strongly recommend having a look a
 
 # Commit messages
 
-A commit message looks as follows ([credits](https://chris.beams.io/posts/git-commit/))
+A commit message should look as follows ([credits](https://chris.beams.io/posts/git-commit/))
 ```
 Summarize changes in 72 characters or less
 
