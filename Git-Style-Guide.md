@@ -1,6 +1,6 @@
 We expect AiiDA team members to follow the guidelines when creating a pull request. 
 
-he guidelines may seem nit-picky at first, but in collaborative projects like AiiDA adhering to such rules becomes increasingly valuable and important over time.
+The guidelines may seem nit-picky at first, but in collaborative projects like AiiDA adhering to such rules becomes increasingly valuable and important over time.
 
 # Commits
 
@@ -32,7 +32,15 @@ Explain the problem that this commit is solving. Focus on why you are
 making this change as opposed to how (the code explains that).  Are
 there side effects or other unintuitive consequences of this change?
 Here's the place to explain them to someone else reading your message in
-the future.
+the future. Make sure to include some necessary context for difficult
+concepts that might change in the future.
+
+For inline code use backticks like `class SomeClass()` and if you want to
+include multi-line code, you can use the markdown concept of indenting it
+with four spaces:
+
+    from aiida import example
+    example.will_raise()
 
 Further paragraphs come after blank lines.
 
@@ -79,7 +87,7 @@ Merging pull requests: There are three ways of 'merging' pull requests on GitHub
    * Choose this for pull requests that require more than a single commit.
    * Examples: PRs that contain multiple commits with individually significant changes; PRs that have commits from different authors (squashing commits would remove attribution)
  * **Merge with merge commit**: put all commits as they are on the base branch, with a merge commit on top
-   * Choose for collaborative PRs with many commits
+   * Choose for collaborative PRs with many commits.
      Here, the merge commit provides actual benefits.
 
 **Commentary:**
