@@ -1,85 +1,95 @@
-Here we describe some hard guidelines that contributions are required to follow.
-They may seem nit-picky at first, but over time, adhering to these rules in collaborative projects becomes extremely valuable and important.
-If you create a pull request, make sure it and the commits within it, follow these rules.
+We expect AiiDA team members to follow the guidelines when creating a pull request. 
 
-Commits
-------------
-A commit ideally needs to be a self-consistent change in the code base.
-Often you will see an even stronger requirement that for each commit the tests should pass completely, such that any commit can be checked out and run successfully.
-This is a little bit too strict, I find, and not always necessary.
-However, what is important is that the changes in a single commit tackle a single well defined issue, or at the very least extremely closely related issues, if they are inextricably intertwined.
-Try to avoid at all costs to lump multiple unrelated changes in a single commit.
-Remember, commits are not just to share code, they are there to record changes in the code base.
-You or someone else in the future will need to go back to the commit you created and understand why you changed things.
-The bottom line is that git is not just a tool to share code changes, it is a tool to communicate.
+The guidelines may seem nit-picky at first, but in collaborative projects like AiiDA adhering to such rules becomes increasingly valuable and important over time.
 
-While you are working on a problem, you often find new problems along the way or it is difficult to isolate certain things without touching others.
-This makes it difficult to create these concise and consistent commits the first time around.
-But that is why `git` provides powerful tools to revise history.
-After you have completed your work, creating multiple potentially unclean commits along the way, you can then easily reorganize that work.
-The tool for the job is `git rebase`.
-There are a ton of tutorials out there, so I won't write another one here.
-In general, I think for us developers it makes a lot of sense to sit down sometime and really try to understand `git` and how to work with it efficiently and correctly.
-Just think about how often you use it every day and how much work you have really spent to understand and learn how to work with it (googling quick commands doesn't count).
+# Commits
+
+A commit
+ * should ideally address one issue
+ * should be a self-contained change to the code base
+ * must not lump together unrelated changes
+
+**Commentary:**
+While working on a problem, you often find new problems along the way that can make it difficult to isolate certain changes without touching others.
+That is why `git` provides powerful tools (e.g. `git rebase`) to revise your local, potentially dirty commit history after you are done with your changes. 
+If you are not familiar with `git rebase`, we strongly recommend having a look at one of the many tutorials out there ([1](https://git-scm.com/book/en/v2/Git-Branching-Rebasing),[2](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase),[3](https://drive.google.com/open?id=1Mg6m0aWs51OW_cASmcE1s3X3A_SVRsQq)) - it will be a worthwhile investment of your time.
 
 
-Commit messages
--------------------------
-A commit needs to come with a human-readable message.
-Its intention, is not to say *what* was changed but rather *why* it was changed and what potential difficulties were encountered and subsequent decisions taken.
-It is much like a code comment: explaining what the next line of code does is pointless, the code should do that for you.
-What rather is important is to convey why that particular solution was chosen, if that is at all relevant and not necessarily immediately obvious.
-A commit message is no different.
+# Commit messages
 
-Therefore there are a few guidelines for content and makeup of commit messages:
+A commit message should look as follows ([credits](https://chris.beams.io/posts/git-commit/))
+```
+Summarize changes in 72 characters or less
 
-* Commit messages consist of three parts:
+More detailed explanatory text, if necessary. Wrap it to 72 characters
+(many editors, such as vim, will do this for you). In some contexts, the
+first line is treated as the subject of the commit and the rest of the
+text as the body. The blank line separating the summary from the body is
+critical (unless you omit the body entirely); various tools like `log`,
+`shortlog` and `rebase` can get confused if you run the two together.
 
-    1. A short descriptive title
-    2. A blank line
-    3. A more verbose message body
+Explain the problem that this commit is solving. Focus on why you are
+making this change as opposed to how (the code explains that).  Are
+there side effects or other unintuitive consequences of this change?
+Here's the place to explain them to someone else reading your message in
+the future. Make sure to include some necessary context for difficult
+concepts that might change in the future.
 
-* The title should be 50 and 72 characters to very shortly describe the scope
-* The message body can be widely varying, from empty, if the commit title really is all there is to say, or multiple paragraphs with again a maximum line length of 72 characters.
-* Note that many terminal editors, such as vim, have built in syntax highlighting to show when your title is too long, and line wrapping to automatically respect the line lengths
-* The intention of the body text should be to explain the reason for the change.
-  For complex changes, it is always a good idea to start with some context.
-  You have probably been working on it for a while and therefore no the current situation, what and why it had to be changed.
-  But imagine you, or better, someone else reading this commit in a month's time.
-  What do they need to know why this change was necessary?
-  Messages to say, for example, that you added a unit test when you added a new feature are not really all that useful.
-  The code diff will already tell you this.
+For inline code use backticks like `class SomeClass()` and if you want to
+include multi-line code, you can use the markdown concept of indenting it
+with four spaces:
+
+    from aiida import example
+    example.will_raise()
+
+Further paragraphs come after blank lines.
+
+ * Bullet points are okay, too
+
+ * Typically asterisks are used, preceded by a single space, with blank
+   lines in between.
+
+Put references to issues in the description of your pull request, not in
+the commit message. Issue numbers are a feature of GitHub, not git, and
+the commit log should remain readable in a different environment.
+```
+
+**Commentary:**
+ * Style rules for those who prefer bullet points:
+   * Separate subject from body with a blank line
+   * Limit the subject line and body  to 72 characters
+   * Capitalize the subject line
+   * Do not end the subject line with a period
+   * Use the imperative mood in the subject line
+   * Use the body to explain what and why vs. how
+ * No need to mention you also added unit tests when adding a new feature. The code diff already makes this clear.
 
 
-Pull requests
------------------
-* Only open a PR when you think it is ready for review. Each time you push a commit to a branch with an open PR, the reviewers will receive an email and notification, but worse, it will trigger a build on Travis.
-  Each build now takes over 30 minutes and we can only run one at a time, for the whole `aiidateam` organization.
-  Unnecessary builds are blocking other builds.
-* Do not manually `merge` the base branch to bring your PR up to date. This will also trigger another build causing the same problems described before.
-  Another PR might be merged and you will have to update it again.
-  The policy is that the one responsible for merging the PR will make sure that it will be brought up to date, *after* the review has been completed.
-* A PR can consist of one or multiple commits, however, each of these commits should respect the rules outlined above.
-  Before you open a PR, make sure to clean up your work and create the commits that you think best divide up the total work in self-consistent parts.
-  Use `git rebase` and `git commit --amend` a lot.
-* If a reviewer requests changes that are minor, try to use `git commit --amend` instead of creating new commits, unless you intend the PR to be squashed anyway (see below) in which case it does not matter.
-  While you are at it, it is also good to rebase to make sure your branch is up to date. You will have to push anyway and trigger a build. If you don't bring your branch up to date, you will have to do it *again*.
+# Pull requests
 
-* There are three ways of 'merging' pull requests and which one to use depends on the situation, but which method is intended in turn also puts some constraints on the commits:
+A pull request
+ * should be opened only once you consider it ready for review. 
+   Each time you push a commit to a branch with an open PR, the reviewers receive an email and notification. It also triggers a CI build, eating up the quota of the aiidateam organization
+ * can consist of one or multiple commits.
+   Before you open a PR, make sure to clean up your commit history and create the commits that you think best divide up the total work as outlined above (use `git rebase` and `git commit --amend` a lot).
 
-    1. Merge with merge commit: will put all commits as they are on the base branch with a merge commit on top
-    2. Rebase and merge: will take all commits and 'recreate' them on top of the base branch. There will be no merge commit and all commits will be recreated, which means that their hash will be different.
-    3. Squash and merge: take all commits, squash them into a single one and put it on top of the base branch.
+Reviewing pull requests:
+ * Do not manually `merge` the base branch to bring your PR up to date (this will trigger a CI build).
+   The reviewer responsible for merging your PR will do so *after* the review is completed.
+ * If a reviewer requests minor changes, try to use `git commit --amend` instead of creating new commits, unless you intend the PR to be squashed anyway (see below) in which case it does not matter.
+   While you are at it, rebase your branch before you push, to bring it up to date without triggering an extra CI build.
 
-* [Squash and merge]: for most pull requests, number 3 will be the most likely candidate. Most pull requests will typically address a single issue, which then also invites a single commit.
-  If the pull request was not already openend with a single commit, or more commits were added during review, the squash option can be easily used to turn them into a single commit, and respect the commit guidelines.
-  Note that this won't work of course if the commits of the request are individually significant and need to be kept as such. In that rebase and merge can be used.
-* [Rebase and merge]: this should be used when the PR requires more than a single commit. Examples is a PR that has two commits from two different authors. If we were to squash it, the attribution of one of those authors would be lost.
-  This of course presumes that both commits have an existence right and constitute self-consistent and significant changes. If one of the commits are only slight fixes or touchups, it should have simply ammended the other.
-* [Merge with merge commit]: this should be used for bigger pull requests. Examples are long lived collaborative branches.
-  These are typically not single issue PRs but release branches or pull requests for big changes that often consist of the work of multiple people.
-  Here, having the merge commit and *not* recreating new commits but keeping the actual one, provides actual benefits, unless in the other discusses scenarios.
+Merging pull requests: There are three ways of 'merging' pull requests on GitHub:
+ * **Squash and merge**: take all commits, squash them into a single one and put it on top of the base branch.
+    * Choose this for pull requests that address a single issue and are well represented by a single commit.
+    * Make sure to clean the commit message (title & body)
+ * **Rebase and merge**: take all commits and 'recreate' them on top of the base branch. All commits will be recreated with new hashes.
+   * Choose this for pull requests that require more than a single commit.
+   * Examples: PRs that contain multiple commits with individually significant changes; PRs that have commits from different authors (squashing commits would remove attribution)
+ * **Merge with merge commit**: put all commits as they are on the base branch, with a merge commit on top
+   * Choose for collaborative PRs with many commits.
+     Here, the merge commit provides actual benefits.
 
-* If the request is squashed, please make sure to also clean the message. Github will provide you with a textbox that contains the message of all invididual commit messages.
-  Remove the commit messages of 'fixup' commits with messages like 'make linter happy', 'fix typo' or 'minor bug fix'.
-* Ultimately, if you are not sure what to use, please do not merge. Come ask and discuss with me or someone who does know.
+**Commentary:**
+Ultimately, if you are not sure what to do, please **do not merge**. @mention someone who does know or come to their office.
+
