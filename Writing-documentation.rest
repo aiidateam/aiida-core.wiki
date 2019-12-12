@@ -95,7 +95,8 @@ When writing documentation for sphinx in the reStructuredText Markup, authors sh
    - `-`: for subsections
    - `^`: for subsubsections
 
-2. For anything else that is not explicitly specified here, authors should  follow the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]] for documentation.
+4. Use the `*` symbol for itemized lists.
+5. For anything else that is not explicitly specified here, authors should  follow the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]] for documentation.
 
 Updating the handwritten documentation
 ======================================
