@@ -32,15 +32,22 @@ The tutorial is primarily **learning-oriented** and must adhere to the following
 * single path - while there may be multiple ways of accomplishing the same goal, the tutorial presents only one single path to demonstrate AiiDA functionality
 * no requirements - The tutorial works without the need to either install additional software, download data, or additional configuration.
 * concise - The tutorial provides only minimally required explanations concerning the AiiDA concepts and otherwise relies on links to other parts of the documentation.
-* short - There should be a reasonable expectation that a new or inexperienced user can complete the documentation in 10-30mins.
+* short - There should be a reasonable expectation that a new or inexperienced user can complete the tutorial in 10-30mins.
 * small steps - Each step within the tutorial must provide immediate feedback and should only take 1-2mins to complete
 
 The tutorial **goals** are to teach new users, that AiiDA
 
-* is implemented in Python and provides both a Python and a command line interface
-* enables them to implement computational workflows that are executed locally or on a HPC cluster with a scheduler
-* helps them to solve typical problems relevant to scientific workflows, including discoverability and reproducibility
-* *TBC*
+* is implemented in Python and provides both a Python and a command line interface,
+* enables them to implement computational workflows that are executed locally or on a HPC cluster with a scheduler,
+* helps them to solve typical problems relevant to scientific workflows, including discoverability and reproducibility,
+* can execute workflow transformation steps that are implemented in Python,
+* can integrate external tools through the implementation of Plugins,
+
+It further **demonstrates** how to use AiiDA to
+
+* implement a basic reproducible workflow in Python,
+* discover and retrieve data from the AiiDA database,
+* retrieve provenance data from the AiiDA database.
 
 How-to Guides
 -------------
