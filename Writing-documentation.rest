@@ -83,11 +83,11 @@ It can be assumed that readers are familiar with AiiDA concepts.
 Style Guide
 ===========
 
-When writing documentation for sphinx in the reStructuredText Markup, authors should adhere to the following guidelines:
+When writing documentation for sphinx in the [[reStructuredText Markup|http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html]], authors should adhere to the following guidelines:
 
-1. There should be **one sentence per line and no manual line wrapping**, because it makes it significantly easier to create and review consistent diffs. All standard editors allow for dynamic line wrapping, and the line length is irrelevant for the rendered documentation in, e.g., HTML or PDF format.
-2. File and directory names should be all lower-case and alphanumeric with underscores as word-separator.
-3. User under- and overlining to create section headers with the following succession (adapted from [[here|https://devguide.python.org/documenting/#restructuredtext-primer]]):
+1. There should be **one sentence per line** and otherwise **no manual line wrapping**, because it makes it significantly easier to create and review consistent diffs. All standard editors allow for dynamic line wrapping, and the line length is irrelevant for the rendered documentation in, e.g., HTML or PDF format.
+2. File and directory names should be alphanumeric and all lower-case with underscores as word-separators.
+3. User under- (and sometimes overlining) to create section headers followed by an empty line and with the following convention (adapted from [[here|https://devguide.python.org/documenting/#restructuredtext-primer]]):
 
    - `#`: with overline for the global title
    - `*`: with overline for chapters
@@ -95,8 +95,9 @@ When writing documentation for sphinx in the reStructuredText Markup, authors sh
    - `-`: for subsections
    - `^`: for subsubsections
 
-4. Use the `*` symbol for itemized lists.
-5. For anything else that is not explicitly specified here, authors should  follow the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]] for documentation.
+4. Paragraphs should be separated by two empty lines, but not more.
+5. Use the `*` symbol for itemized lists.
+6. For anything else that is not explicitly specified here, authors should  follow the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]] for documentation.
 
 Updating the handwritten documentation
 ======================================
@@ -115,6 +116,7 @@ Updating the handwritten documentation
 
 Updating the automatic API documentation
 ========================================
+
 The AiiDA documentation includes an [[documentation of the entire AiiDA API|https://aiida-core.readthedocs.io/en/latest/apidoc/aiida.html]] that is extracted automatically from the AiiDA source code,
 namely from the python docstrings of modules, functions and classes.
 
