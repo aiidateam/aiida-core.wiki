@@ -14,4 +14,4 @@ There are a number of problems with the current solution, some of which have bee
 
 # Possible solutions
 
-1. Is is tempting to try and pull a waiting parent processes off a worker to allow the child to run and then re-create it allowing it to continue once the child finishes.  The proble with this is that the parent would then not be able to receive messages and be unable to be killed, paused, etc.
+1. Is is tempting to try and pull a waiting parent processes off a worker to allow the child to run and then re-create it allowing it to continue once the child finishes.  The problem with this is that the parent would then not be able to receive messages and be unable to be killed, paused, etc.
