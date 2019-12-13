@@ -2,7 +2,7 @@ Setting up your test environment
 ++++++++++++++++++++++++++++++++
 
 #. Install extra dependencies: ``pip install -e .[testing]``
-#. Set up a test profile (starting with ``test_``):
+#. (optional) Set up a test profile (starting with ``test_``)  for faster testing:
 
    * with quicksetup: ``verdi quicksetup test_profile_1``
    * with setup: ``verdi -p test_profile_1 setup``
@@ -11,10 +11,15 @@ Setting up your test environment
 Running existing tests
 ++++++++++++++++++++++
 
-* Run all tests: ``verdi -p test_profile devel tests``
-* Run subset of tests: ``verdi -p test_profile devel tests aiida.transport db.generic``
+* Run all tests: ``pytest``
 
-Use TAB completion to get the full list of tests.
+  * By default this will use `pgtest` to set up a temporary postgres cluster that is used to run the tests.
+  * If you have a test profile set up (see above), you can run the tests directly there by setting:
+    ```
+    export AIIDA_TEST_PROFILE=test_profile_1
+    export AIIDA_TEST_BACKEND=django
+    ```
+* Run subset of tests: ``pytest aiida/path/to/tests``
 
 Transport tests
 ---------------
