@@ -9,7 +9,7 @@ This choice of implementation was guided by the following constraints:
 # Problems
 
 There are a number of problems with the current solution, some of which have been discussed in [#1397](https://github.com/aiidateam/aiida-core/issues/1397).  Specifically:
-1. AiiDA workflows are allowed to block for lengthy periods of time e.g. if carrying out a complex local calculation.  This means that other processes on the same worker are blocked (and can't even receive message), this makes in undesirable to have too many on the same worker.
+1. AiiDA workflows are allowed to block for lengthy periods of time e.g. if carrying out a complex local calculation.  This means that other processes on the same worker are blocked (and can't even receive message), this makes it undesirable to have too many on the same worker.
 2. Workchains may spawn child processes which they wait on, however if there are no more slots left this child will never run and the parent will wait indefinitely whilst blocking a slot.
 
 # Possible solutions
