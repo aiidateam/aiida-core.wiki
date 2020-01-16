@@ -19,7 +19,7 @@ Running existing tests
     export AIIDA_TEST_PROFILE=test_profile_1
     export AIIDA_TEST_BACKEND=django
     ```
-* Run subset of tests: ``pytest aiida/path/to/tests``
+* Run subset of tests: ``pytest tests/path/to/test``
 
 Transport tests
 ---------------
@@ -68,16 +68,12 @@ We now describe how to write each of these type of tests.
 1. Tests that do not need the database
 --------------------------------------
 
-* Create a ``test_MODULENAME.py`` inside the package you want to test.
+* Create a ``test_MODULENAME.py`` in the appropriate subfolder of the `tests` directory.
 * For each group of tests create a new subclass of ``unittest.TestCase`` 
   and then create the tests as methods using
   the `unittest module <https://docs.python.org/2/library/unittest.html>`_.
 
-* Verify that the parent module of the test is listed in the
-  ``base_allowed_test_folders`` property of the ``Devel`` class, inside
-  ``aiida.cmdline.commands.devel`` (for autodiscovery).
-
-For an example, see ``aiida.common.test_utils``.
+For an example, see ``tests.common.test_utils``.
 
 2. Tests that need the database
 -------------------------------
@@ -85,19 +81,8 @@ For an example, see ``aiida.common.test_utils``.
 These tests use the `testing functionality of Django <https://docs.djangoproject.com/en/dev/topics/testing/>`_,
 adapted to run smoothly with AiiDA.
 
-* Create a new python file under ``aiida.backends.djsite.db.subtests``
-* For each group of tests create a new subclass of ``aiida.backends.djsite.db.testbase.AiidaTestCase``.
-* add a new entry to the ``db_test_list`` inside ``aiida.backends.djsite.db.testbase``. E.g.::
-
-     db_test_list = {
-       ...
-       'newtests': 'aiida.backends.djsite.db.subtests.mynewtestsmodule',
-       ...
-     }
-
-  makes the tests available under::
-
-     verdi devel tests db.newtests
+* Create a ``test_MODULENAME.py`` in the appropriate subfolder of the `tests` directory.
+* For each group of tests create a new subclass of ``aiida.backends.testbase.AiidaTestCase``.
 
 **Note:**
 
@@ -123,9 +108,9 @@ Reusing test code
 
 Some test modules contain dedicated routines to simplify the creation of new tests.
 
-For example, any method defined in ``aiida.transport.plugins.test_all_plugins``
+For example, any method defined in ``tests.transport.test_all_plugins``
 that is decorated by ``@run_for_all_plugins`` will automatically run for all
 available transport plugins (testing e.g., to copy files, remove folders, etc.) - 
 in addition to the plugin specific tests
-inside ``aiida.transport.plugins.test_ssh`` and ``aiida.transport.plugins.test_local``.
+inside ``tests.transports.test_ssh`` and ``aiida.transports.test_local``.
 
