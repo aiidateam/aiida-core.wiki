@@ -2,16 +2,17 @@
 
 ## Roadmap for aiida-core
 
- * **2019-Oct-31st**: [v1.0](https://github.com/aiidateam/aiida_core/milestone/7) stable release with [major improvements](https://github.com/aiidateam/aiida-core/blob/develop/CHANGELOG.md)
- * **2019-Dec-1st**: The development of new features with support for Python 2.7 is discontinued.
  * **2019-Dec-2nd**: [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22) bugfix release
  * **2020-Jan-1st**: The support for Python 2.7 is officially discontinued.
    *Important* security and bug fixes are released on aiida-core 1.0.x with Python 2.7 support.
- * **2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
- * **2020-Jul-1st**: Security and bug fix releases on aiida-core 1.0.x with Python 2.7 support are discontinued.
+ * **TARGET 2020-Feb-10th**: AiiDA [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17) release with faster export, tests via pytest, relaxed version constraints, etc.
+   * Open PRs need to be merged by 2020 Feb 7
+ * **DEADLINE 2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
+ * **DEADLINE 2020-Jul-1st**: Security and bug fix releases on aiida-core 1.0.x with Python 2.7 support are discontinued.
 
 ## Projects for future releases
 
+ * [v1.0.2](https://github.com/aiidateam/aiida-core/milestone/23): critical bug fixes that need to be backported for python 2 support
  * [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17): first feature release for v1.x
  * [next major release](https://github.com/aiidateam/aiida-core/milestone/18): 
    * multiple repositories per profile?
@@ -47,3 +48,8 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
  * **2019-Jul-16th**: v1.0.0b5: bug fixes
 
  * **2019-Aug-29th**: v1.0.0b6: bug fixes
+
+#### post - 1.0
+
+ * **2019-Oct-31st**: [v1.0](https://github.com/aiidateam/aiida_core/milestone/7) stable release with [major improvements](https://github.com/aiidateam/aiida-core/blob/develop/CHANGELOG.md)
+ * **2019-Dec-1st**: The development of new features with support for Python 2.7 is discontinued.
