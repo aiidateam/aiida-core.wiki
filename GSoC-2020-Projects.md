@@ -16,7 +16,7 @@ For beginner-friendly issues, see [![GitHub issues by-label](https://img.shields
 
 ## Project 1 - sldfjaslkdfjalsdfja
 
-description
+Description (2-5 sentences)
 
 ### Expected outcomes
 
