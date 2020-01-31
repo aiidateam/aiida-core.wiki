@@ -12,7 +12,9 @@ For beginner-friendly issues, see [![GitHub issues by-label](https://img.shields
  * a
  * b
 
-## Project 1 - sldfjaslkdfjalsdfja
+## Project 1 - Title
+
+**Level:** *intermediate*
 
 Description (2-5 sentences)
 
@@ -22,13 +24,13 @@ Description (2-5 sentences)
 
 We are looking for 
 
-### Difficulty: Medium
+## Project N - <Your idea here>
 
-### Possible mentors
+## Mentorship
+
+Available co-mentors are
 
  - Leopold Talirz [@ltalirz](https://github.com/ltalirz)
  - Sebastiaan Huber [@sphuber](https://github.com/sphuber)
-
-## Mentorship
 
 We have an active [Slack workspace](https://aiidateam.slack.com/) & biweekly developer meetings.
