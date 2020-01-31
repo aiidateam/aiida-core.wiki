@@ -24,6 +24,8 @@ description
 
 We are looking for 
 
+### Difficulty: Medium
+
 ### Possible mentors
 
  - Leopold Talirz [@ltalirz](https://github.com/ltalirz)
