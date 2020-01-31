@@ -1,5 +1,4 @@
-![AiiDA logo](docs/source/images/AiiDA_transparent_logo.png)
-## Getting started
+## Getting started with <img src="https://github.com/aiidateam/aiida-core/blob/develop/docs/source/images/AiiDA_transparent_logo.png" alt="AiiDA" height="20"/>
 
 AiiDA is a workflow manager for computational science, with roots in computational *materials* science.
 
