@@ -24,7 +24,10 @@ Description (2-5 sentences)
 
 We are looking for 
 
-## Project N - <Your idea here>
+## Project N - Your Idea Here
+
+If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it.
+In this case, please think about the steps of how you would go about attacking the problem so that we can draw up a rough work plan.
 
 ## Mentorship
 
