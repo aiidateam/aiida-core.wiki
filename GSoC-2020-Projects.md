@@ -1,6 +1,6 @@
 ## Getting started with <img src="https://github.com/aiidateam/aiida-core/blob/develop/docs/source/images/AiiDA_transparent_logo.png" alt="AiiDA" height="20"/>
 
-[AiiDA](https://arxiv.org/abs/1504.01163) is a workflow manager for computational science, with roots in computational *materials* science.
+[AiiDA](https://arxiv.org/abs/1504.01163) is a python framework for managing computational science workflows, with roots in computational *materials* science.
 It helps researchers manage large numbers of simulations (1k, 10k, 100k, ...) and complex workflows involving multiple executables. At the same time, it records the provenance of the entire simulation pipeline with the aim to make it fully reproducible.
 
 AiiDA is used in research projects at universities, research institutes and companies (examples of recent works using AiiDA are [[1]](https://www.nature.com/articles/s41565-017-0035-5)  [[2]](https://pubs.acs.org/doi/10.1021/acscentsci.9b00619) [[3]](https://www.nature.com/articles/s41565-019-0577-9)).
@@ -13,7 +13,7 @@ To be considered as a GSoC student, we ask you to make a small pull request to a
  * Contribute to fixing the [reproducibility crisis](https://doi.org/10.1038/533452a). Computational science is a good place to start.
  * Work with a team of computational scientists (mostly physicists) who are passionate about both science and coding
 
-A background in materials science is not required, but a basic interest in materials science topics will make things easier for you.
+A background in materials science is not needed, but a basic interest in materials science topics will make things easier for you.
 
 ## Project 1 - Title
 
@@ -26,20 +26,26 @@ Description (2-5 sentences)
 ### Skills
 
 
-## Project 2 - Unified ORM API for bulk-object creation
+## Project 2 - Performance optimizations at the ORM level
 
 **Level:** *intermediate*
 
-Description:
-AiiDA has her own front-end Object Relational Mapper (ORM) to map python objects to the corresponding database records and wraps around two other ORM libraries, Django and SqlAlchemy. This ORM allows users to create new objects, such as nodes in the provenance graph through the python API. The export/import functionality in AiiDA, which allows to export (parts) of a provenance graph and import it in another database, currently facilitates the sharing of data between users. The import functionality requires the creation of a lot of new objects in the database at once.
+AiiDA has her own front-end Object Relational Mapper (ORM) to map python objects to the corresponding records in the (Postgresql) database. This ORM allows users to create and manage objects (e.g. AiiDA nodes in the provenance graph) through the AiiDA python API.
+
+While an ORM provides useful abstraction for the user, it adds overhead that can become a bottleneck when operating a large numbers of objects at once.
+For example, the export/import functionality in AiiDA, which allows to export (parts) of a provenance graph and import it in another database, requires dealing with lots of objects in the database in one go.
+
+The goal of this project is to speed up these processes by implementing a generic ORM API for bulk object creation  that works with both low-level ORM backends supported by AiiDA (the Django and SqlAlchemy libraries). 
 
 ### Expected outcomes
 This project will
-1. make the import implementation backend ORM independent by passing through AiiDA's front-end ORM
-2. implement bulk insertion functionality in that ORM to make the importing of data as efficient as possible
+1. implement bulk insertion functionality in the AiiDA ORM to make the importing of data as efficient as possible
+2. make data import implementation independent of the low-level ORM backend (django / sqlalchemy) by passing through AiiDA's front-end ORM
 
 ### Skills
-This project will require the participant to work with the ORM of AiiDA so an understanding of Object Relational Mapper's is important. AiiDA's ORM is implemented with two different libraries, Django and SqlAlchemy, so previous experience with those is desirable but not required. Finally, AiiDA uses PostgreSQL as the Relational Database Management System (RDBMS), therefore knowledge and previous experience with PostgreSQL and/or SQL in general is important
+This project will require the participant to work with the ORM of AiiDA so an understanding of Object Relational Mappers is important. 
+AiiDA's ORM is implemented with two different libraries, Django and SqlAlchemy, so previous experience with those is desirable but not required. 
+Finally, AiiDA uses PostgreSQL as the Relational Database Management System (RDBMS), therefore basic knowledge and understanding of an SQL-type database would be of benefit.
 
 ## Project N - Your Idea Here
 
