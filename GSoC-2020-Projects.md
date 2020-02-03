@@ -15,18 +15,7 @@ To be considered as a GSoC student, we ask you to make a small pull request to a
 
 A background in materials science is not needed, but a basic interest in materials science topics will make things easier for you.
 
-## Project 1 - Title
-
-**Level:** *intermediate*
-
-Description (2-5 sentences)
-
-### Expected outcomes
-
-### Skills
-
-
-## Project 2 - Performance optimizations at the ORM level
+## Project 1 - Performance optimizations at the ORM level
 
 **Level:** *intermediate*
 
