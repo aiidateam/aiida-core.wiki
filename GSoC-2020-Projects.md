@@ -1,15 +1,19 @@
 ## Getting started with <img src="https://github.com/aiidateam/aiida-core/blob/develop/docs/source/images/AiiDA_transparent_logo.png" alt="AiiDA" height="20"/>
 
-AiiDA is a workflow manager for computational science, with roots in computational *materials* science.
+[AiiDA](https://arxiv.org/abs/1504.01163) is a workflow manager for computational science, with roots in computational *materials* science.
+It helps researchers manage large numbers of simulations (1k, 10k, 100k, ...) and complex workflows involving multiple executables. At the same time, it records the provenance of the entire simulation pipeline with the aim to make it fully reproducible.
 
-To be considered as a GSoC student, we ask that you make a pull request to aiida-core. 
-It can be something small, like a doc fix or simple bug fix. 
-For beginner-friendly issues, see [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+AiiDA is used in research projects at universities, research institutes and companies (examples of recent works using AiiDA are [[1]](https://www.nature.com/articles/s41565-017-0035-5)  [[2]](https://pubs.acs.org/doi/10.1021/acscentsci.9b00619) [[3]](https://www.nature.com/articles/s41565-019-0577-9)).
+
+To be considered as a GSoC student, we ask you to make a small pull request to aiida-core - could be a simple bug fix, improving the documentation, etc. See [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 ## Why work on AiiDA?
 
- * a
- * b
+ * Help accelerate the transition to open (computational) science
+ * Contribute to fixing the [reproducibility crisis](https://doi.org/10.1038/533452a). Computational science is a good place to start.
+ * Work with people who are passionate about both science and coding
+
+A background in materials science is not required, but a basic interest in materials science topics will make things easier for you.
 
 ## Project 1 - Title
 
