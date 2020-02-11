@@ -103,8 +103,8 @@ Make sure these scripts are included and documented, and manually test the scrip
 Check out the release branch in your repository and make sure you have loaded a virtual environment with python 2.7.
 
     git clone git@github.com:aiidateam/aiida_helpers
-    python aiida_helpers/helpers/clean_old_headers.py -b <release_branch_name> -d <aiida_core_path>/docs -- <aiida_core_path>
-    python aiida_helpers/helpers/add_copyright_notice.py -b <release_branch_name> -d <aiida_core_path>/docs -- <aiida_core_path>
+    python aiida_helpers/helpers/clean_old_headers.py -b <release_branch_name> -d docs tests -- <aiida_core_path>
+    python aiida_helpers/helpers/add_copyright_notice.py -b <release_branch_name> -d docs -- <aiida_core_path>
 
 **Note:** We explicitly exclude the `docs` directory as it contains a lot of small python files with code snippets and we do not want them to contain the copyright notice.
 **Note:** If no new files were added, it is possible that these scripts do not result in any code changes.
