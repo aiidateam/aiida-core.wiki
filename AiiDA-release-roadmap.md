@@ -5,7 +5,7 @@
  * **2019-Dec-2nd**: [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22) bugfix release
  * **2020-Jan-1st**: The support for Python 2.7 is officially discontinued.
    *Important* security and bug fixes are released on aiida-core 1.0.x with Python 2.7 support.
- * **TARGET 2020-Feb-10th**: AiiDA [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17) release with faster export, tests via pytest, relaxed version constraints, etc.
+ * **2020-Feb-12th**: AiiDA [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17) release with faster export, tests via pytest, relaxed version constraints, etc.
    * Open PRs need to be merged by 2020 Feb 7
  * **DEADLINE 2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
  * **DEADLINE 2020-Jul-1st**: Security and bug fix releases on aiida-core 1.0.x with Python 2.7 support are discontinued.
