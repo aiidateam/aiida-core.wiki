@@ -17,6 +17,17 @@ Dependency Manager (DM):
 
 The dependencies for the aiida-core package are specified in the [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json) file are divided into `install_requires` and `extras_require` categories with various sub-categories.
 
-## Updating dependencies
+## Adding new dependencies
 
-The procedure for updating requirements is currently described [here](Updating-aiida-dependencies).
+To add a new dependency for the aiida-core package as part of a related change, make sure that the dependency adheres to the following requirements:
+
+The newly introduced dependency
+- [ ] is needed to close a non-trivial feature gap that could not be resolved easily otherwise,
+- [ ] supports all Python versions supported by aiida-core (as specified in [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json)),
+- [ ] is available on [PyPI](https://pypi.org/) and [conda-forge](https://conda-forge.org/) [1],
+- [ ] appears to be within a stable development stage, e.g., has reached a version 1.0 for projects that follow semantic versioning,
+
+[1] In case that a dependency is not yet available through aforementioned channels, but is considered critical enough to be included anyways, the following steps can be taken:
+1. For lightweight dependencies, consider to vendor the package if permissible by license.
+2. Create request to current maintainer to make the dependency available.
+3. Maintain the PyPI project and conda-forge recipes ourselves.
