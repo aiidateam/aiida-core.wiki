@@ -31,3 +31,13 @@ The newly introduced dependency
 1. For lightweight dependencies, consider to vendor the package if permissible by license.
 2. Create request to current maintainer to make the dependency available.
 3. Maintain the PyPI project and conda-forge recipes ourselves.
+
+## Continuous Integration
+
+Every commit to aiida-core is tested to check whether a conda-environment can be created with the shipped `environment.yml` file ([link](https://github.com/aiidateam/aiida-core/blob/develop/.github/workflows/conda.sh)).
+
+## Problematic dependencies
+
+This is a list of dependencies that might be problematic for some reason.
+
+- `sqlalchemy-utils`: not available through *conda-forge*
