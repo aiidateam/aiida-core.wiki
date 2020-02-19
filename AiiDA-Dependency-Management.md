@@ -32,6 +32,11 @@ The newly introduced dependency
 2. Create request to current maintainer to make the dependency available.
 3. Maintain the PyPI project and conda-forge recipes ourselves.
 
+## Updating dependencies
+
+The procedure for updating dependencies is described [here](Updating-aiida-dependencies), however the page should be considered as *outdated* at the moment.
+The revised procedure will be published in this section.
+
 ## Continuous Integration
 
 Every commit to aiida-core is tested to check whether a conda-environment can be created with the shipped `environment.yml` file ([link](https://github.com/aiidateam/aiida-core/blob/develop/.github/workflows/conda.sh)).
