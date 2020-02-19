@@ -18,7 +18,7 @@ Maintainer wiki
 * [[Git style requirements]]
 * [[How to make a new release]]
 * [[Issue triage]]
-* [[Updating aiida dependencies]]
+* [[AiiDA Dependency Management]]
 
 Useful resources
 ----------------
