@@ -4,8 +4,6 @@
 
 This page contains guidelines, concrete procedures, and any other information relevant to the management of dependencies for the `aiida-core` package and plugins.
 
-_THIS PAGE IS WORK-IN-PROGRESS!_
-
 ## General information
 
 The dependencies for the `aiida-core` package must be managed according to [AEP 002](https://github.com/aiidateam/AEP/tree/master/002_dependency_management).
