@@ -17,10 +17,20 @@ Basic structure
 The AiIDA documentation is aimed at new and experienced users of the AiiDA infrastructure as well as developers with the aim to teach, explain, and to serve as a reference.
 The documentation structure is modeled after the [[django documentation|https://docs.djangoproject.com/]] as outlined in [[this blog article|https://www.divio.com/blog/documentation/]], and is divided into the following sections:
 
+* Getting started (``intro/``) - Landing page for new users, should provide motivation, code snippets, and links to the various resources, including on how to install the package, test it online, and the tutorial.
 * Tutorial (``tutorial/``) - Teaches **new** users how to generally use AiiDA (strictly learning-oriented).
-* How-to Guides (``howto/``) - Provides concrete recipes on how to achieve certain goals with AiiDA (goal-oriented).
+* How-to Guides (``howto/``) - Provides concrete recipes on how to achieve certain goals with AiiDA (problem/goal-oriented).
 * Topics (``topics/``) - More detailed explanations on AiiDA concepts and in-depth discussion of specific AiiDA components. This section provides more background and should be informative for new and advanced users.
-* Reference (``reference/``) - A complete reference guide for all AiiDA components (Python API, CLI, RESTful API, etc.) which is oriented around the actual code and should use highly consistent language (**information-oriented**).
+* Plugins (``plugins/``) - Top-level section for instructions on how to develop and publish a plugin.
+* Reference (``reference/``) - A complete reference for all AiiDA components (Python API, CLI, RESTful API, etc.) which is oriented around the actual code, should use highly consistent language (**information-oriented**).
+* Development (``development/``) - Guidelines relevant to contributors to the aiida-core package.
+
+Intro
+-----
+
+The intro section (likely titled as "Getting started") is designed to be the landing area for new (and skeptical) users. The first page is the designated landing page and must provide enough information about the motivation and scope of the AiiDA software, that a new user can make a decision about whether to test the software in about half a minute.
+
+Other pages include instructions on how to install AiiDA, (planned) test it online, a description of how the documentation is organized, and generally links to the sections. Links should be designated by user group, for example: "New users should start with the tutorial.".
 
 Tutorial
 --------
