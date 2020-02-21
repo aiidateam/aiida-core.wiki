@@ -1,26 +1,20 @@
 **Please note:** This is a working draft and subject to change.
 
 ## Roadmap for aiida-core
-
- * **2019-Dec-2nd**: [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22) bugfix release
- * **2020-Jan-1st**: The support for Python 2.7 is officially discontinued.
-   *Important* security and bug fixes are released on aiida-core 1.0.x with Python 2.7 support.
- * **2020-Feb-12th**: AiiDA [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17) release with faster export, tests via pytest, relaxed version constraints, etc.
-   * Open PRs need to be merged by 2020 Feb 7
  * **DEADLINE 2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
  * **DEADLINE 2020-Jul-1st**: Security and bug fix releases on aiida-core 1.0.x with Python 2.7 support are discontinued.
+ * **DEADLINE 2020-Sep-13th**: [Python 3.5 reaches end of life](https://www.python.org/dev/peps/pep-0478/) and is no longer supported by aiida-core.
+ * **DEADLINE 2021-Dec-23rd**: [Python 3.6 reaches end of life](https://www.python.org/dev/peps/pep-0478/) and is no longer supported by aiida-core.
 
-## Projects for future releases
+## GitHub milestones for future releases
 
  * [v1.0.2](https://github.com/aiidateam/aiida-core/milestone/23): critical bug fixes that need to be backported for python 2 support
- * [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17): first feature release for v1.x
+ * [v1.2.0](https://github.com/aiidateam/aiida-core/milestone/17): second feature release for v1.x
  * [next major release](https://github.com/aiidateam/aiida-core/milestone/18): 
    * multiple repositories per profile?
    * file repository on object store?
 
-## Historic
-
-#### 1.0 pre-releases
+## Release log
 
  * **2018-Oct-16th**: v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Few remaining critical blocking issues that need to be fixed before release
@@ -49,7 +43,9 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
 
  * **2019-Aug-29th**: v1.0.0b6: bug fixes
 
-#### post - 1.0
-
  * **2019-Oct-31st**: [v1.0](https://github.com/aiidateam/aiida_core/milestone/7) stable release with [major improvements](https://github.com/aiidateam/aiida-core/blob/develop/CHANGELOG.md)
  * **2019-Dec-1st**: The development of new features with support for Python 2.7 is discontinued.
+ * **2019-Dec-2nd**: [v1.0.1](https://github.com/aiidateam/aiida-core/milestone/22) bugfix release
+ * **2020-Jan-1st**: The support for Python 2.7 is officially discontinued.
+   *Important* security and bug fixes are released on aiida-core 1.0.x with Python 2.7 support.
+ * **2020-Feb-12th**: AiiDA [v1.1.0](https://github.com/aiidateam/aiida-core/milestone/17) release with faster export, tests via pytest, relaxed version constraints, etc.
