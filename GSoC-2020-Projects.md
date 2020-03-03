@@ -37,7 +37,7 @@ AiiDA's ORM is implemented with two different libraries, Django and SqlAlchemy, 
 Finally, AiiDA uses PostgreSQL as the Relational Database Management System (RDBMS), therefore basic knowledge and understanding of an SQL-type database would be of benefit.
 
 
-## Project 2 - 
+## Project 2 - Add support in AiiDA for remote codes encapsulated in containers (docker, shifter, singularity, ...)
 
 **Level:** *intermediate*
 AiiDA stores all calculation executions (including detailed information on inputs and outputs) in the form of a directed acyclic graph, where each calculation is a node, and is linked to other data nodes representing its inputs and the outputs that it created. Outputs, in turn, can be inputs of new calculations. This graph is generated automatically by AiiDA; by inspecting all the "ancestors" of a given data node in the graph, we have a complete description of the "provenance" of that data node, i.e. the full sequence of calculations (with their inputs) that led to its generation.
