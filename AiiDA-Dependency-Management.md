@@ -44,3 +44,4 @@ Every commit to aiida-core is tested to check whether a conda-environment can be
 This is a list of dependencies that might be problematic for some reason.
 
 - `sqlalchemy-utils`: not available through *conda-forge*
+- `tornado`: old major version <5 required, causing issues for example in the context of AiiDA lab
