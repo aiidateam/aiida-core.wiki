@@ -11,7 +11,7 @@ The dependencies for the `aiida-core` package must be managed according to [AEP 
 Dependency Manager (DM):
 - As of 2020-02: [@csadorf](https://github.com/csadorf)
 
-## Specification of AiiDA core depedencies
+## Specification of AiiDA core dependencies
 
 The dependencies for the aiida-core package are specified in the [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json) file are divided into `install_requires` and `extras_require` categories with various sub-categories.
 
@@ -29,6 +29,10 @@ In addition to above mentioned files, the DM must also be concerned with the mod
  - `setup.py`: Indirectly specifies install dependencies sourced from `setup.json`
  - `util/dependency_management.py`: Utility script used for dependency management related tasks.
  - `.github/workflows/dm.yml`: Specifies the DM-related CI workflow
+
+## Utility script
+
+The `utils/dependency_management.py` script within the `aiida-core` repository provides commands to validate the consistency of aforementioned files with the `setup.json` file as well as commands to re-generate them after updating a dependency.
 
 ## Adding new dependencies
 
@@ -56,13 +60,11 @@ For packages that are named differently between PyPI and conda-forge, you might 
 
 ## Continuous Integration
 
-Every commit to the develop branch is tested to check whether valid environment can be created with the specifications in `setup.json` and PyPI and `environment.yml` and conda.
-The workflow is defined in the `.github/workflows/dm.yml` file.
+The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
 
-This workflow is also triggered whenever any of the dm-related files are modified (see above).
+Furthermore, a dedicated workflow to check whether the current dependencies can be installed with pip and conda, and tests pass for all supported Python versions, is defined in the `.github/workflows/dm.yml` file. This workflow will also automatically create a PR for a revision of the `requirements.txt` in case that it differs from the current version.
 
-
-Every commit to aiida-core is tested to check whether a conda-environment can be created with the shipped `environment.yml` file ([link](https://github.com/aiidateam/aiida-core/blob/develop/.github/workflows/conda.sh)).
+The DM-dedicated workflow is executed nightly, as well as for all commits on the `develop` branch and all branches that are prefixed with `dm/` in case that any of the dependency-related files have been modified.
 
 ## Problematic dependencies
 
