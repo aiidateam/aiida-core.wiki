@@ -11,6 +11,8 @@ The dependencies for the `aiida-core` package must be managed according to [AEP 
 Dependency Manager (DM):
 - As of 2020-02: [@csadorf](https://github.com/csadorf)
 
+The current dependency manager should be a member of the [dependency-manager](https://github.com/orgs/aiidateam/teams/dependency-manager) team.
+
 ## Specification of AiiDA core dependencies
 
 The dependencies for the aiida-core package are specified in the [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json) file are divided into `install_requires` and `extras_require` categories with various sub-categories.
