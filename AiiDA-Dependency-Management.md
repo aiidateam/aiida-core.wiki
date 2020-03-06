@@ -64,9 +64,11 @@ For packages that are named differently between PyPI and conda-forge, you might 
 
 The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
 
-Furthermore, a dedicated workflow to check whether the current dependencies can be installed with pip and conda, and tests pass for all supported Python versions, is defined in the `.github/workflows/dm.yml` file. This workflow will also automatically create a PR for a revision of the `requirements.txt` in case that it differs from the current version.
+Furthermore, a dedicated workflow (*dm*) to check whether the current dependencies can be installed with pip and conda, and tests pass for all supported Python versions, is defined in the `.github/workflows/dm.yml` file.
 
 The DM-dedicated workflow is executed nightly, as well as for all commits on the `develop` branch and all branches that are prefixed with `dm/` in case that any of the dependency-related files have been modified.
+
+As part of the release workflow (executed on branches with prefix `release/`, a PR for a revision of the `requirements.txt` file is automatically created, in case that it differs from the current version.
 
 ## Problematic dependencies
 
