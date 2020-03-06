@@ -76,3 +76,4 @@ This is a list of dependencies that might be problematic for some reason.
 
 - `sqlalchemy-utils`: not available through *conda-forge*
 - `tornado`: old major version <5 required, causing issues for example in the context of AiiDA lab
+- `shortuiid`: A broken release (0.5.1) was removed from PyPI after upload.
