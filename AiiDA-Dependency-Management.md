@@ -84,4 +84,4 @@ Impact on the build and install chain of aiida-core:
 - [1] `pymatgen`: Their use of specifying `numpy` as a requirement in `setup_requires` in the call to `setuptools.setup()` is causing issues, because it will trigger an installation (and eventual build!) of numpy within the build environment for pymatgen, which will fail on Python 3.5 with a version of setuptools<38.2.0 and is suspected to cause other potential problems in the future.
 - [2] `sqlalchemy-utils`: not available through *conda-forge*
 - [4] `shortuiid`: A broken release (0.5.1) was removed from PyPI after upload.
-- [4] `Click`: Minor release version 7.1 change the help output formatting and thus broke our tests and CI workflows.
+- [4] `Click`: Minor release version 7.1 changed the help output formatting and thus broke our tests and CI workflows.
