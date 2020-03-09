@@ -74,7 +74,13 @@ As part of the release workflow (executed on branches with prefix `release/`, a 
 
 This is a list of dependencies that might be problematic for some reason.
 
-- `sqlalchemy-utils`: not available through *conda-forge*
-- `tornado`: old major version <5 required, causing issues for example in the context of AiiDA lab
-- `shortuiid`: A broken release (0.5.1) was removed from PyPI after upload.
-- `pymatgen`: Their use of specifying `numpy` as a requirement in `setup_requires` in the call to `setuptools.setup()` is causing issues, because it will trigger an installation (and eventual build!) of numpy within the build environment for pymatgen, which will fail on Python 3.5 with a version of setuptools<38.2.0 and is suspected to cause other potential problems in the future.
+Impact on the build and install chain of aiida-core:
+ 1. Critical disruption/blocker
+ 2. Major disruption with user impact
+ 3. Minor disruption without user impact
+ 4. Concern, but so far no impact.
+
+- [1] `tornado`: old major version <5 required, causing issues for example in the context of AiiDA lab
+- [1] `pymatgen`: Their use of specifying `numpy` as a requirement in `setup_requires` in the call to `setuptools.setup()` is causing issues, because it will trigger an installation (and eventual build!) of numpy within the build environment for pymatgen, which will fail on Python 3.5 with a version of setuptools<38.2.0 and is suspected to cause other potential problems in the future.
+- [2] `sqlalchemy-utils`: not available through *conda-forge*
+- [4] `shortuiid`: A broken release (0.5.1) was removed from PyPI after upload.
