@@ -62,6 +62,30 @@ The participant will need to work with the workflow engine of AiiDA.
 This requires advanced python knowledge (including basic understanding of coroutines), as well as prior experience with container technologies (docker or singularity).
 Experience with job schedulers on clusters/supercomputers will be beneficial.
 
+## Project 3 - upgrade tornado dependency of plumpy and circus
+
+**Level:** *advanced*
+
+Coroutines, and [asynchronous programming](https://medium.com/velotio-perspectives/an-introduction-to-asynchronous-programming-in-python-af0189a88bbb) in general are used in many python web technologies, such as jupyter notebooks, voilà, bokeh etc.
+As web technologies evolve, so do libraries for asynchronous programming, such as [`tornado`](https://www.tornadoweb.org/en/stable/) or the `asyncio` module of the python standard library (available since python 3.4).
+
+The [`plumpy`](https://github.com/aiidateam/plumpy/issues/102) workflow library, and the [`circus`](https://github.com/circus-tent/circus) process & socket manager (both dependencies of `aiida-core`) have not kept up with recent developments, forcing AiiDA to run with outdated versions of `tornado`, and making it incompatible with the latest python web technology.
+The growing use of AiiDA in jupyter notebooks and web applications on platforms like the [AiiDA lab](http://materialscloud.org/aiidalab) and the [Materials Cloud](http://materialscloud.org) make it increasingly important to resolve this issue.
+
+We note that circus is used by many other open-source projects besides AiiDA, which are all to benefit from this development.
+
+### Expected outcomes
+This project will:
+ 1. Replace `tornado` dependencies by asyncio in `plumpy`
+ 2. Replace `tornado` dependencies of `circus` by `asyncio` or at least upgrade it to become compatible with `tornado>=5.0` and preferably `tornado>=6.0`
+
+Mentors will help manage interactions with the `circus` maintainers.
+
+
+### Skills
+The student will need to have experience with asynchronous programming, and needs to be able to quickly dive into the plumpy & circus python packages, grasp their inner workings in order to update how their use of coroutines.
+
+
 ## Project N - Your Idea Here
 
 If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it.
