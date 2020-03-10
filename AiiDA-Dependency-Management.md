@@ -24,7 +24,7 @@ Furthermore, dependencies are also specified in
  - `environment.yml`: to create a conda environment
  - `docs/requirements_for_rtd.txt`: for building documentation
  - `pyproject.toml`: to specify requirements for building the package
- - `requirements.txt`: An automatically updated file, that contains a complete Python environment, that is tested to work.
+ - `requirements/requirements-py-3x.txt`: well-defined Python environments for all supported Python versions in compliance with dependencies used for CI testing; these files are automatically maintained by the 'update-requirements' workflow
 
 The specification of a dependency within the `setup.json` is to be considered authoritative.
 
@@ -32,7 +32,8 @@ In addition to above mentioned files, the DM must also be concerned with the mod
 
  - `setup.py`: Indirectly specifies install dependencies sourced from `setup.json`
  - `util/dependency_management.py`: Utility script used for dependency management related tasks.
- - `.github/workflows/dm.yml`: Specifies the DM-related CI workflow
+ - `.github/workflows/test-install.yml`: Specifies the CI workflow that tests for the ability to install aiida-core with the given dependencies within the current ecosystem.
+ - `.github/workflows/update-requirements.yml`: Specifies the CI workflow that automatically updates the `requirements/requirements-py-3x.txt` files.
 
 ## Utility script
 
