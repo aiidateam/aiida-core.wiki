@@ -1,6 +1,6 @@
 # AiiDA Dependency Management
 
-![test-install](https://github.com/aiidateam/aiida-core/workflows/test-install/badge.svg)
+[![test-install](https://github.com/aiidateam/aiida-core/workflows/test-install/badge.svg)](#continuous-integration)
 
 ## About
 
