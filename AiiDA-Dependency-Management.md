@@ -1,5 +1,7 @@
 # AiiDA Dependency Management
 
+![test-install](https://github.com/aiidateam/aiida-core/workflows/test-install/badge.svg)
+
 ## About
 
 This page contains guidelines, concrete procedures, and any other information relevant to the management of dependencies for the `aiida-core` package and plugins.
