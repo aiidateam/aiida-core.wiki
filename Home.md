@@ -19,6 +19,7 @@ Maintainer wiki
 * [[How to make a new release]]
 * [[Issue triage]]
 * [[AiiDA Dependency Management]]
+* [[AiiDA Bot]]
 
 Useful resources
 ----------------
