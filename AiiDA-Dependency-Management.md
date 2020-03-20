@@ -1,12 +1,10 @@
-# AiiDA Dependency Management
-
 [![test-install](https://github.com/aiidateam/aiida-core/workflows/test-install/badge.svg)](#continuous-integration)
 
-## About
+# About
 
 This page contains guidelines, concrete procedures, and any other information relevant to the management of dependencies for the `aiida-core` package and plugins.
 
-## General information
+# General information
 
 The dependencies for the `aiida-core` package must be managed according to [AEP 002](https://github.com/aiidateam/AEP/tree/master/002_dependency_management).
 
@@ -15,7 +13,7 @@ Dependency Manager (DM):
 
 The current dependency manager should be a member of the [dependency-manager](https://github.com/orgs/aiidateam/teams/dependency-manager) team.
 
-## Specification of AiiDA core dependencies
+# Specification of AiiDA core dependencies
 
 The dependencies for the aiida-core package are specified in the [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json) file are divided into `install_requires` and `extras_require` categories with various sub-categories.
 
@@ -35,11 +33,11 @@ In addition to above mentioned files, the DM must also be concerned with the mod
  - `.github/workflows/test-install.yml`: Specifies the CI workflow that tests for the ability to install aiida-core with the given dependencies within the current ecosystem.
  - `.github/workflows/update-requirements.yml`: Specifies the CI workflow that automatically updates the `requirements/requirements-py-3x.txt` files.
 
-## Utility script
+# Utility script
 
 The `utils/dependency_management.py` script within the `aiida-core` repository provides commands to validate the consistency of aforementioned files with the `setup.json` file as well as commands to re-generate them after updating a dependency.
 
-## Adding new dependencies
+# Adding new dependencies
 
 To add a new dependency for the aiida-core package as part of a related change, make sure that the dependency adheres to the following requirements:
 
@@ -54,7 +52,7 @@ The newly introduced dependency
 2. Create request to current maintainer to make the dependency available.
 3. Maintain the PyPI project and conda-forge recipes ourselves.
 
-## Updating dependencies
+# Updating dependencies
 
 To update dependencies, modify the affected entries in `setup.json` and then update all dependent files with
 ```
@@ -63,7 +61,7 @@ To update dependencies, modify the affected entries in `setup.json` and then upd
 
 For packages that are named differently between PyPI and conda-forge, you might need to add an entry to the `SETUPTOOLS_CONDA_MAPPINGS` variable within the same script. Pushing a modification to these files will automatically trigger the dependency-management workflow for GitHub actions, which executes extended tests regarding the validity and feasibility of the update (see also the next section).
 
-## Continuous Integration
+# Continuous Integration
 
 The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
 
@@ -73,7 +71,7 @@ The DM-dedicated workflow is executed nightly, as well as for all commits on the
 
 As part of the release workflow (executed on branches with prefix `release/`, a PR for a revision of the `requirements.txt` file is automatically created, in case that it differs from the current version.
 
-## Problematic dependencies
+# Problematic dependencies
 
 This is a list of dependencies that might be problematic for some reason.
 
