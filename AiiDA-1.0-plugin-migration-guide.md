@@ -329,9 +329,10 @@ try:
 except exceptions.NotExistent:
     return self.exit_codes.ERROR_NO_RETRIEVED_FOLDER
 
-with output_folder.open('output_file_name') as handle:
+with output_folder.open('output_file_name', 'rb') as handle:
     self.out('output_link_label', SinglefileData(file=handle))
 ```
+Note that if you use this method of passing a filelike object to the `SinglefileData` constructor, it is best to open it in binary mode. That is why we define `rb` in the `open` call.
 
 ## 3. Signalling errors during parsing
 
