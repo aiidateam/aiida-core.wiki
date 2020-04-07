@@ -67,4 +67,4 @@ Consider using Visual Studio Code with the Remote WSL extension for a full IDE e
 See `the VS Code WSL documentation <https://code.visualstudio.com/docs/remote/wsl>`_ for more information.
 
 .. _yapf: https://github.com/google/yapf
-.. _prospector: https://prospector.landscape.io/en/master/
+.. _prospector: https://prospector.readthedocs.io/en/master/
