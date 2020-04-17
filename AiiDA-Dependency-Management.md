@@ -54,22 +54,29 @@ The newly introduced dependency
 
 # Updating dependencies
 
-To update dependencies, modify the affected entries in `setup.json` and then update all dependent files with
+This is the standard workflow for updating the aiida-core dependencies:
+
+## 1. Update the `setup.json` file:
+
+Modify the affected entries in `setup.json` and then update all dependent files with
 ```
 ./util/dependency_management.py generate-all
 ```
+_The command will also be executed by the pre-commit hook (if installed)._
 
-For packages that are named differently between PyPI and conda-forge, you might need to add an entry to the `SETUPTOOLS_CONDA_MAPPINGS` variable within the same script. Pushing a modification to these files will automatically trigger the dependency-management workflow for GitHub actions, which executes extended tests regarding the validity and feasibility of the update (see also the next section).
+For packages that are named differently between PyPI and conda-forge, you might need to add an entry to the `SETUPTOOLS_CONDA_MAPPINGS` variable within the same script.
+
+## 2. Update the requirements/* files
+
+**[NOTE: THE FOLLOWING STEP CURRENTLY DOES NOT WORK FOR FORKS.](https://github.com/aiidateam/aiida-core/issues/3930)**
+
+After pushing the updates to a branch on aiida-core, the aiida-bot will check whether the 'requirements/*' files must be updated and create a comment on the commit and any related pull-request. The aiida-bot can be instructed to trigger an update of those files by commenting with `/update-requirements` on the pull request.
 
 # Continuous Integration
 
-The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
+The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `generate-all` and the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
 
-Furthermore, a dedicated workflow (*dm*) to check whether the current dependencies can be installed with pip and conda, and tests pass for all supported Python versions, is defined in the `.github/workflows/dm.yml` file.
-
-The DM-dedicated workflow is executed nightly, as well as for all commits on the `develop` branch and all branches that are prefixed with `dm/` in case that any of the dependency-related files have been modified.
-
-As part of the release workflow (executed on branches with prefix `release/`, a PR for a revision of the `requirements.txt` file is automatically created, in case that it differs from the current version.
+Furthermore, a dedicated workflow (_test-install_) to check whether the current dependencies can be installed with pip and conda, and tests pass for all supported Python versions, is defined in the `.github/workflows/test-install.yml` file. The _test-install_ workflow is executed nightly, as well as for all pull-requests that modify any of the dependency-related files.
 
 # Problematic dependencies
 
