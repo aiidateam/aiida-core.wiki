@@ -30,14 +30,14 @@ In addition to above mentioned files, the DM must also be concerned with the mod
 
  - `setup.py`: Indirectly specifies install dependencies sourced from `setup.json`
  - `util/dependency_management.py`: Utility script used for dependency management related tasks.
- - `.github/workflows/test-install.yml`: Specifies the CI workflow that tests for the ability to install aiida-core with the given dependencies within the current ecosystem.
- - `.github/workflows/update-requirements.yml`: Specifies the CI workflow that automatically updates the `requirements/requirements-py-3x.txt` files.
+ - `.github/workflows/ci.yml`: Specifies the CI workflow that checks consistency for dependency-specifying files (`setup.json`, `requirements/*.txt`, etc.) and carries out tests for environments specified in `requirements/*.txt` files.
+ - `.github/workflows/test-install.yml`: Specifies the a workflow that tests for the ability to install aiida-core with the given dependencies within the current ecosystem. It also defines a workflow for the semi-automated update of the `requirements/*.txt` files as part of a pull request. Is executed upon modification of dependencies (`setup.json`) and nightly.
 
 # Utility script
 
 The `utils/dependency_management.py` script within the `aiida-core` repository provides commands to validate the consistency of aforementioned files with the `setup.json` file as well as commands to re-generate them after updating a dependency.
 
-# Flow for adding or updating new dependencies
+# How to modify the dependency specification
 
 ## Prerequisites
 
@@ -80,7 +80,7 @@ For a **manual update**, simply modify the affected entry within all requirement
 
 The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `generate-all` and the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
 
-Any changes to files that specify dependencies (`setup.py`, `setup.json`) also trigger the `test-install` workflow, that explicitly checks whether the package can be installed with pip and conda, and whether the requirements/ files are consistent with the dependency specification. In addition, the `test-install` workflow is executed nightly to ensure that changes within the Python ecosystem do not lead to issues with installation or cause tests to fail.
+Any changes to files that specify dependencies (`setup.py`, `setup.json`) also trigger the `test-install` workflow, that explicitly checks whether the package can be installed with pip and conda, and whether the requirements/ files are consistent with the dependency specification. In addition, the `test-install` workflow is executed nightly to ensure that changes within the Python ecosystem do not lead to issues with installation or cause tests to fail. Finally, the `test--install` workflow will also attempt to semi-automatically update the `requirements/*.txt` files in case that inconsistencies are detected by creating a separate pull request into the branch that modifies the dependency specification.
 
 # Problematic dependencies
 
