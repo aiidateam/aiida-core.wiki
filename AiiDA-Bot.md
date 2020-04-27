@@ -2,6 +2,10 @@
 
 The AiiDA bot is a GitHub app web application that is deployed on [heroku](https://heroku.com/) to assist with the orchestration of more complex workflows on the [aiida-core repository](github.com/aiidateam/aiida-core).
 
+# Status
+
+2020-04-27: The app is currently not deployed in the light the revision of the 'update-dependency' flow (https://github.com/aiidateam/aiida-core/pull/3957).
+
 # Source code
 
 The aiida-bot-app source code is maintained on GitHub: https://github.com/aiidateam/aiida-bot-app
