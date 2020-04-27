@@ -37,9 +37,11 @@ In addition to above mentioned files, the DM must also be concerned with the mod
 
 The `utils/dependency_management.py` script within the `aiida-core` repository provides commands to validate the consistency of aforementioned files with the `setup.json` file as well as commands to re-generate them after updating a dependency.
 
-# Adding new dependencies
+# Flow for adding or updating new dependencies
 
-To add a new dependency for the aiida-core package as part of a related change, make sure that the dependency adheres to the following requirements:
+## Prerequisites
+
+Before _adding_ a new dependency for the aiida-core package, make sure that the dependency adheres to the following requirements:
 
 The newly introduced dependency
 - [ ] is needed to close a non-trivial feature gap that could not be resolved easily otherwise,
@@ -49,14 +51,14 @@ The newly introduced dependency
 
 [1] In case that a dependency is not yet available through aforementioned channels, but is considered critical enough to be included anyways, the following steps can be taken:
 1. For lightweight dependencies, consider to vendor the package if permissible by license.
-2. Create request to current maintainer to make the dependency available.
+2. Create a request to the current maintainer to make the dependency available open-source/on PyPI/on conda-forge.
 3. Maintain the PyPI project and conda-forge recipes ourselves.
 
-# Updating dependencies
+## Flow for adding/updating dependencies
 
 This is the standard workflow for updating the aiida-core dependencies:
 
-## 1. Update the `setup.json` file:
+### 1. Update the `setup.json` file:
 
 Modify the affected entries in `setup.json` and then update all dependent files with
 ```
@@ -66,17 +68,19 @@ _The command will also be executed by the pre-commit hook (if installed)._
 
 For packages that are named differently between PyPI and conda-forge, you might need to add an entry to the `SETUPTOOLS_CONDA_MAPPINGS` variable within the same script.
 
-## 2. Update the requirements/* files
+### 2. Update the `requirements/` files
 
-**[NOTE: THE FOLLOWING STEP CURRENTLY DOES NOT WORK FOR FORKS.](https://github.com/aiidateam/aiida-core/issues/3930)**
+The `requirements/requirements-py-3.?.txt` files define the Python _pinned_ environments used for testing and must be consistent with the dependency specification in the `setup.json` file. There are two ways you can update those files: **semi-automatically** and **manually**.
 
-After pushing the updates to a branch on aiida-core, the aiida-bot will check whether the 'requirements/*' files must be updated and create a comment on the commit and any related pull-request. The aiida-bot can be instructed to trigger an update of those files by commenting with `/update-requirements` on the pull request.
+For a **semi-automated update** (recommended), push the branch that contains the updated dependency directly to the aiida-core package and create a pull request. The GitHub actions bot will then attempt to create a second pull request with the updated `requirements/*` files into that same branch. _Note: This will not work for pull requests from forks._
+
+For a **manual update**, simply modify the affected entry within all requirements/ files such that they are consistent with the dependency specification, can be installed for all supported Python versions, and do not create any dependency conflicts. For example, if you have a dependency `foo~=1.5.0`, then the corresponding entry in the requirements file could be `foo==1.5.6` or `foo==1.7.1`, but not `foo==1.4.8` or `foo==2.0.1`.
 
 # Continuous Integration
 
 The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `generate-all` and the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
 
-Furthermore, a dedicated workflow (_test-install_) to check whether the current dependencies can be installed with pip and conda, and tests pass for all supported Python versions, is defined in the `.github/workflows/test-install.yml` file. The _test-install_ workflow is executed nightly, as well as for all pull-requests that modify any of the dependency-related files.
+Any changes to files that specify dependencies (`setup.py`, `setup.json`) also trigger the `test-install` workflow, that explicitly checks whether the package can be installed with pip and conda, and whether the requirements/ files are consistent with the dependency specification. In addition, the `test-install` workflow is executed nightly to ensure that changes within the Python ecosystem do not lead to issues with installation or cause tests to fail.
 
 # Problematic dependencies
 
