@@ -106,7 +106,7 @@ When writing documentation for sphinx in the [[reStructuredText Markup|http://do
    - `-` for subsections
    - `^` for subsubsections
 
-5. Paragraphs should be separated by two empty lines, but not more.
+5. Paragraphs should be separated by one empty line, but not more.
 6. Use the `*` symbol for itemized lists.
 7. For anything else that is not explicitly specified here, authors should  follow the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]] for documentation.
 
