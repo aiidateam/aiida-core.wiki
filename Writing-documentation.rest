@@ -21,7 +21,7 @@ The documentation structure is modeled after the [[django documentation|https://
 * Tutorial (``tutorial/``) - Teaches **new** users how to generally use AiiDA (strictly learning-oriented).
 * How-to Guides (``howto/``) - Provides concrete recipes on how to achieve certain goals with AiiDA (problem/goal-oriented).
 * Topics (``topics/``) - More detailed explanations on AiiDA concepts and in-depth discussion of specific AiiDA components. This section provides more background and should be informative for new and advanced users.
-* Reference (``reference/``) - A complete reference for all AiiDA components (Python API, CLI, RESTful API, etc.) which is oriented around the actual code, should use highly consistent language (**information-oriented**).
+* Reference (``reference/``) - A complete reference for all AiiDA components (Python API, CLI, RESTful API, etc.) which focuses on the actual implementation/code, should use highly consistent language (**information-oriented**).
 * Development (``development/``) - Guidelines relevant to contributors to the aiida-core package.
 
 Intro
@@ -82,11 +82,11 @@ The topics section is fairly flexible in terms of how detailed certain topics ar
 Reference
 ---------
 
-The reference section is **information-oriented** and provides a comprehensive description of all components of AiiDAs API, that includes the CLI, the Python API, the RESTful API, and all other APIs which may be implemented in the future.
-The first priority for the reference documentation is that it's **accurate** and **complete**.
+The reference section is **information-oriented** and provides a comprehensive description of all components of AiiDAs API, including the CLI, the Python API, the RESTful API, and all other APIs which may be implemented in the future.
+The first priority for the reference documentation is to be **accurate** and **complete**.
 Because of this, the majority of the reference section content should be auto-generated directly from the code, e.g., from  doc-strings.
 
-Finally, the language in the reference documentation should be highly consistent, similar to an encyclopedia, explanations and code examples should be kept to the absolute minimum.
+The language in the reference should be highly consistent, similar to an encyclopedia. Explanations and code examples should be kept to the absolute minimum.
 It can be assumed that readers are familiar with AiiDA concepts.
 
 Style Guide
@@ -94,7 +94,7 @@ Style Guide
 
 When writing documentation for sphinx in the [[reStructuredText Markup|http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html]], authors should adhere to the following guidelines:
 
-1. There should be **one sentence per line** and otherwise **no manual line wrapping**, because it makes it significantly easier to create and review consistent diffs. All standard editors allow for dynamic line wrapping, and the line length is irrelevant for the rendered documentation in, e.g., HTML or PDF format.
+1. Write **one sentence per line** and otherwise **no manual line wrapping** to make easy to create and review  diffs. All standard editors allow for dynamic line wrapping, and the line length is irrelevant for the rendered documentation in, e.g., HTML or PDF format.
 2. File and directory names should be alphanumeric and all lower-case with underscores as word-separators.
 3. Headers must be set in sentence-case.
 4. User under- (and sometimes overlining) to create section headers (not exceeding the header length) followed by an empty line and with the following convention (adapted from [[here|https://devguide.python.org/documenting/#restructuredtext-primer]]):
