@@ -95,9 +95,9 @@ Style Guide
 When writing documentation for sphinx in the [[reStructuredText Markup|http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html]], authors should adhere to the following guidelines:
 
 1. Write **one sentence per line** and otherwise **no manual line wrapping** to make easy to create and review  diffs. All standard editors allow for dynamic line wrapping, and the line length is irrelevant for the rendered documentation in, e.g., HTML or PDF format.
-2. File and directory names should be alphanumeric and all lower-case with underscores as word-separators.
-3. Headers must be set in sentence-case.
-4. User under- (and sometimes overlining) to create section headers (not exceeding the header length) followed by an empty line and with the following convention (adapted from [[here|https://devguide.python.org/documenting/#restructuredtext-primer]]):
+2. **File and directory names should be alphanumeric** and all lower-case with underscores as word-separators. Example: `entry_points.rst`
+3. **Headers must be set in sentence-case**. Example: "Entry points"
+4. Under-/overline section headers (not exceeding the header length), followed by an empty line. We suggest the following convention (adapted from [[here|https://devguide.python.org/documenting/#restructuredtext-primer]]):
 
    - `#` with overline for the global title
    - `*` with overline for chapters
@@ -105,9 +105,10 @@ When writing documentation for sphinx in the [[reStructuredText Markup|http://do
    - `-` for subsections
    - `^` for subsubsections
 
-5. Paragraphs should be separated by one empty line, but not more.
+5. Separate paragraphs by one empty line, but not more.
 6. Use the `*` symbol for itemized lists.
-7. For anything else that is not explicitly specified here, authors should  follow the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]] for documentation.
+
+For more guidance see the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]].
 
 Updating the handwritten documentation
 ======================================
@@ -147,6 +148,6 @@ If the docstrings are formatted appropriately, sphinx will do most of the work f
 Glossary
 ========
 
-- User: A person who uses AiiDA top-level API.
-- Plugin developer:  A user who develops AiiDA plugins.
-- Core developer: A user who contributes to the AiiDA core package.
+- User: Someone who uses the AiiDA top-level API.
+- Plugin developer: Someone who develops AiiDA plugins.
+- Core developer: Someone who contributes to the AiiDA core package.
