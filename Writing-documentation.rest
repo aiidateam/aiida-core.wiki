@@ -21,7 +21,6 @@ The documentation structure is modeled after the [[django documentation|https://
 * Tutorial (``tutorial/``) - Teaches **new** users how to generally use AiiDA (strictly learning-oriented).
 * How-to Guides (``howto/``) - Provides concrete recipes on how to achieve certain goals with AiiDA (problem/goal-oriented).
 * Topics (``topics/``) - More detailed explanations on AiiDA concepts and in-depth discussion of specific AiiDA components. This section provides more background and should be informative for new and advanced users.
-* Plugin packages (``plugins/``) - Top-level section for instructions on how to develop and publish a plugin package.
 * Reference (``reference/``) - A complete reference for all AiiDA components (Python API, CLI, RESTful API, etc.) which is oriented around the actual code, should use highly consistent language (**information-oriented**).
 * Development (``development/``) - Guidelines relevant to contributors to the aiida-core package.
 
