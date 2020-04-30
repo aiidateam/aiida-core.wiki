@@ -145,6 +145,11 @@ If the docstrings are formatted appropriately, sphinx will do most of the work f
     :raises ValueError: Notes on the type of exception raised
     """
 
+Naming Conventions
+==================
+
+- *setup*: one word, not "set up", e.g., "How to setup a computer."
+
 Glossary
 ========
 
