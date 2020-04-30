@@ -144,3 +144,10 @@ If the docstrings are formatted appropriately, sphinx will do most of the work f
 
     :raises ValueError: Notes on the type of exception raised
     """
+
+Glossary
+========
+
+- User: A person who uses AiiDA top-level API.
+- Plugin developer:  A user who develops AiiDA plugins.
+- Core developer: A user who contributes to the AiiDA core package.
