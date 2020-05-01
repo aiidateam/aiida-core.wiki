@@ -71,6 +71,8 @@ The how-to guides should be
 * concise - explanations should be limited, links to the topics sections are preferred
 * demonstrate best practices - contrary to the tutorial, examples shown here should adhere to actual best practices that users should follow
 
+The order of sections and subsections within this chapter should roughly follow how commonly we assume a user would encounter the addressed problem, i.e., from moer common to less common.
+
 Topics
 ------
 
