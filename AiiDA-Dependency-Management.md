@@ -1,4 +1,4 @@
-[![test-install](https://github.com/aiidateam/aiida-core/workflows/test-install/badge.svg)](#continuous-integration)
+[![test-install](https://github.com/aiidateam/aiida-core/workflows/test-install/badge.svg)](https://github.com/aiidateam/aiida-core/actions?query=workflow%3Atest-install)
 
 # About
 
