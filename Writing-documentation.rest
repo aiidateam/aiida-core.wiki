@@ -57,7 +57,7 @@ It further **demonstrates** how to use AiiDA to
 * discover and retrieve data from the AiiDA database,
 * retrieve provenance data from the AiiDA database.
 
-How-to Guides
+How-to guides
 -------------
 
 The how-to guides provide concrete **goal-oriented** recipes for how to achieve certain tasks with AiiDA.
@@ -91,7 +91,7 @@ Because of this, the majority of the reference section content should be auto-ge
 The language in the reference should be highly consistent, similar to an encyclopedia. Explanations and code examples should be kept to the absolute minimum.
 It can be assumed that readers are familiar with AiiDA concepts.
 
-Style Guide
+Style guide
 ===========
 
 When writing documentation for sphinx in the [[reStructuredText Markup|http://docutils.sourceforge.net/docs/ref/rst/restructuredtext.html]], authors should adhere to the following guidelines:
@@ -147,12 +147,12 @@ If the docstrings are formatted appropriately, sphinx will do most of the work f
     :raises ValueError: Notes on the type of exception raised
     """
 
-Useful Resources
+Useful resources
 ================
 
 - You can use the tool [[graph easy|https://github.com/aiidateam/aiida-core/wiki/Graph-Easy]] to create very simple ascii provenance graphs.
 
-Naming Conventions
+Naming conventions
 ==================
 
 - *setup*: one word, not "set up", e.g., "How to setup a computer."
