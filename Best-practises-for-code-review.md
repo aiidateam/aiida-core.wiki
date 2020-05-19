@@ -59,6 +59,7 @@ Do they make simple and useful assertions?
 
 * https://google.github.io/eng-practices/review/reviewer/standard.html
 * https://www.ibm.com/developerworks/rational/library/11-proven-practices-for-peer-review/index.html
+* https://phauer.com/2018/code-review-guidelines/
 
 [eng-practises]: https://google.github.io/eng-practices/review/reviewer/standard.html
 [cisco-study]: https://www.ibm.com/developerworks/rational/library/11-proven-practices-for-peer-review/index.html
