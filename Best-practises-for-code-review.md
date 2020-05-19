@@ -1,11 +1,11 @@
 ## Standards
 
 * Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
-    * Fine to mention what could be improved (e.g. prefix with "Nit:" for "nitpick")
+    * Fine to mention what could be improved (e.g. prefix such comments with "Nit:" for "nitpick")
 * Technical facts and data overrule personal preferences
-* You are encouraged to share knowledge that helps the submitter improve their understanding of the code
 * Look at every line of code that is being modified
 * Offer encouragement for things done well, don't just point out mistakes
+  * Comments can also be used to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
 
 
 ## What to look for
@@ -36,7 +36,7 @@ Do they make simple and useful assertions?
   * Do comments explain *why* code exists (rather than *what* it is doing)?
 
 #### Style & Consistency
-  * Does the contribution follow generic AiiDa coding style? Prefix suggestions with "Nit:"
+  * Does the contribution follow generic AiiDA coding style? Prefix suggestions with "Nit:"
 
 #### Documentation
   * Does the code change require an update of the documentation?
