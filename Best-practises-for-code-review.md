@@ -12,7 +12,7 @@
  * Offer encouragement for things done well, don't just point out mistakes
  * Fine to mention what could be improved but is not mandatory (prefix such comments with "Nit:" for "nitpick")
  * Good to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
- * More great advice [here][phauer]
+ * More great communication advice [here][phauer]
 
 
 ## Checklist - What to look for
