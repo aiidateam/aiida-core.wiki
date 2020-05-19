@@ -31,3 +31,5 @@ Useful resources
 * [[RST tutorial for GitHub|https://github.com/kiith-sa/RestructuredText-tutorial/blob/master/README.rst]]
 * [[AiiDA 1.0 plugin migration guide]]
 * [[Tips on writing good documentation|https://www.divio.com/blog/documentation/]]
+* [[Containers/VMs related to AiiDA and the AiiDA lab | AiiDA containers]]
+* [[AiiDA @ Google Summer of Code|GSoC 2020 Projects]]
