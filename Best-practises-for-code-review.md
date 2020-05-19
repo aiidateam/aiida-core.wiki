@@ -12,6 +12,7 @@
  * Offer encouragement for things done well, don't just point out mistakes
  * Fine to mention what could be improved but is not mandatory (prefix such comments with "Nit:" for "nitpick")
  * Good to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
+ * More great advice [here][phauer]
 
 
 ## Checklist - What to look for
@@ -63,3 +64,4 @@ Do they make simple and useful assertions?
 
 [eng-practises]: https://google.github.io/eng-practices/review/reviewer/standard.html
 [cisco-study]: https://www.ibm.com/developerworks/rational/library/11-proven-practices-for-peer-review/index.html
+[phauer]: https://phauer.com/2018/code-review-guidelines/
