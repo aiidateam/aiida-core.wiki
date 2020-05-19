@@ -1,13 +1,16 @@
 ## Standards
 
-* Approving changes: 
-  * Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
-  * Technical facts and data overrule personal preferences
-* Vigilance: Look at every line of code that is being modified
-* Communication: 
-  * Offer encouragement for things done well, don't just point out mistakes
-  * Fine to mention what could be improved but is not mandatory (prefix such comments with "Nit:" for "nitpick")
-  * Good to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
+#### Approving changes
+ * Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
+ * Technical facts and data overrule personal preferences
+
+#### Vigilance
+ * Look at every line of code that is being modified
+
+#### Communication
+ * Offer encouragement for things done well, don't just point out mistakes
+ * Fine to mention what could be improved but is not mandatory (prefix such comments with "Nit:" for "nitpick")
+ * Good to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
 
 
 ## What to look for
