@@ -6,6 +6,7 @@
 
 #### Vigilance
  * Look at every line of code that is being modified
+ * Are there parts that have not been modified, but *should* be affected by the changes?
  * Use a checklist like the one below, especially if you are new to code review
 
 #### Communication
@@ -38,6 +39,10 @@
 Are bugs covered by a test that breaks if the bug resurfaces?
   * Are the tests correct and useful? \
 Do they make simple and useful assertions?
+
+#### Commits
+  * Does the PR consist of self-consistent commits, that each tackle a well-defined problem?
+  * Do the commit messages respect [the guidelines](https://github.com/aiidateam/aiida-core/wiki/Git-style-requirements#commits)?
 
 #### Naming
   * A good name is long enough to communicate what the item does, without being so long that it becomes hard to read
