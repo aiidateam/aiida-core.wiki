@@ -11,7 +11,7 @@ Contributor wiki - please read before making a pull request!
 * [[Writing tests]]
 * [[Writing documentation]]
 * [[Making a pull request]]
-* [[Tips & tricks]]
+* [[Contributing gotchas]]
 
 Maintainer wiki
 ---------------
