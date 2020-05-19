@@ -6,6 +6,7 @@
 
 #### Vigilance
  * Look at every line of code that is being modified
+ * Use a checklist like the one below, especially if you are new to code review
 
 #### Communication
  * Offer encouragement for things done well, don't just point out mistakes
@@ -13,7 +14,7 @@
  * Good to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
 
 
-## What to look for
+## Checklist - What to look for
 #### Scope
  * Review effectiveness [drops substantially beyond 200 lines of code][cisco-study].  
    Don't be shy to ask developers to split PRs that require reviewing more than that.   
