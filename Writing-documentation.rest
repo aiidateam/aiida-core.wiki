@@ -109,9 +109,40 @@ When writing documentation for sphinx in the [[reStructuredText Markup|http://do
 
 5. Separate paragraphs by one empty line, but not more.
 6. Use the `*` symbol for itemized lists.
-7. Use the [[code-block directive|https://www.sphinx-doc.org/en/1.5/markup/code.html#directive-code-block]] (``.. code-block::``) instead of a double colon [[to markup code segments|https://www.sphinx-doc.org/en/1.5/markup/code.html#showing-code-examples]].
+7. Use the [[code-block directive|https://www.sphinx-doc.org/en/1.5/markup/code.html#directive-code-block]] (``.. code-block::``) instead of a double colon [[to markup code segments|https://www.sphinx-doc.org/en/1.5/markup/code.html#showing-code-examples]] (see also section "Code Segments" below).
 
 For more guidance see the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]].
+
+Code Segments
+=============
+
+- Bash shell scripts should use `bash`
+  ```rst
+  .. code-block:: bash
+
+      verdi node show 1
+  ```
+- Bash shell **sessions** (i.e. interactive) should use `console`
+  ```rst
+  .. code-block:: console
+
+      $ verdi node show 1
+  ```
+Use ``#`` instead of ``$`` to indicate a root prompt.
+
+- Python scripts should use `python`
+  ```rst
+  .. code-block:: python
+
+      from aiida import orm
+  ```
+- Python sessions (i.e. *via* `verdi shell`) should use `ipython`
+  ```rst
+  .. code-block:: ipython
+
+      In  [1]: print("a")
+      Out [1]: "a"
+  ```
 
 Updating the handwritten documentation
 ======================================
