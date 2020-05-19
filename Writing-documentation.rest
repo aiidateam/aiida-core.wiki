@@ -109,6 +109,7 @@ When writing documentation for sphinx in the [[reStructuredText Markup|http://do
 
 5. Separate paragraphs by one empty line, but not more.
 6. Use the `*` symbol for itemized lists.
+7. Use the [[code-block directive|https://www.sphinx-doc.org/en/1.5/markup/code.html#directive-code-block]] (``.. code-block::``) instead of a double colon [[to markup code segments|https://www.sphinx-doc.org/en/1.5/markup/code.html#showing-code-examples]].
 
 For more guidance see the [[Python style guide for RestructuredText|https://devguide.python.org/documenting/#restructuredtext-primer]].
 
