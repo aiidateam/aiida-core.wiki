@@ -1,14 +1,19 @@
 ## Standards
 
-* Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
-    * Fine to mention what could be improved (e.g. prefix such comments with "Nit:" for "nitpick")
-* Technical facts and data overrule personal preferences
-* Look at every line of code that is being modified
-* Offer encouragement for things done well, don't just point out mistakes
-  * Comments can also be used to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
+* Approving changes: 
+  * Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
+  * Technical facts and data overrule personal preferences
+* Vigilance: Look at every line of code that is being modified
+* Communication: 
+  * Offer encouragement for things done well, don't just point out mistakes
+  * Fine to mention what could be improved but is not mandatory (prefix such comments with "Nit:" for "nitpick")
+  * Good to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
 
 
 ## What to look for
+#### Scope
+ * Review effectiveness [drops substantially beyond 200 lines of code][cisco-study].  
+   Don't be shy to ask developers to split PRs that require reviewing more than that.   
 
 #### Design
   * Does this change belong in the codebase?
@@ -48,4 +53,8 @@ Do they make simple and useful assertions?
 
 ## Sources
 
-* [https://google.github.io/eng-practices/review/reviewer/standard.html](https://google.github.io/eng-practices/review/reviewer/standard.html)
+* https://google.github.io/eng-practices/review/reviewer/standard.html
+* https://www.ibm.com/developerworks/rational/library/11-proven-practices-for-peer-review/index.html
+
+[eng-practises]: https://google.github.io/eng-practices/review/reviewer/standard.html
+[cisco-study]: https://www.ibm.com/developerworks/rational/library/11-proven-practices-for-peer-review/index.html
