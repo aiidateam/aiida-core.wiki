@@ -11,6 +11,7 @@ Contributor wiki - please read before making a pull request!
 * [[Writing tests]]
 * [[Writing documentation]]
 * [[Making a pull request]]
+* [[Tips & tricks]]
 
 Maintainer wiki
 ---------------
@@ -20,6 +21,7 @@ Maintainer wiki
 * [[Issue triage]]
 * [[AiiDA Dependency Management]]
 * [[AiiDA Bot]]
+* [[Best practises for code review]]
 
 Useful resources
 ----------------
