@@ -1,0 +1,51 @@
+## Standards
+
+* Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
+    * Fine to mention what could be improved (e.g. prefix with "Nit:" for "nitpick")
+* Technical facts and data overrule personal preferences
+* You are encouraged to share knowledge that helps the submitter improve their understanding of the code
+* Look at every line of code that is being modified
+* Offer encouragement for things done well, don't just point out mistakes
+
+
+## What to look for
+
+#### Design
+  * Does this change belong in the codebase?
+  * Is it integrated well?
+
+#### Functionality
+  * Does the code do what the developer intended?
+  * Are there edge cases, where it could break?
+  * For UI changes: give it a try yourself! (difficult to grasp from reading code)
+
+#### Complexity
+  * Any complex lines, functions, classes that are not easy to understand?
+  * Over-engineering: is the code too complex for the problem at hand?
+
+#### Tests
+  * Are there tests for new functionality? \
+Are bugs covered by a test that breaks if the bug resurfaces?
+  * Are the tests correct and useful? \
+Do they make simple and useful assertions?
+
+#### Naming
+  * A good name is long enough to communicate what the item does, without being so long that it becomes hard to read
+
+#### Comments
+  * Do comments explain *why* code exists (rather than *what* it is doing)?
+
+#### Style & Consistency
+  * Does the contribution follow generic AiiDa coding style? Prefix suggestions with "Nit:"
+
+#### Documentation
+  * Does the code change require an update of the documentation?
+
+## Glossary
+
+* PR = pull request
+* CL = change list (self-contained list of changes submitted for review) = PR in our case
+
+## Sources
+
+* [https://google.github.io/eng-practices/review/reviewer/standard.html](https://google.github.io/eng-practices/review/reviewer/standard.html)
