@@ -6,7 +6,6 @@
 
 #### Vigilance
  * Look at every line of code that is being modified
- * Are there parts that have not been modified, but *should* be affected by the changes?
  * Use a checklist like the one below, especially if you are new to code review
 
 #### Communication
@@ -20,6 +19,12 @@
 #### Scope
  * Review effectiveness [drops substantially beyond 200 lines of code][cisco-study].  
    Don't be shy to ask developers to split PRs that require reviewing more than that.   
+ * Are there parts that have not been modified, but *should* be affected by the changes?
+
+#### Commits
+  * Does the PR consist of self-consistent commits that each tackle a well-defined problem?  
+    If reading the commit messages still leaves you wondering what the commits do, the commit messages should probably be improved!
+  * Do the commit messages follow [the guidelines](https://github.com/aiidateam/aiida-core/wiki/Git-style-requirements#commits)?
 
 #### Design
   * Does this change belong in the codebase?
@@ -39,10 +44,6 @@
 Are bugs covered by a test that breaks if the bug resurfaces?
   * Are the tests correct and useful? \
 Do they make simple and useful assertions?
-
-#### Commits
-  * Does the PR consist of self-consistent commits, that each tackle a well-defined problem?
-  * Do the commit messages respect [the guidelines](https://github.com/aiidateam/aiida-core/wiki/Git-style-requirements#commits)?
 
 #### Naming
   * A good name is long enough to communicate what the item does, without being so long that it becomes hard to read
