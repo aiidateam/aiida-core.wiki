@@ -8,11 +8,10 @@
  * Look at every line of code that is being modified
  * Use a checklist like the one below, especially if you are new to code review
 
-#### Communication
+#### Communication ([more great advice][phauer])
  * Offer encouragement for things done well, don't just point out mistakes
  * Fine to mention what could be improved but is not mandatory (prefix such comments with "Nit:" for "nitpick")
  * Good to share knowledge that helps the submitter improve their understanding of the code (clarify where you do/don't expect action)
- * More great code review communication advice [here][phauer]
 
 
 ## Checklist - What to look for
