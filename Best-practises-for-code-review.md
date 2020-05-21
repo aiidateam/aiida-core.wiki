@@ -19,7 +19,8 @@
 #### Scope
  * Are you being asked to review more than 200 lines of code?   
    Then don't be shy to ask the submitter to split the PR - review effectiveness [drops substantially beyond 200 lines of code][cisco-study]. 
- * Are there parts of the codebase that have not been modified, but *should* be adapted to the changes?
+ * Are there parts of the codebase that have not been modified, but *should* be adapted to the changes?  
+   Does the code change require an update of the documentation?
 
 #### Commits
   * Does the PR consist of self-consistent commits that each tackle a well-defined problem?  
@@ -52,10 +53,8 @@ Do they make simple and useful assertions?
   * Do comments explain *why* code exists (rather than *what* it is doing)?
 
 #### Style & Consistency
-  * Does the contribution follow generic AiiDA coding style? Prefix suggestions with "Nit:"
-
-#### Documentation
-  * Does the code change require an update of the documentation?
+  * Does the contribution follow generic AiiDA coding style (mostly [[enforced automatically|Coding style]])?  
+    Prefix suggestions with "Nit:"
 
 ## Glossary
 
