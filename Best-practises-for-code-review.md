@@ -17,9 +17,9 @@
 
 ## Checklist - What to look for
 #### Scope
- * Review effectiveness [drops substantially beyond 200 lines of code][cisco-study].  
-   Don't be shy to ask developers to split PRs that require reviewing more than that.   
- * Are there parts that have not been modified, but *should* be affected by the changes?
+ * Are you being asked to review more than 200 lines of code?   
+   Then don't be shy to ask the submitter to split the PR - review effectiveness [drops substantially beyond 200 lines of code][cisco-study]. 
+ * Are there parts of the codebase that have not been modified, but *should* be adapted to the changes?
 
 #### Commits
   * Does the PR consist of self-consistent commits that each tackle a well-defined problem?  
