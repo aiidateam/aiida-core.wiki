@@ -1,10 +1,12 @@
 ## Standards
 
 #### Approving changes
- * Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
  * Technical facts and data overrule personal preferences
+ * Favor approving a PR once it definitely improves code health overall, even if it isn't perfect
 
 #### Vigilance
+ * Be responsive to review requests.    
+   AiiDA users who put in the effort of contributing back deserve our attention the most, and timely review of PRs is a big motivator.
  * Look at every line of code that is being modified
  * Use a checklist like the one below, especially if you are new to code review
 
