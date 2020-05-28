@@ -188,6 +188,11 @@ Please add target links to all top/sub-level headings in the following format, e
 .. _how-to:installation:backup:restore:
 ```
 
+To reference them further in the text, write
+```
+:ref:`how-to:installation:backup:restore`
+```
+
 Useful resources
 ================
 
