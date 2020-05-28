@@ -179,6 +179,15 @@ If the docstrings are formatted appropriately, sphinx will do most of the work f
     :raises ValueError: Notes on the type of exception raised
     """
 
+References
+==========
+
+Please add target links to all top/sub-level headings in the following format, e.g.,
+
+```
+.. _how-to:installation:backup:restore:
+```
+
 Useful resources
 ================
 
