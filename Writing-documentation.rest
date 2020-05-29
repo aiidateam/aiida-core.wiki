@@ -7,6 +7,13 @@ AiiDA uses [[Sphinx|http://www.sphinx-doc.org]]. See:
 
 **NOTE: The documentation is currently undergoing a [[major revision|https://github.com/aiidateam/aiida-core/projects/18]] to reflect the structure and guidelines outlined here.**
 
+Useful resources about writing good documentation
+=================================================
+
+* [[The Documentation System|https://www.divio.com/blog/documentation/]]
+* [[Google developer documentation style guide|https://developers.google.com/style]] – especially the notes about [[tone|https://developers.google.com/style/tone]].
+* [[The Documentation Compendium|https://github.com/kylelobo/The-Documentation-Compendium/]]
+
 How the AiiDA documentation is organized
 ========================================
 
