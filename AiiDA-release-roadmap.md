@@ -20,6 +20,7 @@ Please note: All of these resources are working drafts and subject to change.
 
 ## Release log
 
+ * **2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
  * **2020-Mar-3rd**: AiiDA [v1.2.1](https://github.com/aiidateam/aiida-core/milestone/26) release making daemon process slots configurable (+three bug fixes)
  * **2020-Apr-15th**: AiiDA [v1.2.0](https://github.com/aiidateam/aiida-core/milestone/24) release introducing more flexible groups, including a virtual folder hierarchy
  * **2020-Mar-3rd**: AiiDA [v1.1.1](https://github.com/aiidateam/aiida-core/milestone/19) release with fixes of caching mechanism and introduction of BaseRestartWorkChain
@@ -48,7 +49,6 @@ already in aiida 0.7) vs. "New workflow engine" (`verdi work`, only slight synta
  * **2018-Nov-5th**: v1.0.0a4: [python3 migration](https://github.com/aiidateam/aiida_core/projects/6)
  * **2018-Oct-16th**: v1.0.0a3: [Migration of verdi to click](https://github.com/aiidateam/aiida_core/projects/3)
    * Few remaining critical blocking issues that need to be fixed before release
- * **2020-May-1st**: Security and bug fix releases on aiida-core 0.12.x are discontinued.
  
 
 
