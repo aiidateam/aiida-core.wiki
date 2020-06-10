@@ -12,7 +12,7 @@ Suggested features & future plans:
 
  * [Google Summer of Code projects](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects): Projects listed here are considered to be suitable for newcomers. Help is welcome!
 
- * [GitHub issues](https://github.com/aiidateam/aiida-core/issues): Issues with [`type/feature request`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22type%2Ffeature+request%22) or [`type/enhancement`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3Atype%2Fenhancement) 
+ * [GitHub issues](https://github.com/aiidateam/aiida-core/issues): Open issues with [`type/feature request`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22type%2Ffeature+request%22) or [`type/enhancement`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3Atype%2Fenhancement) 
 
  * Development roadmap (below)
 
