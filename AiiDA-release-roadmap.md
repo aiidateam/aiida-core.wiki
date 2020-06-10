@@ -1,29 +1,29 @@
-## Where to look for information
+## Where to look
 
-For information on upcoming AiiDA releases and features in the pipeline consult the following resources:
+Information on upcoming AiiDA releases and features being actively worked on:
 
  * [GitHub milestones](https://github.com/aiidateam/aiida-core/milestones): We use milestones to collect issues we plan to *resolve in specific upcoming releases* of `aiida-core`.
+
  * [GitHub projects](https://github.com/aiidateam/aiida-core/projects): We use GitHub projects to group issues by topic where appropriate. Projects may be tackled in focussed AiiDA coding days, or they may extend over longer periods of time.
- * [Google Summer of Code projects](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects): Projects listed here are considered to be suitable for newcomers. Help is always welcome!
- * Proposed new features:
-   * [GitHub issues](https://github.com/aiidateam/aiida-core/issues): Issues with [`type/feature request`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22type%2Ffeature+request%22) or [`type/enhancement`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3Atype%2Fenhancement) 
-   * [AiiDA Enhancement Proposals (AEPs)](https://github.com/aiidateam/AEP): AEPs are the preferred vehicle for proposing the implementation of substantial new features and design choices
-   * [Development roadmap](https://docs.google.com/document/d/1Fh1EB2j9JiHelrc9IQC2kRMaQpekfiw6KUqi0LTNHxU/edit#): A loose collection of ideas for new features - anybody can comment. See also the [report of the 2020 AiiDA hackathon](http://www.aiida.net/wp-content/uploads/2020/02/Bologna-hackathon-report.pdf).
+
+Suggested features & future plans:
+
+   * [AiiDA Enhancement Proposals (AEPs)](https://github.com/aiidateam/AEP): AEPs are the preferred vehicle for proposing substantial new features and design choices. Note in particular the [open pull requests](https://github.com/aiidateam/AEP/pulls).
+
+ * [Google Summer of Code projects](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects): Projects listed here are considered to be suitable for newcomers. Help is welcome!
+
+ * [GitHub issues](https://github.com/aiidateam/aiida-core/issues): Issues with [`type/feature request`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22type%2Ffeature+request%22) or [`type/enhancement`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3Atype%2Fenhancement) 
+
+ * Development roadmap (below)
 
 Please note: All of these resources are working drafts and subject to change.
 
 
 ## Development roadmap
-This is a short overview of themes under discussion for future AiiDA development. 
-Most of these items require significant development effort, and will be achieved more quickly with dedicated efforts from external contributors.
+This is a short overview of directions under discussion for future AiiDA development. 
+Most of these items require significant development efforts, and will be achieved more quickly with dedicated efforts from external contributors.
 
-#### Domain-agnostic AiiDA core [no timeline]
-
-Most of AiiDA's API is already domain-agnostic but some materials science specific classes remain in `aiida-core` (e.g. `StructureData`, `KpointsData`, ...).
-In order to make `aiida-core` more friendly to other disciplines, we would like to move these classes out to separate packages (e.g. `aiida-pseudopotenials`, `aiida-atomic`, ...).
-
-One important open question is how to handle database schema migrations for data types defined by plugins.
-
+In short, *help is always welcome*!
 
 #### Solution for HPC centres with two-factor authentication
 
@@ -43,6 +43,8 @@ It also currently does not provide a way to compress files in order to save spac
 
 See the enhancement proposal https://github.com/aiidateam/AEP/pull/11
 
+Contacts: [@giovannipizzi](https://github.com/giovannipizzi)
+
 #### Support object store API for static file repositories
 
 When serving static AiiDA provenance graphs (such as on [materialscloud.org](materialscloud.org/explore)), it can be convenient to have a web API for accessing files from AiiDA file repositories, so that multiple servers can access the same repository.
@@ -52,9 +54,13 @@ One open question is whether explicit support in AiiDA is needed, given that the
 
 #### Automatic integration tests for plugins registered on AiiDA registry
 
-The AiiDA registry could run specific tests of AiiDA plugins to check whether they work with certain python / AiiDA versions.
+The AiiDA registry could run specific tests of AiiDA plugins to check whether they work with certain python / AiiDA versions, providing a basic level of quality control.
 
-*To add: link to early implementation + discussion during meeting*
+Early implementation: https://github.com/aiidateam/aiida-plugin-ci
+
+[Presentation on the topic](https://docs.google.com/presentation/d/1VuiS8I6tB-Qq759hMFIp8S3uOU1ZbF-JZI3OTui92Z0/edit?usp=sharing)
+
+An important open question is whether it would be better to start with a "soft touch" approach, asking plugin developers to simply `pytest.mark` some of their tests to be run by the AiiDA registry, or whether a custom framework is necessary to inspect tests more deeply (e.g. to ensure that a full integration test of a simulation code plugin works with a specific version of the code).
 
 #### Support for python-based simulation codes
 
@@ -62,10 +68,21 @@ AiiDA has two classes of processes: the locally running process functions, and t
 AiiDA will treat simulation codes written in python just as any other executable with input files and output files.
 While you can use python packages inside work functions and calculation functions that run locally on your computer, for codes running on remote machines AiiDA supports only file-based interaction.
 
+For python codes, it seems wasteful to serialize/deserialize python objects from/to files, and a direct reuse of python objects would seem to be useful.
+
+Related projects: [pyOS](https://github.com/muhrin/pyos), [mincePy](https://github.com/muhrin/mincepy)
 
 #### Support for containerized simulation codes
 
 See the [Google Summer of Code project](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects#project-2---built-in-support-for-codes-encapsulated-in-containers-docker-shifter-singularity-)
+
+Contacts: [@ltalirz](https://github.com/ltalirz), [@giovannipizzi](https://github.com/giovannipizzi)
+
+#### Performance optmizations at the ORM level
+
+See the [Google Summer of Code project](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects#project-1---performance-optimizations-at-the-orm-level)
+
+Contacts: [@ltalirz](https://github.com/ltalirz), [@giovannipizzi](https://github.com/giovannipizzi)
 
 #### Simplify generation of CLI/GUI for ORM classes
 
@@ -92,11 +109,60 @@ Contacts: [@giovannipizzi](https://github.com/giovannipizzi), [@pzarabadip](http
 While AiiDA makes it easy to submit jobs to different computers, it is the responsibility of the user to do so.
 It would be useful, if AiiDA would include some basic cross-computer scheduling features, such as setting a maximum number of jobs running on one computer at any given time.
 
-#### "git push/pull" for exchanging AiiDA graphs
+#### "git push/pull" for sharing AiiDA graphs with collaborators
 
 AiiDA provides export files as a means of exchanging AiiDA graphs.
-It would be useful if AiiDA supported `pushing`/`pulling` changes in AiiDA graphs from/to collaborators.
+It would be useful if AiiDA supported `pushing`/`pulling` changes in AiiDA graphs from/to collaborators, transferring only the "delta" of the differences.
 
-*To add: link to early implementation by szoupanos; presentation from AiiDA coding week*
+[Presentation on the topic](https://docs.google.com/presentation/d/1j-zD5VbPkKZfAktXg3IpLjNVmvxh6Q3wYXHxixlknNY/edit?usp=sharing)
+
+Early implementation: https://github.com/szoupanos/aiida_core/tree/sharing_v1
 
 
+
+#### Hierarchical visualization of AiiDA graphs
+
+AiiDA provenance graphs can grow very complex.
+A *hierarchical* view of AiiDA graphs (e.g. by giving users the ability to "fold/unfold" workflow nodes) will be critical to make them useful for grasping the high-level structure of complex workflows.
+
+This applies both to static visualization (`verdi node graph generate`) and for interactive visualization (e.g. the [provenance browser](https://www.materialscloud.org/explore/menu).
+
+Contact: [@ltalirz](https://github.com/ltalirz)
+
+#### Command line interface for exporting complete AiiDA profile (e.g. backup)
+
+The `verdi export` command allows to export your AiiDA graph based on provenance rules, starting from a set of nodes specified by the user.
+A common use case is to export the entire AiiDA graph, e.g. for backup purposes.
+While we [document how to create backups](https://aiida.readthedocs.io/projects/aiida-core/en/latest/howto/installation.html?highlight=backup#backing-up-your-installation), it involves different tools, and there is currently no shorthand in `verdi export` to export the entire profile.
+
+See https://github.com/aiidateam/aiida-core/issues/974 for more details
+
+#### Intuitive command-line interface for browsing the file repository
+
+See [mailing list](https://groups.google.com/forum/#!topic/aiidausers/Oz0k7ZEf8YU) and [implementation candidate](https://github.com/giovannipizzi/aiida-node-shell)
+
+Contacts: [@giovannipizzi](https://github.com/giovannipizzi), [@bonanzhu](https://github.com/bonanzhu)
+
+#### Support for hiding nodes in `verdi export`
+
+Sometimes, data that is necessary for provenance is licensed and cannot be shared publicly (e.g. atomic structures from commercial databases, pseudopotential files, ...)
+While this is contrary to the open science credo, it is a relevant use case and AiiDA should offer a convenient way to support it.
+
+#### Online repository of computer/code configurations
+
+AiiDA can read computer & code configurations from `yaml` files.
+It would be useful to create an online registry of computer and code setups for major high-performance computing clusters.
+
+An open question is how to best deal with customizations needed on an individual user level (e.g. which queues to use, etc.).
+Do we need an additional templating language in the `yaml` files (like jinja2) or can we get away without it? 
+
+First draft: https://github.com/ltalirz/aiida-code-registry
+
+Contact: [@ltalirz](https://github.com/ltalirz)
+
+#### Domain-agnostic AiiDA core
+
+Most of AiiDA's API is already domain-agnostic but some materials science specific classes remain in `aiida-core` (e.g. `StructureData`, `KpointsData`, ...).
+In order to make `aiida-core` more friendly to other disciplines, we would like to move these classes out to separate packages (e.g. `aiida-pseudopotenials`, `aiida-atomic`, ...).
+
+One important open question is how to handle database schema migrations for data types defined by plugins.
