@@ -97,3 +97,4 @@ Impact on the build and install chain of aiida-core:
 - [2] `sqlalchemy-utils`: not available through *conda-forge*
 - [3] `Click`: Minor release version 7.1 changed the help output formatting and thus broke our tests and CI workflows.
 - [4] `shortuiid`: A broken release (0.5.1) was removed from PyPI after upload.
+- [4] `frozendict`: See discussion [here](https://github.com/orgs/aiidateam/teams/dependency-manager/discussions/1).
