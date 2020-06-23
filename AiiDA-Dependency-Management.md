@@ -82,6 +82,10 @@ The consistency of the various files with `setup.json` is checked with a pre-com
 
 Any changes to files that specify dependencies (`setup.py`, `setup.json`) also trigger the `test-install` workflow, that explicitly checks whether the package can be installed with pip and conda, and whether the requirements/ files are consistent with the dependency specification. In addition, the `test-install` workflow is executed nightly to ensure that changes within the Python ecosystem do not lead to issues with installation or cause tests to fail. Finally, the `test--install` workflow will also attempt to semi-automatically update the `requirements/*.txt` files in case that inconsistencies are detected by creating a separate pull request into the branch that modifies the dependency specification.
 
+# Dependencies that should be updated:
+
+- numpy 1.19 - (~1.17,<1.18)
+
 # Problematic dependencies
 
 This is a list of dependencies that might be problematic for some reason.
