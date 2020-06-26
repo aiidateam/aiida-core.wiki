@@ -166,3 +166,13 @@ Most of AiiDA's API is already domain-agnostic but some materials science specif
 In order to make `aiida-core` more friendly to other disciplines, we would like to move these classes out to separate packages (e.g. `aiida-pseudopotenials`, `aiida-atomic`, ...).
 
 One important open question is how to handle database schema migrations for data types defined by plugins.
+
+#### REST API plugins
+
+Plugins can add to AiiDA [in many ways](https://aiida.readthedocs.io/projects/aiida-core/en/latest/topics/plugins.html), but one major way that is still missing is to be able to add plugins to the AiiDA REST API (e.g. for new data types).
+
+This would require adding a new entry point group `aiida.rest` and using this group to announce both existing and new REST endpoints.
+
+One important open question in this regard is whether a switch from REST to GraphQL would make this easier (see [aiida-graphql prototype]() and [presentation](https://slides.com/tizianomuller/aiida-graphql) ).
+
+Contacts: [@ltalirz](https://github.com/ltalirz), [@dev-zero](https://github.com/dev-zero)
