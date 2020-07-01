@@ -184,23 +184,3 @@ Verify that the release build was successfully uploaded by installing it in a fr
 
     mkvirtualenv aiida_test_release
     pip install aiida-core
-
-Now we have to update the `aiida-metapkg` repository to correctly reference the new version of `aiida_core`. Clone a fresh copy of the repository
-
-    git clone git@github.com:aiidateam/aiida-metapkg
-
-Update the version numbers of the `aiida_core` dependency and of the package itself in `setup.json` and commit the changes. Then push the changes to the `master` branch of the `origin` remote. This should be possible without a pull request as there should be no branch protection.
-
-Now we repeat the same steps as just completed for `aiida_core` to create the build and upload it to PyPi. Again make sure that you use a fresh cloned copy of the repository and a fresh virtual environment to assure there are no old files lingering around.
-
-    mkvirtualenv aiida_metapkg_release
-    pip install twine
-    python setup.py sdist bdist_wheel
-    twine upload dist/*
-
-Finally, to verify that everything worked, create a fresh virtual environment and test the installation.
-
-    mkvirtualenv aiida_metapkg
-    pip install aiida
-
-The output should reference the new released version of AiiDA.
