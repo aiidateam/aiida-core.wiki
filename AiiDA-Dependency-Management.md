@@ -102,6 +102,7 @@ Impact on the build and install chain of aiida-core:
 
 - [1] `tornado`: [issue](https://github.com/aiidateam/aiida-core/issues/3184); old major version <5 required, causing issues for example in the context of AiiDA lab
 - [2] `pymatgen`: Their use of specifying `numpy` as a requirement in `setup_requires` in the call to `setuptools.setup()` is causing issues, because it will trigger an installation (and eventual build!) of numpy within the build environment for pymatgen, which will fail on Python 3.5 with a version of setuptools<42.0.0 and is suspected to cause other potential problems in the future.
+- [2] `ase`: Released version that is incompatible with Python 3.5, but not declared as such (see issue [#4295](https://github.com/aiidateam/aiida-core/issues/4295)).
 - [3] `pyyaml`: constrained to `~=5.1.2` due to issue [#3709](https://github.com/aiidateam/aiida-core/issues/3709); causing CI issues in combination with Python version 3.7.8 ([#4256](https://github.com/aiidateam/aiida-core/issues/4256))
 - [4] `shortuiid`: A broken release (0.5.1) was removed from PyPI after upload.
 - [4] `frozendict`: project abandoned; will likely not support Python 3.10, see discussion [here](https://github.com/orgs/aiidateam/teams/dependency-manager/discussions/1).
