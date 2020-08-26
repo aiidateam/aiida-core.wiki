@@ -7,4 +7,4 @@ Since many AiiDA plugins are hosted on GitHub, GitHub's global code search can c
 
 E.g. here is a query to see how much the `_get_base_folder` function is used in files that also contain the string "aiida":
 
-https://github.com/search?p=3&q=%22_get_base_folder%22+aiida&type=Code
+https://github.com/search?q=%22_get_base_folder%22+aiida&type=Code
