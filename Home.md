@@ -18,6 +18,7 @@ For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[Ai
 * [[AiiDA Dependency Management]]
 * [[AiiDA Bot]]
 * [[Best practises for code review]]
+* [[Deprecations and API changes]]
 
 ## Useful resources
 
