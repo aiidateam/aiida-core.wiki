@@ -42,3 +42,57 @@ The copyright header is currently defined to be:
 # For further information please visit http://www.aiida.net               #
 ###########################################################################
 ```
+
+
+Python style
+============
+Below are some Python features that we use in `aiida-core`.
+
+F-strings
+---------
+Yet another way to format strings in Python, but the one string-formatting-method to rule them all.
+So far you may have been formatting your strings as follows:
+
+.. code:: python
+
+    value = 'test'
+    'Variable {}'.format(value)
+    'Variable %s' % value
+
+As of Python 3.6, you can use [[f-strings|https://docs.python.org/3/whatsnew/3.6.html#whatsnew36-pep498]] that does the conversion implicitly as follow
+
+.. code:: python
+
+    value = 'test'
+    f'Variable {test}'
+
+You can even put expressions in there that will be automatically evaluated:
+
+.. code:: python
+
+    a = 1
+    b = 2
+    f'{a} + {b} = {a + b}'  # '1 + 2 = 3'
+
+This new method of formatting is not just easier to read, it also saves characters and is more efficient.
+One exception when it is ok to still use the old ``.format`` method is if you have a string with many placeholders.
+In that case it is easier to define a dictionary with the replacement values and use ``.format(**dictionary)``.
+   
+Pathlib
+-------
+File system manipulation is typically done using the ``os`` built in module.
+As of Python 3.6 the [[built in module pathlib|https://docs.python.org/3/library/pathlib.html]] is supported by all other built in modules, and provides an interface that is a lot more intuitive.
+We should now strive to use only ``pathlib`` when manipulating files and folders.
+Refer to the official documentation, to get a [[handy translation table between os and pathlib|https://docs.python.org/3/library/pathlib.html#correspondence-to-tools-in-the-os-module]].
+
+Type hinting
+------------
+Technically, this new syntax feature was already introduced in Python 3.5, but with Python 3.6 it also adds support to type hint variables.
+From its inception, Python has been mostly used and seen as a dynamically typed language where you don't explicitly declare the type of variables or arguments in function signatures.
+This has advantages as it allows for fast development and prototyping, but can become a disadvantage as the complexity of a project grows.
+This is why Python has added [[type hinting where you can optionally declare the type of variables and arguments|https://docs.python.org/3/library/typing.html]].
+This allows static type checkers to validate the code and IDE's to provide improved auto-completion.
+It also makes the code easier to read for humans.
+We have now started to use type hinting in ``aiida-core`` and suggest you do the same for any code you add, and adapt existing code where you can.
+The pre-commit already includes the [[tool mypy|http://mypy-lang.org/]] which makes sure that the type hinting is valid and consistent.
+If you add a file with type hinting, please add it to the include list in the ``.pre-commit-config.yaml`` file in the repository.
