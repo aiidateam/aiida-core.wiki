@@ -20,6 +20,9 @@ For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[Ai
 * [[Best practises for code review]]
 * [[Deprecations and API changes]]
 
+## Plugin developer wiki
+* [[Testing plugin against latest `aiida-core`]]
+
 ## Useful resources
 
 ### About AiiDA development
