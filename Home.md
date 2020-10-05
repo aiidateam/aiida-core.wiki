@@ -21,7 +21,7 @@ For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[Ai
 * [[Deprecations and API changes]]
 
 ## Plugin developer wiki
-* [[Testing plugin against latest `aiida-core`]]
+* [[Testing plugin against latest AiiDA]]
 
 ## Useful resources
 
