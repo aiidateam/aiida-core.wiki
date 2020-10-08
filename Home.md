@@ -29,6 +29,7 @@ For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[Ai
 * [[AiiDA release roadmap]]
 * [[AiiDA plugin registry|https://aiidateam.github.io/aiida-registry/]]
 * [[AiiDA 1.0 plugin migration guide]]
+* [[AiiDA 2.0 plugin migration guide]]
 * [[Containers/VMs related to AiiDA and the AiiDA lab | AiiDA containers]]
 * [[AiiDA @ Google Summer of Code|GSoC 2020 Projects]]
 
