@@ -87,7 +87,7 @@ Despite the changes listed above, it should be possible to write code that is co
 When using these workarounds (especially points 3 & 4), we recommend placing a comment into the code, such as
 
 ```python
-# Workaround for compatibility with AiiDA version < 1.5
+# Workaround for compatibility with AiiDA version < 1.4
 ``` 
 
 This will let you know to remove the workaround once your code no longer needs to be compatible with older AiiDA versions. Make sure the comment is always exactly the same, to simplify searching for it.
