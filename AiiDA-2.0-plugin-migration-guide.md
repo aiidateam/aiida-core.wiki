@@ -41,3 +41,45 @@ with node.open('filename.txt') as handle:
     content = handle.read()
 ```
 This is good practice in any case, because in this case the file handle will be properly closed even if the `read` call excepts for some reason. In normal Python, although ill-advised, it *is* possible to call `open` on a file on the file system without a context manager, but in AiiDA v2.0 this raises. The reason is that by requiring a context manager, the file repository can be implemented in a more efficient manner, making the reading of files faster.
+
+### Writing cross-compatible code
+
+Despite the changes listed above, it should be possible to write code that is compatible with both AiiDA 1.x and 2.x. The most important things to consider are:
+
+1. Always use `.open()` with a context manager (as detailed above).
+2. Use `key` or `path` as _positional_ arguments, not keyword arguments. For example, write
+
+   ```python
+   with node.open('filename.txt') as in_f:
+       <...>
+   ```
+
+   instead of 
+   ```python
+   with node.open(key='filename.txt') as in_f:
+       <...>
+   ```
+3. Use try / except clauses to handle imports that have moved. For example:
+   
+   ```python
+   try:
+       from aiida.orm.utils.repository import FileType
+   except ImportError:
+       from aiida.repository.common import FileType
+   ```
+
+4. To access the ``type`` / ``file_type`` attribute of a ``File``, you can again use try / except clauses:
+   ```python
+   some_file = File(<...>)
+   try:
+       file_type = some_file.file_type
+   except AttributeError:
+       file_type = some_file.type
+   ```
+
+   Or alternatively, ``getattr`` chaining:
+
+   ```python
+   some_file = File(<...>)
+   file_type = getattr(some_file, 'file_type', getattr(some_file, 'type'))
+   ```
