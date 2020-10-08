@@ -30,13 +30,13 @@ The file repository arguably underwent the greatest change of all components of 
 
 ### Using `open` in a context manager
 In AiiDA v1.0 it was possible to call `Node.open` without a context manager, for example:
-```
+```python
 handle = node.open('filename.txt')
 content = handle.read()
 handle.close()
 ```
 In AiiDA v2.0, this will raise and instead it should be used in a context manager
-```
+```python
 with node.open('filename.txt') as handle:
     content = handle.read()
 ```
@@ -83,3 +83,5 @@ Despite the changes listed above, it should be possible to write code that is co
    some_file = File(<...>)
    file_type = getattr(some_file, 'file_type', getattr(some_file, 'type'))
    ```
+
+When using some of these workarounds (especially points 3 & 4), we recommend placing a comment like ``# Workaround for compatibility with AiiDA < 1.5`` into the code. This will let you know to remove the workaround once your plugin no longer needs to be compatible with older AiiDA versions. Make sure the comment is always exactly the same, to simplify searching for it.
