@@ -84,7 +84,9 @@ Despite the changes listed above, it should be possible to write code that is co
    file_type = getattr(some_file, 'file_type', getattr(some_file, 'type'))
    ```
 
-When using these workarounds (especially points 3 & 4), we recommend placing a comment into the code, such as
+Points 3 & 4 are needed only for cross-compatibility between AiiDA versions <=1.3, and >=2.0. The 1.4 release is compatible with both the old and new syntax, but will show `DeprecationWarning` if the old syntax is used.
+
+When using these workarounds (3 & 4), we recommend placing a comment into your code. For example:
 
 ```python
 # Workaround for compatibility with AiiDA version < 1.4
