@@ -25,10 +25,12 @@ locally at every commit you make. We currently use `yapf`_ and `prospector`_, bu
 Set up the hooks as follows::
 
    cd aiida-core
-   pip install -e .[dev_precommit]
+   pip install -e .[pre-commit]
    pre-commit install
    pre-commit run  # test running the hooks
    # from now on, hooks will check the *changed* files on every commit
+
+Besides of ``pre-commit``, you may want to take a look at other complements you can also install such as ``tests`` and ``docs`` (take a look at the ``"extras_require"`` inside of the ``setup.json``).
 
 **Note**:
 
