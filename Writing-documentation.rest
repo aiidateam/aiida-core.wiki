@@ -5,7 +5,12 @@ AiiDA uses [[Sphinx|http://www.sphinx-doc.org]]. See:
 * a great `introduction to ReStructured Text (RST) <http://www.sphinx-doc.org/en/master/usage/restructuredtext/basics.html>`_
 * the official `Sphinx documentation <http://sphinx-doc.org>`_
 
-**NOTE: The documentation is currently undergoing a [[major revision|https://github.com/aiidateam/aiida-core/projects/18]] to reflect the structure and guidelines outlined here.**
+Note: A convenient way to modify the documentation is to 
+
+```
+pip install tox
+tox -e py38-docs-live  # automatically recompiles docs when changes are detected
+```
 
 Useful resources about writing good documentation
 =================================================
