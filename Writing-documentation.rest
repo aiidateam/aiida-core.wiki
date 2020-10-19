@@ -83,7 +83,7 @@ The how-to guides should be
 * demonstrate best practices - contrary to the tutorial, examples shown here should adhere to actual best practices that users should follow
 
 The How-To section titles should largely remain jargon free as they are supposed to be browsable and searchable by new users, however in some exceptional circumstances specific keywords can be added to the section title to make the section more easily findable for more experienced users.
-The order of sections and subsections within this chapter should roughly follow how commonly we assume a user would encounter the addressed problem, i.e., from moer common to less common.
+The order of sections and subsections within this chapter should roughly follow how commonly we assume a user would encounter the addressed problem, i.e., from more common to less common.
 
 Topics
 ------
