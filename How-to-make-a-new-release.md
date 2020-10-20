@@ -145,6 +145,17 @@ After this, create a pull request from the newly created branch into develop. Wh
 
 With the release tag created, the new release can be built and uploaded to the package repository.
 
+## Activating the version on readthedocs
+For some reason, at the moment new versions don't seem to get automatically activated on readthedocs.
+Therefore:
+1. Login in readthedocs.org
+2. Go to the project `aiida-core`
+3. Go to `Versions`
+4. At the bottom, search for the version and activate it
+
+Note: We (on Oct 20, 2020) activated rules to automatically activate SemVer versions: https://readthedocs.org/dashboard/aiida-core/rules/
+At the next release, if the automation works, this section can be removed.
+
 ## Dependent repositories and announcements
 1. PyPI build: There is an automatic travis hook that should deploy your latest version to PyPI. Nothing to be done! For reference, the old instructions are included [below](#manual-pypi-deployment)
 1. Update dependent repositories:
