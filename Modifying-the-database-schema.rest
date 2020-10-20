@@ -7,7 +7,8 @@ Django
 The Django database schema can be found in `aiida.backends.djsite.db.models <https://github.com/aiidateam/aiida-core/tree/develop/aiida/backends/djsite/db/models.py>`_.
 If you need to change the database schema follow these steps:
 
-1. Make all the necessary changes to `aiida.backends.djsite.db.models <https://github.com/aiidateam/aiida-core/tree/develop/aiida/backends/djsite/db/models.py>`_
+1. Make all the necessary changes to `aiida.backends.djsite.db.models <https://github.com/aiidateam/aiida-core/tree/develop/aiida/backends/djsite/db/models.py>`_.
+
 2. Create a new migration file by running::
 
        $ python aiida/backends/djsite/manage.py makemigrations
