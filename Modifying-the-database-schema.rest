@@ -4,13 +4,13 @@ Modifying the database schema
 Django
 ------
 
-The Django database schema can be found in :py:mod:`aiida.backends.djsite.db.models`.
+The Django database schema can be found in `aiida.backends.djsite.db.models <https://github.com/aiidateam/aiida-core/tree/develop/aiida/backends/djsite/db/models.py>`_.
 If you need to change the database schema follow these steps:
 
-1. Make all the necessary changes to :py:mod:`aiida.backends.djsite.db.models`
+1. Make all the necessary changes to `aiida.backends.djsite.db.models <https://github.com/aiidateam/aiida-core/tree/develop/aiida/backends/djsite/db/models.py>`_
 2. Create a new migration file by running::
 
-       python aiida/backends/djsite/manage.py makemigrations
+       $ python aiida/backends/djsite/manage.py makemigrations
 
    This will create the migration file in ``aiida/backends/djsite/db/migrations`` whose name begins with a number followed by some description.
    If the description is not appropriate then change it to something better but retain the number.
@@ -57,7 +57,7 @@ If you need to change the database schema follow these steps:
            ...
        ]
 
-   As you can see here, you should not only provide the sql commands to upgrade your database, but also the commands to revert these changes in case you want to perform a downgrade (see: ``sql=forward_sql``, ``reverse_sql=reverse_sql``)
+   As you can see here, you should not only provide the SQL commands to upgrade your database, but also the commands to revert these changes in case you want to perform a downgrade (see: ``sql=forward_sql``, ``reverse_sql=reverse_sql``)
 
 5. Change the ``LATEST_MIGRATION`` variable in ``aiida/backends/djsite/db/migrations/__init__.py`` to the name of your migration file:
 
@@ -69,11 +69,11 @@ If you need to change the database schema follow these steps:
 
 6. Migrate your database to the new version using ``verdi`` and specifying the correct profile::
 
-       verdi -p {profile} database migrate
+       $ verdi -p {profile} database migrate
 
    In case you want to (and, most probably, you should) test the downgrade operation, please check the list of available versions of the database::
 
-       python aiida/backends/djsite/manage.py showmigrations db
+       $ python aiida/backends/djsite/manage.py showmigrations db
 
    The output will look something like the following::
 
@@ -99,9 +99,9 @@ If you need to change the database schema follow these steps:
 
    Choose the previous migration step and migrate to it::
 
-       python aiida/backends/djsite/manage.py migrate db 0017_drop_dbcalcstate
+       $ python aiida/backends/djsite/manage.py migrate db 0017_drop_dbcalcstate
 
-   Check that both: upgrade and downgrade changes are succesfull and if yes, go to the next step.
+   Check that both upgrade and downgrade changes are successful and if yes, go to the next step.
 
 7. Add tests for your migrations to the ``aiida-core/aiida/backends/djsite/db/subtests/migrations`` module.
 
@@ -112,19 +112,19 @@ If you need to change the database schema follow these steps:
 SQLAlchemy
 ----------
 
-The SQLAlchemy database schema can be found in :py:mod:`aiida.backends.sqlalchemy.models`.
+The SQLAlchemy database schema can be found in `aiida.backends.sqlalchemy.models <https://github.com/aiidateam/aiida-core/tree/develop/aiida/backends/sqlalchemy/models>`_.
 If you need to change the database schema follow these steps:
 
 1. Make all the necessary changes to the model than you would like to modify located in the ``aiida/backends/sqlalchemy/models`` directory.
 
-2. Create new migration file by going to ``aiida/backends/sqlalchemy`` and executing::
+2. Create a new migration file by going to ``aiida/backends/sqlalchemy`` and executing::
 
-       python aiida/backends/sqlalchemy/manage.py revision "This is the description for the next revision"
+       $ python aiida/backends/sqlalchemy/manage.py revision "This is the description for the next revision"
 
    This will create a new migration file in ``aiida/backends/sqlalchemy/migrations/versions`` whose names begins with an automatically generated hash and the provided message for this new migration.
    Modify the migration message to accurately describe the purpose of the migration.
 
-3. Have a look at the generated migration file and ensure that migration is correct.
+3. Have a look at the generated migration file and ensure the migration is correct.
    The file should contain automatically generated hashes that point to the previous and to the current revision:
 
    .. code-block:: python
@@ -137,13 +137,13 @@ If you need to change the database schema follow these steps:
    .. code-block:: python
    
        def upgrade():
-           # some upgrage operations
+           # some upgrade operations
 
        def downgrade():
            # some downgrade operations
 
-   If you want to add some changes that affect the content of the database -- you should do it "manually" by adding some sql commands that will run directly on your database.
-   Learn the following example and adapt it for your needs:
+   If you want to add some changes that affect the content of the database -- you should do it "manually" by adding some SQL commands that will run directly on your database.
+   See the following example and adapt it for your needs:
 
    .. code-block:: python
 
@@ -169,11 +169,11 @@ If you need to change the database schema follow these steps:
            statement = text('\n'.join(reverse_sql))
            conn.execute(statement)
 
-   If you want to learn more about the migration operations, you can have a look at the Alembic documentation.
+   If you want to learn more about the migration operations, you can have a look at the `Alembic documentation <https://alembic.sqlalchemy.org/en/latest/>`_.
 
 4. Migrate your database to the new version using ``verdi`` and specifying the correct profile::
 
-       verdi -p {profile} database migrate
+       $ verdi -p {profile} database migrate
 
 5. Add tests for your migrations to ``aiida-core/aiida/backends/sqlalchemy/tests/test_migrations.py``
 
@@ -182,16 +182,16 @@ Overview of ``manage.py`` commands
 The alembic_manage.py provides several options to control your SQLAlchemy migrations.
 By executing::
 
-    python aiida/backends/sqlalchemy/manage.py --help
+    $ python aiida/backends/sqlalchemy/manage.py --help
 
 you will get a full list of the available arguments that you can pass and commands.
 Briefly, the available commands are:
 
-* **upgrade** This command allows you to upgrade to the later version.
-* **downgrade** This command allows you to downgrade the version of your database.
-* **history** This command lists the available migrations in chronological order.
-* **current** This command displays the current version of the database.
-* **revision** This command creates a new migration file based on the model changes.
+* **upgrade**: Upgrade to the later version.
+* **downgrade**: Downgrade the version of your database.
+* **history**: Lists the available migrations in chronological order.
+* **current**: Displays the current version of the database.
+* **revision**: Creates a new migration file based on the model changes.
 
 Debugging Alembic
 ~~~~~~~~~~~~~~~~~
@@ -210,7 +210,7 @@ However, if you were using SQLAlchemy before we introduced Alembic, you may get 
 In this case, you should manually create the Alembic table in your database and add a line with the database version number.
 To do so, use psql to connect to the desired database::
 
-    psql aiidadb_sqla
+    $ psql aiidadb_sqla
 
 where you should replace ``aiidadb_sqla`` with the name of the database that you would like to modify.
 Then, execute the following commands:
