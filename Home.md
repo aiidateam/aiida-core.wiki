@@ -23,6 +23,9 @@ For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[Ai
 ## Plugin developer wiki
 * [[Testing plugin against latest AiiDA]]
 
+## Core developer wiki
+* [[Modifying the database schema]]
+
 ## Useful resources
 
 ### About AiiDA development
