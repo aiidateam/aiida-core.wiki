@@ -176,3 +176,10 @@ This would require adding a new entry point group `aiida.rest` and using this gr
 One important open question in this regard is whether a switch from REST to GraphQL would make this easier (see [aiida-graphql prototype]() and [presentation](https://slides.com/tizianomuller/aiida-graphql) ).
 
 Contacts: [@ltalirz](https://github.com/ltalirz), [@dev-zero](https://github.com/dev-zero)
+
+#### Workflow management through the REST API
+
+While AiiDA has a web interface to *query* the AiiDA graph (the AiiDA REST API), it does currently *not* have a web interface for workflow management.
+In order to integrate AiiDA into existing workflow management platforms, a web interface for workflow management (mimicking e.g. what can currently be achieved via the `verdi` command line interface) is necessary.
+
+Contacts: [@ltalirz](https://github.com/ltalirz), [@dgiovannipizzi](https://github.com/giovannipizzi)
