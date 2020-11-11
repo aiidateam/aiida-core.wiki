@@ -188,7 +188,7 @@ Create a new virtual environment to run the build in. For example if you have th
 
 Then, create the build and upload it:
 
-    python setup.py sdist bdist_wheel --universal
+    python setup.py sdist bdist_wheel
     twine upload dist/*
 
 Verify that the release build was successfully uploaded by installing it in a fresh virtual environment
