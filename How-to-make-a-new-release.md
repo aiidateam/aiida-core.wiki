@@ -176,7 +176,7 @@ At the next release, if the automation works, this section can be removed.
 
 To ensure we build from a clean repository, clone a new copy of the repository and checkout the latest release
 
-    git clone git@github.com:aiidateam/aiida_core release
+    git clone git@github.com:aiidateam/aiida-core release
     cd release
     git checkout tags/v0.9.0 -b v0.9.0
 
