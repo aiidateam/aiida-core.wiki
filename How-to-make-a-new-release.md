@@ -29,7 +29,7 @@ We use the [gitflow](http://nvie.com/posts/a-successful-git-branching-model/) br
 #### Patch release
 Branch off the new release branch from the latest release tag.
 
-    git checkout tags/v0.8.1 -b release_v0.8.2
+    git checkout tags/v0.8.1 -b release/0.8.2
 
 **Note:** Usually, this branch will already exist and you can skip this step!
 
@@ -51,14 +51,14 @@ Do this for all the pull requests that need to go in this patch release. Make su
 For major and minor releases, we assume that all the changes in the current `develop` branch have to be included in the release. As such, branch off the new release branch directly from `develop`:
 
     git fetch origin  # just making sure we are up to date
-    git checkout origin/develop -b release_v0.9.0
+    git checkout origin/develop -b release/0.9.0
 
 If `develop` contains changes that cannot be included in the release, you'll need to take a different approach. One option is to follow the approach outlined above for the patch release, i.e. cherry-picking individual pull requests.
 
 ### Pushing the release branch to Github
 Once you've prepared the release branch locally, push it to Github
 
-    git push origin release_v0.9.0
+    git push origin release/0.9.0
 
 Then, protect it from untested merges: On Github, navigate to `Settings` => `Branches` and select your branch. Check the boxes that require any pull requests to pass the tests. 
 From this point onwards, any further bug fixes or features for the release need to be made via a pull request to the release branch.
@@ -74,12 +74,12 @@ Open the script, read the header, change the few variables at the top of the fil
 All that remains is to go through the list and clean it up.
 
 #### Bugfix release
-Check pull requests merged into the release branch (filter by `is:pr base:release_v0.8.2`)
+Check pull requests merged into the release branch (filter by `is:pr base:release/0.8.2`)
 
 #### Minor/major release
 Check pull requests merged into `develop`, since the release branch of the last *minor* (not bugfix) release was branched off:
   1. Find out, when last release was branched off  
-     ``git show --summary `git merge-base release_v0.8.0 develop` ``  
+     ``git show --summary `git merge-base release/0.8.0 develop` ``  
      or, if that doesn't work: `git show v0.8.0`
   1. Use date to filter pull requests: `is:pr merged:>2017-10-18 base:develop`
 
@@ -116,8 +116,8 @@ Commit and push -- your branch is now ready to be released!
 
 ### Merge release branch into master
 Now that the release branch is ready, merge it back into master via a pull request:
-Make sure the `release_v0.9.0` branch in your fork is up to date, go to Github and create a pull request to the `master` branch of the official repository named `Release version v0.9.0`
-(Note: you can also create the PR from the `release_v0.9.0` branch of the official repository, if you have access to it).
+Make sure the `release/0.9.0` branch in your fork is up to date, go to Github and create a pull request to the `master` branch of the official repository named `Release version v0.9.0`
+(Note: you can also create the PR from the `release/0.9.0` branch of the official repository, if you have access to it).
 
 After the pull request has been approved and merged, pull the changes into your local master branch, tag the final merge commit and push it to the remote:
 
@@ -133,15 +133,14 @@ If you accidentally tagged the wrong commit, you can delete the local and remote
 ### Merge master back into develop
 We now need to merge master back into develop, however, **do not do this directly through a pull request from master to develop**. This is because there is a branch protection on develop that prevents pull requests from branches which are not up to date (this would mean that you would first have to merge develop into master). Instead, create a new temporary branch from master, into which you merge develop and then create a pull request from this new branch back into develop. In the following example we assume that the remote pointing to the main repository is labeled `origin`, otherwise replace it with the appropriate label.
 
-    git checkout master
-    git checkout -b merge_v0.9.0_into_develop
-    git pull origin develop
-    git push origin merge_v0.9.0_into_develop
+    git checkout -b merge/master origin/develop
+    git merge master
+    git push origin merge/master
 
 After this, create a pull request from the newly created branch into develop. When the pull request is merged delete the release and the merging branch. Note that you may have to remove the branch protection from the release branch first on Github.
 
-    git push origin :release_v0.9.0
-    git push origin :merge_v0.9.0_into_develop
+    git push origin :release/1.5.0
+    git push origin :merge/master
 
 With the release tag created, the new release can be built and uploaded to the package repository.
 
