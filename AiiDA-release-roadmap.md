@@ -18,6 +18,23 @@ Suggested features & future plans:
 
 Please note: All of these resources are working drafts and subject to change.
 
+## Roadmap
+
+Tentative roadmap of upcoming releases with major features/changes that will be included:
+
+* v1.6.0  (December 31, 2020)
+    * Major change is migration from `tornado` to `asyncio`
+    * Calculation job file stashing
+    * Transfer calcjob
+* v2.0.0  (April 2021)
+    * New file repository implementation
+    * Archive file format
+    * Repository maintenance interface
+    * Resetting of the database migrations
+    * Moving out all materials science specific code
+    * Remove all deprecated code
+    * ....
+
 
 ## Development roadmap
 This is a short overview of directions under discussion for future AiiDA development. 
