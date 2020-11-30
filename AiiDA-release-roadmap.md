@@ -26,6 +26,7 @@ Tentative roadmap of upcoming releases with major features/changes that will be 
     * Major change is migration from `tornado` to `asyncio`
     * Calculation job file stashing
     * Transfer calcjob
+    * Create `verdi archive` and deprecate `verdi export`/`verdi import`
 * v2.0.0  (April 2021)
     * [GP] Calculation job file stashing [in case 1.6 only focuses on the 'internal-copy', I suggest to have also the external script by 2.0 at latest]
     * New file repository implementation
