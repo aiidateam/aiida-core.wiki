@@ -28,12 +28,12 @@ Tentative roadmap of upcoming releases with major features/changes that will be 
     * Transfer calcjob
     * Create `verdi archive` and deprecate `verdi export`/`verdi import`
 * v2.0.0  (April 2021)
-    * [GP] Calculation job file stashing [in case 1.6 only focuses on the 'internal-copy', I suggest to have also the external script by 2.0 at latest]
+    * Extend Calculation job file stashing feature of v1.6 with more stashing modes, such as using an external script installed on the target machine.
     * New file repository implementation
     * Archive file format
     * Repository maintenance interface
     * Resetting of the database migrations
-    * Moving out all materials science specific code
+    * Preparing the moving out of all materials science specific code. This will need a separate AEP that describes the procedure. Deprecations will be added in v2.0 and the final removal of legacy code and corresponding data migrations will be shipped with v3.0
     * Remove all deprecated code
     * ....
 
