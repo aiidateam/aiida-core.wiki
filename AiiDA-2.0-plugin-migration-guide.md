@@ -112,7 +112,7 @@ This is a temporary section with instructions for developers to have them test t
 - Count number of files in original repository: `find /path/to/.aiida/repository/nodes` -type f -printf x | wc -c`
 - Get the size of the original repository: `du -sh /path/to/.aiida/repository/nodes`
 
-Finally, it would be great if you could add the following information to the PR (you should have collected these numbers in the instructions above):
+Finally, it would be great if you could [add the following information to the PR](https://github.com/aiidateam/aiida-core/pull/4345) (you should have collected these numbers in the instructions above):
 
 - Number of nodes in the database
 - Number of files in the repository
