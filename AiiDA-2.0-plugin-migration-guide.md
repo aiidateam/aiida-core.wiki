@@ -93,3 +93,30 @@ When using these workarounds (3 & 4), we recommend placing a comment into your c
 ``` 
 
 This will let you know to remove the workaround once your code no longer needs to be compatible with older AiiDA versions. Make sure the comment is always exactly the same, to simplify searching for it.
+
+# Testing the migration
+
+This is a temporary section with instructions for developers to have them test the database migrations that are necessary for the new repository implementation. The instructions below hopefully make it as easy as possible to test this:
+
+- Checkout the [repository branch](https://github.com/sphuber/aiida-core/tree/fix/3445/disk-object-store-repository) from my fork
+- Clone the database that you want to migrate in Postgres
+    - Login as the `postgres` user: `sudo su - postgres`
+    - Load the postgres program: `psql`
+    - Create the clone: `CREATE DATABASE aiida_clone WITH TEMPLATE aiida_original_db OWNER aiida;`
+    - Make sure to replace `aiida_original_db` and `aiida` with the actual database name and database user
+    - Get statistics: `\c aiida_clone` followed by `select count(*) from db_dbnode;`
+- Duplicate the profile whose database you want to test migrate. Easiest is just to copy paste the profile manually in the `config.json`
+- Change the `AIIDADB_NAME` key in the profile to that of the newly created database, in this example `aiida_clone`
+- Even though the migration should not touch the repository, it is best to make sure it is backed up. There is not need to change the `repository_url` in the profile.
+- Run the migration: `time verdi -p profile-name database migrate -f`
+- Count number of files in original repository: `find /path/to/.aiida/repository/nodes` -type f -printf x | wc -c`
+- Get the size of the original repository: `du -sh /path/to/.aiida/repository/nodes`
+
+Finally, it would be great if you could add the following information to the PR (you should have collected these numbers in the instructions above):
+
+- Number of nodes in the database
+- Number of files in the repository
+- Size of the repository
+
+In addition, it would be great if you could report any problems that you encountered during the migration or suggest improvements for any error messaging. For example, currently if you perform the migration and it fails and then migrate again, you will get a `RuntimeError` saying that the `container` already exists and to delete it manually. We should probably catch these exceptions and print a nice critical error instead.
+
