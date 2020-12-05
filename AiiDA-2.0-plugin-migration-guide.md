@@ -114,6 +114,7 @@ This is a temporary section with instructions for developers to have them test t
 
 Finally, it would be great if you could [add the following information to the PR](https://github.com/aiidateam/aiida-core/pull/4345) (you should have collected these numbers in the instructions above):
 
+- Database backend (Django or SqlAlchemy)
 - Number of nodes in the database
 - Number of files in the repository
 - Size of the repository
