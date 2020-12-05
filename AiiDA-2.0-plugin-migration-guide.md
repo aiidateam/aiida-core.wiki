@@ -106,8 +106,8 @@ This is a temporary section with instructions for developers to have them test t
     - Make sure to replace `aiida_original_db` and `aiida` with the actual database name and database user
     - Get statistics: `\c aiida_clone` followed by `select count(*) from db_dbnode;`
 - Duplicate the profile whose database you want to test migrate. Easiest is just to copy paste the profile manually in the `config.json`
-- Change the `AIIDADB_NAME` key in the profile to that of the newly created database, in this example `aiida_clone`
-- Even though the migration should not touch the repository, it is best to make sure it is backed up. There is not need to change the `repository_url` in the profile.
+- Change the `AIIDADB_NAME` key in the profile to that of the newly created database, in this example `aiida_clone`. There is no need to change the `repository_url` in the profile (see the next point).
+- **IMPORTANT** Even though the migration should not touch the repository, it is best to make sure it is backed up. The migration will only read from the existing repository and create the new repository along side it. The file content will therefore be duplicated so make sure you have enough space available on the file system. 
 - Run the migration: `time verdi -p profile-name database migrate -f`
 - Count number of files in original repository: `find /path/to/.aiida/repository/nodes -type f -printf x | wc -c`
 - Get the size of the original repository: `du -sh /path/to/.aiida/repository/nodes`
