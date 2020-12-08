@@ -108,16 +108,20 @@ This is a temporary section with instructions for developers to have them test t
 - Duplicate the profile whose database you want to test migrate. Easiest is just to copy paste the profile manually in the `config.json`
 - Change the `AIIDADB_NAME` key in the profile to that of the newly created database, in this example `aiida_clone`. There is no need to change the `repository_url` in the profile (see the next point).
 - **IMPORTANT** Even though the migration should not touch the repository, it is best to make sure it is backed up. The migration will only read from the existing repository and create the new repository along side it. The file content will therefore be duplicated so make sure you have enough space available on the file system. 
-- Run the migration: `time verdi -p profile-name database migrate -f` **NOTE** do not forget the `time` in front. We would like to gather this information to get an idea of how long the migrations typically take.
-- Count number of files in original repository: `find /path/to/.aiida/repository/nodes -type f -printf x | wc -c`
-- Get the size of the original repository: `du -sh /path/to/.aiida/repository/nodes`
+- Count number of files in original repository: `time find /path/to/.aiida/repository/nodes -type f -printf x | wc -c`
+- Get the size of the original repository: `time du -sh /path/to/.aiida/repository/nodes`
+- Run the migration (*after* the statistics above (with time), to use caches): `time verdi -p profile-name database migrate -f` **NOTE** do not forget the `time` in front. We would like to gather this information to get an idea of how long the migrations typically take.
+
+Ideally, also start a `verdi shell` in the new `profile-name` repository and try to access some nodes with files to see if everything worked correctly (e.g. the `inputcat` or `outputcat` of a CalcJob, an array inside an ArrayData (or subclass), the content of a UpfData, ...) - check if the content seems correct and not scrambled.
 
 Finally, it would be great if you could add the following information [to the PR](https://github.com/aiidateam/aiida-core/pull/4345) (you should have collected these numbers in the instructions above):
 
 - Database backend (Django or SqlAlchemy)
 - Number of nodes in the database
-- Number of files in the repository
-- Size of the repository
+- Number of files in the repository (and time taken)
+- Size of the repository (and time taken)
+- Time taken for the actual migration (and any detailed report of errors, if any)
+
 
 In addition, it would be great if you could report any problems that you encountered during the migration or suggest improvements for any error messaging. For example, currently if you perform the migration and it fails and then migrate again, you will get a `RuntimeError` saying that the `container` already exists and to delete it manually. We should probably catch these exceptions and print a nice critical error instead.
 
