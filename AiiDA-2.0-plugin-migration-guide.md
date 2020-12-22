@@ -99,7 +99,6 @@ This will let you know to remove the workaround once your code no longer needs t
 This is a temporary section with instructions for developers to have them test the database migrations that are necessary for the new repository implementation. The instructions below hopefully make it as easy as possible to test this:
 
 - turn off the daemon
-- Checkout the [`aiidateam/fix/3445/disk-object-store-repository`](https://github.com/aiidateam/aiida-core/tree/fix/3445/disk-object-store-repository) branch that I added from my fork to the `aiidateam` repo for convenience.
 - Clone the database that you want to migrate in Postgres
     - Login as the `postgres` user: `sudo su - postgres`
     - Load the postgres program: `psql`
@@ -111,6 +110,7 @@ This is a temporary section with instructions for developers to have them test t
 - **IMPORTANT** Even though the migration should not touch the repository, it is best to make sure it is backed up. The migration will only read from the existing repository and create the new repository along side it. The file content will therefore be duplicated so make sure you have enough space available on the file system. 
 - Count number of files in original repository: `time find /path/to/.aiida/repository/nodes -type f -printf x | wc -c`
 - Get the size of the original repository: `time du -sh /path/to/.aiida/repository/nodes`
+- Checkout the [`aiidateam/fix/3445/disk-object-store-repository`](https://github.com/aiidateam/aiida-core/tree/fix/3445/disk-object-store-repository) branch that I added from my fork to the `aiidateam` repo for convenience. Also, `pip install -e .` to update dependencies
 - Run the migration (*after* the statistics above (with time), to use caches): `time verdi -p profile-name database migrate -f` **NOTE** do not forget the `time` in front. We would like to gather this information to get an idea of how long the migrations typically take.
 
 Ideally, also start a `verdi shell` in the new `profile-name` repository and try to access some nodes with files to see if everything worked correctly (e.g. the `inputcat` or `outputcat` of a CalcJob, an array inside an ArrayData (or subclass), the content of a UpfData, ...) - check if the content seems correct and not scrambled.
