@@ -98,6 +98,7 @@ This will let you know to remove the workaround once your code no longer needs t
 
 This is a temporary section with instructions for developers to have them test the database migrations that are necessary for the new repository implementation. The instructions below hopefully make it as easy as possible to test this:
 
+- turn off the daemon
 - Checkout the [`aiidateam/fix/3445/disk-object-store-repository`](https://github.com/aiidateam/aiida-core/tree/fix/3445/disk-object-store-repository) branch that I added from my fork to the `aiidateam` repo for convenience.
 - Clone the database that you want to migrate in Postgres
     - Login as the `postgres` user: `sudo su - postgres`
