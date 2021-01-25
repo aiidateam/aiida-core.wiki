@@ -62,29 +62,6 @@ The participant will need to work with the workflow engine of AiiDA.
 This requires advanced python knowledge (including basic understanding of coroutines), as well as prior experience with container technologies (docker or singularity).
 Experience with job schedulers on clusters/supercomputers will be beneficial.
 
-## Project 3 - Upgrade tornado dependency of AiiDA and plumpy
-
-**Level:** *advanced*
-
-Coroutines, and [asynchronous programming](https://medium.com/velotio-perspectives/an-introduction-to-asynchronous-programming-in-python-af0189a88bbb) in general are used in many python web technologies, such as jupyter notebooks, voilà, bokeh etc.
-As web technologies evolve, so do libraries for asynchronous programming, such as [`tornado`](https://www.tornadoweb.org/en/stable/) or the `asyncio` module of the python standard library (available since python 3.4).
-
-AiiDA and the workflow library [`plumpy`](https://github.com/aiidateam/plumpy/issues/102) used by AiiDA's engine have not kept up with recent developments, forcing AiiDA to run with outdated versions of `tornado`, and making it incompatible with the latest python web technology.
-The growing use of AiiDA in jupyter notebooks and web applications on platforms like the [AiiDA lab](http://materialscloud.org/aiidalab) and the [Materials Cloud](http://materialscloud.org) make it increasingly important to resolve this issue. 
-
-### Expected outcomes
-This project will:
- 1. Replace `tornado` dependencies of `plumpy` by `asyncio`
- 2. Replace `tornado` dependencies of `aiida-core` by `asyncio`
-
-
-### Optional bonus outcomes
-Another dependency of AiiDA, the process & socket manager [`circus`](https://github.com/circus-tent/circus), currently is also only compatible with `tornado` up to v5. We note that circus is used by many other open-source projects besides AiiDA and so by updating this library not only AiiDA but a lot of other open source projects are to benefit from this development. The knowledge gained by the student of migrating `aiida-core` and `plumpy` from `tornado` to `asyncio` can be applied to `circus` as well in the case the primary goals and deliverables are reached before the end of the project. The AiiDA mentors will help manage interactions with the `circus` maintainers.
-
-### Skills
-The student will need to have experience with asynchronous programming, and needs to be able to quickly dive into the plumpy & circus python packages, grasp their inner workings in order to update how their use of coroutines.
-
-
 ## Project N - Your Idea Here
 
 If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it.
