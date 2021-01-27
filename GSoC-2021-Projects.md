@@ -15,29 +15,50 @@ To be considered as a GSoC student, we ask you to make a small pull request to a
 
 A background in materials science is not needed, but a basic interest in materials science topics will make things easier for you.
 
-## Project 1 - Performance optimizations at the ORM level
+## Project 1 - Extending the AiiDA REST API towards workflow management
 
 **Level:** *intermediate*
 
-AiiDA has her own front-end Object Relational Mapper (ORM) to map python objects to the corresponding records in the (Postgresql) database. This ORM allows users to create and manage objects (e.g. AiiDA nodes in the provenance graph) through the AiiDA python API.
+AiiDA comes with a built-in [REST API](https://aiida.readthedocs.io/projects/aiida-core/en/latest/reference/rest_api.html) (based on the [flask](https://flask.palletsprojects.com/en/1.1.x/) microframework) that provides access to the provenance graph stored automatically with any workflow execution.
+In order to enable the integration of AiiDA as a workflow backend into new or existing web platforms, we plan to extend the REST API to support workflow management.
 
-While an ORM provides useful abstraction for the user, it adds overhead that can become a bottleneck when operating a large numbers of objects at once.
-For example, the export/import functionality in AiiDA, which allows to export (parts) of a provenance graph and import it in another database, requires dealing with lots of objects in the database in one go.
-
-The goal of this project is to speed up these processes by implementing a generic ORM API for bulk object creation  that works with both low-level ORM backends supported by AiiDA (the Django and SqlAlchemy libraries). 
+The design of the REST API extension will follow an [AiiDA enhancement proposal](https://github.com/aiidateam/AEP) that is currently being drafted (and will be ready before you start).
 
 ### Expected outcomes
-This project will
-1. implement bulk insertion functionality in the AiiDA ORM to make the importing of data as efficient as possible
-2. make data import implementation independent of the low-level ORM backend (django / sqlalchemy) by passing through AiiDA's front-end ORM
+In this project, you will implement `POST` methods that allow the creation of new AiiDA entities via the REST API, starting with `/users`, and continuing with `/computers`, `/nodes` and `/groups`.
+
+For particularly motivated students, there are exciting stretch goals available (*not* required/expected):
+ * Option 1: implement a new `/processes` endpoint supporting `GET`, `PUT` and `DELETE` for workflow management
+ * Option 2: implement authentication for the new endpoints
 
 ### Skills
-This project will require the participant to work with the ORM of AiiDA so an understanding of Object Relational Mappers is important. 
-AiiDA's ORM is implemented with two different libraries, Django and SqlAlchemy, so previous experience with those is desirable but not required. 
-Finally, AiiDA uses PostgreSQL as the Relational Database Management System (RDBMS), therefore basic knowledge and understanding of an SQL-type database would be of benefit.
+We expect you to be familiar with object-oriented programming in python.
+Some familiarity with web frameworks like `flask` will be beneficial.
 
 
-## Project 2 - Built-in support for codes encapsulated in containers (docker, shifter, singularity, ...)
+
+## Project 2 - Performance optimizations at the ORM level
+
+**Level:** *intermediate*
+
+AiiDA uses an [object-relational mapping](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) (ORM) to map python objects to corresponding records in its [PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) database. The AiiDA ORM allows users to create and manage objects (e.g. AiiDA nodes in the provenance graph) through the AiiDA python API.
+
+While an ORM provides useful abstraction for the user, it adds overhead that can become a bottleneck when operating on large numbers of objects at once.
+
+The goal of this project is to speed up these processes by implementing a ORM API for bulk object creation.
+
+### Expected outcomes
+You will implement bulk insertion functionality in the AiiDA ORM that works with both ORM backends supported by AiiDA ([django](https://www.djangoproject.com/) and [sqlalchemy](https://www.sqlalchemy.org/)) and provides performance improvements of several orders of magnitude for large numbers of operations (don't worry, it will).
+
+Stretch goal for exceptional students (*not* required/expected): use your implementation inside AiiDA to speed up data import and export from AiiDA archive files & more.
+
+### Skills
+You will need to understand what an object-relational mapping is and be able to work with existing ORM python frameworks.
+This requires familiarity with object-oriented programming in python as well as a basic understanding of relational databases (like PostgreSQL).
+Previous experience with an ORM like django or sqlalchemy is beneficial, but not required.
+
+
+## Project 3 - Built-in support for containerized simulation codes (docker, shifter, singularity, ...)
 
 **Level:** *intermediate*
 
@@ -62,14 +83,33 @@ The participant will need to work with the workflow engine of AiiDA.
 This requires advanced python knowledge (including basic understanding of coroutines), as well as prior experience with container technologies (docker or singularity).
 Experience with job schedulers on clusters/supercomputers will be beneficial.
 
+
+## Project 4 - Make the AiiA REST API extensible through plugins
+
+**Level:** *intermediate*
+
+AiiDA lives in an [ecosystem of plugins](https://aiidateam.github.io/aiida-registry/) that provide a wide range of functionalities, from support for certain simulation codes, over scientific workflows or new data types to support for schedulers on supercomputers (see [intro](https://www.youtube.com/watch?v=bjTUnHXZ6oY&ab_channel=MaterialsCloud) to plugin internals).
+This project focuses on making it possible for plugins to extend the AiiDA REST API - a feature that becomes increasingly important with the integration of AiiDA into web platforms.
+
+### Expected outcomes
+Under guidance of your mentors,
+ * you will refactor the AiiDA REST API to use [python entry points](https://amir.rachum.com/blog/2017/07/28/python-entry-points/) for registering API endpoints. 
+ * all existing endpoints (`/users`, `/computers`, `/nodes`, `/groups`, ...) will be registered through entry points themselves.
+ * the [aiida-diff](https://github.com/aiidateam/aiida-diff) demo plugin will include an example of how to add a new REST endpoint
+
+### Skills
+We expect you to be familiar with object-oriented programming in python.
+Some familiarity with web frameworks like `flask` will be beneficial.
+
 ## Project N - Your Idea Here
 
-If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it.
-In this case, please think about the steps of how you would go about attacking the problem so that we can draw up a rough work plan.
+If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check
+the [development roadmap](https://github.com/aiidateam/aiida-core/wiki/AiiDA-release-roadmap#roadmap) for further interesting project ideas).
+In this case, please think about the steps you would take to attack the problem and contact us in advance so that we can draw up a rough work plan.
 
 ## Mentorship
 
-Available co-mentors are
+The mentors for GSOC 2021 are
 
  - Leopold Talirz [@ltalirz](https://github.com/ltalirz)
  - Chris Sewell [@chrisjsewell](https://github.com/chrisjsewell)
