@@ -62,27 +62,26 @@ Previous experience with an ORM like django or sqlalchemy is beneficial, but not
 
 **Level:** *intermediate*
 
-AiiDA stores all calculation executions (including detailed information on inputs and outputs) in the form of a directed acyclic graph, where each calculation is represented as a node, and is linked to other data nodes representing the inputs and the outputs that it created. 
-Outputs, in turn, can then be inputs of new calculations. This graph is generated automatically by AiiDA; by inspecting all the "ancestors" of a given data node in the graph, we have a complete description of the "provenance" of that data node, i.e. the full sequence of calculations (with their inputs) that led to its generation.
+AiiDA automatically records every step of a workflow in the form of a directed acyclic graph, where each individual step is represented as a (calculation) node, linked to (data) nodes representing its inputs and outputs. 
+The outputs, in turn, can be inputs of following (calculation) steps (see, e.g., the [AiiDA tutorial](https://aiida.readthedocs.io/projects/aiida-core/en/latest/intro/tutorial.html)).
+By inspecting all the "ancestors" of a given "result" in the graph, one obtains a complete description of its "provenance", i.e. the full sequence of (calculation) steps that produced it.
 
-When a calculation is performed by an external code (e.g. a binary on a remote high-performance computer (HPC)), the code is included as an input of the calculation. 
-As of today, codes in AiiDA are represented as "symlinks" to an existing executable on a remove computer, i.e., they contain a reference of the computer on which they are installed, and the full path to the executable (plus some additional metadata, such as which dynamic libraries to load at runtime). 
+When a calculation is performed by a simulation code on a remote high-performance computer, a representation of the simulation code is included as an input of the calculation. 
+As of today, AiiDA represents codes similar to "symlinks" to an existing executable on a remote computer: it stores a reference of the computer on which they are installed, and the full path to the executable (including additional metadata, such as the dynamic libraries loaded at runtime, etc.). 
 
 The last years have seen an increasing adoption of containers (using technologies such as [docker](https://www.docker.com/), [singularity](https://sylabs.io/docs/), [shifter](https://github.com/NERSC/shifter) or [sarus](https://github.com/eth-cscs/sarus)), including in the HPC domain, where executables are no longer compiled on the target machine but are compiled once and run in a portable, encapsulated environment.
 The encapsulation of the full run-time environment, as well as the availability of global container registries, constitute a major step forward in terms of reproducibility - storing the identifier of the container in the AiiDA graph makes it possible to *directly* re-run existing workflows without access to the computer where it was originally executed.
 
-This project will make containerized codes first-class citizens in the AiiDA provenance graph, making it possible to re-run recorded workflows, even if simulation steps are run on different remote (super)computers.
+This project aims to make containerized codes first-class citizens in the AiiDA provenance graph, making it possible to reproducibly re-run recorded workflows, even if simulation steps are run on different remote (super)computers.
 
 ### Expected outcomes
-This project will
-1. extend the Code class/interface in AiiDA, to define a code that is not necessarily already installed on a supercomputer, but may be pulled from a container registry on demand (e.g. DockerHub or some local registry in the supercomputer centre)
-2. implement routines to re-run workflows recorded in an existing AiiDA graph, with no parameters except on which computer to run.
+In this project, you will extend the `Code` class in AiiDA to support codes that may be pulled from a container registry on demand (e.g. DockerHub or some local registry in the supercomputer centre)
+
+Stretch goal for exceptional students (*not* required/expected): implement routines to re-run workflows recorded in an existing AiiDA graph, with no parameters except on which computer to run.
 
 ### Skills
-The participant will need to work with the workflow engine of AiiDA. 
-This requires advanced python knowledge (including basic understanding of coroutines), as well as prior experience with container technologies (docker or singularity).
+You will need to work with the workflow engine of AiiDA, which requires advanced python knowledge (including basic understanding of coroutines), as well as prior experience with container technologies (docker or singularity).
 Experience with job schedulers on clusters/supercomputers will be beneficial.
-
 
 ## Project 4 - Make the AiiA REST API extensible through plugins
 
