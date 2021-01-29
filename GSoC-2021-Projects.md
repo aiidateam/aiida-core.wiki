@@ -39,7 +39,7 @@ Some familiarity with web frameworks like `flask` will be beneficial.
 
 ## Project 2 - Performance optimizations at the ORM level
 
-**Level:** *intermediate*
+**Level:** *advanced*
 
 AiiDA uses an [object-relational mapping](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) (ORM) to map python objects to corresponding records in its [PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) database. The AiiDA ORM allows users to create and manage objects (e.g. AiiDA nodes in the provenance graph) through the AiiDA python API.
 
@@ -60,7 +60,7 @@ Previous experience with an ORM like django or sqlalchemy is beneficial, but not
 
 ## Project 3 - Built-in support for containerized simulation codes (docker, shifter, singularity, ...)
 
-**Level:** *intermediate*
+**Level:** *advanced*
 
 AiiDA automatically records every step of a workflow in the form of a directed acyclic graph, where each individual step is represented as a (calculation) node, linked to (data) nodes representing its inputs and outputs. 
 The outputs, in turn, can be inputs of following (calculation) steps (see, e.g., the [AiiDA tutorial](https://aiida.readthedocs.io/projects/aiida-core/en/latest/intro/tutorial.html)).
