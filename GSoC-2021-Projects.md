@@ -39,7 +39,7 @@ Some familiarity with web frameworks like `flask` will be beneficial.
 
 ## Project 2 - Performance optimizations at the ORM level
 
-**Level:** *advanced*
+**Level:** *intermediate*
 
 AiiDA uses an [object-relational mapping](https://en.wikipedia.org/wiki/Object%E2%80%93relational_mapping) (ORM) to map python objects to corresponding records in its [PostgreSQL](https://en.wikipedia.org/wiki/PostgreSQL) database. The AiiDA ORM allows users to create and manage objects (e.g. AiiDA nodes in the provenance graph) through the AiiDA python API.
 
@@ -83,7 +83,7 @@ Stretch goal for exceptional students (*not* required/expected): implement routi
 You will need to work with the workflow engine of AiiDA, which requires advanced python knowledge (including basic understanding of coroutines), as well as prior experience with container technologies (docker or singularity).
 Experience with job schedulers on clusters/supercomputers will be beneficial.
 
-## Project 4 - Make the AiiA REST API extensible through plugins
+## Project 4 - Make the AiiDA REST API extensible through plugins
 
 **Level:** *intermediate*
 
