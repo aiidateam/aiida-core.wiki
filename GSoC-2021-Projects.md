@@ -114,4 +114,4 @@ The mentors for GSOC 2021 are
  - Leopold Talirz [@ltalirz](https://github.com/ltalirz)
  - Chris Sewell [@chrisjsewell](https://github.com/chrisjsewell)
 
-Please use the [GSOC 2021 discussion thread](https://github.com/aiidateam/aiida-core/discussions/470) to say hi and ask any questions you may have.
+Please use the [GSOC 2021 discussion thread](https://github.com/aiidateam/aiida-core/discussions/4702) to say hi and ask any questions you may have.
