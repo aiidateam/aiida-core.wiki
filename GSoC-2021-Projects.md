@@ -11,7 +11,8 @@ To be considered as a GSoC student, we ask you to make a small pull request to a
 
  * Help accelerate the transition to open (computational) science
  * Help fix the [reproducibility crisis](https://doi.org/10.1038/533452a). Computational science is a good place to start.
- * Work with a team of computational scientists (mostly physics backgrounds) who are passionate about both science and coding.
+ * Work with a team of computational scientists (mostly physics backgrounds) who are passionate about both science and coding.  
+   We have an active [Slack workspace](https://aiidateam.slack.com/) & biweekly developer meetings.
 
 A background in materials science is not needed, but a basic interest in materials science topics will make things easier for you.
 
@@ -113,4 +114,4 @@ The mentors for GSOC 2021 are
  - Leopold Talirz [@ltalirz](https://github.com/ltalirz)
  - Chris Sewell [@chrisjsewell](https://github.com/chrisjsewell)
 
-We have an active [Slack workspace](https://aiidateam.slack.com/) & biweekly developer meetings.
+Please use the [GSOC 2021 discussion thread](https://github.com/aiidateam/aiida-core/discussions/470) to say hi and ask any questions you may have.
