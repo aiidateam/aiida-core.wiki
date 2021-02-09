@@ -1,5 +1,30 @@
-Setting up your test environment
-++++++++++++++++++++++++++++++++
+Testing philosophy
+++++++++++++++++++
+
+* Whenever you encounter a bug, add a (failing) test for it. Then fix the bug.
+* Whenever you modify or add a feature, write a test for it!
+  Writing tests `before writing the actual implementation`_ helps keeping your API clean.
+* Make `unit tests <https://en.wikipedia.org/wiki/Software_testing#Testing_levels>`_ as atomic as possible. A unit test should run in the blink of an eye.
+* Document why you wrote your test - developers will thank you for it once it fails.
+
+.. _before writing the actual implementation: http://en.wikipedia.org/wiki/Test_Driven_Development
+
+
+Types of tests
+++++++++++++++
+
+#. Local tests (``tests/`` folder): An extensive suite of (hundreds of) tests of the AiiDA python API and command line interface that can be run locally on your development machine. Also run on GitHub actions at every commit on pull requests to aiida-core.
+
+#. Benchmark tests (``tests/benchmark/`` folder): A handful of performance benchmarks of common operations ([results](https://aiidateam.github.io/aiida-core/dev/bench/ubuntu-18.04/django/)). Run on GitHub actions at every commit to the `develop` branch of aiida-core.
+
+#. System tests (``.github/system_tests`` folder): A handful of tests that require infrastructure that is difficult to set up manage locally as part of a test run (e.g. an AiiDA daemon, a remove computer)  or would otherwise interfere with the standard test infrastructure. Run on GitHub actions at every commit on pull requests to aiida-core.
+
+#. Stress tests (``.molecule`` folder): Medium- to long-running tests that stress the AiiDA engine. Run on our local Jenkins runner at every commit to pull requests to aiida-core.
+
+
+
+Setting up your local test environment
+++++++++++++++++++++++++++++++++++++++
 
 #. Install extra dependencies: ``pip install -e .[testing]``
 #. (optional) Set up a test profile (starting with ``test_``)  for faster testing:
@@ -8,8 +33,8 @@ Setting up your test environment
    * with setup: ``verdi setup --profile test_profile_1``
    * Note: The **profile name**, the **database name**, and the **repository folder** need to start with ``test_`` . This is to avoid accidental data loss (tests modify the database).
 
-Running existing tests
-++++++++++++++++++++++
+Running the local test suite
++++++++++++++++++++++++++++++
 
 * Run all tests: ``pytest``
 
@@ -40,77 +65,17 @@ Linux (Ubuntu)
 * ``ssh localhost`` should now work
 
 
-Testing philosophy
+Writing new tests
 ++++++++++++++++++
 
-* Whenever you encounter a bug, add a (failing) test for it. Then fix the bug.
-* Whenever you modify or add a feature, write a test for it!
-  Writing tests `before writing the actual implementation`_ helps keeping your API clean.
-* Make `unit tests <https://en.wikipedia.org/wiki/Software_testing#Testing_levels>`_ as atomic as possible. A unit test should run in the blink of an eye.
-* Document why you wrote your test - developers will thank you for it once it fails.
+AiiDA uses pytest as the testing framework.
+It provides a number of useful `fixtures`_ that take care of setting up a database, AiiDA profile etc.
 
-.. _before writing the actual implementation: http://en.wikipedia.org/wiki/Test_Driven_Development
-
-Writing a new test
-++++++++++++++++++
-
-There are three types of tests in AiiDA:
-
-1. Tests that do not require the database (for example, testing the creation of
-   paths in k-space, the functionality of a transport plugin, ...)
-2. Tests that require the database, but do not require submission of jobs (for example,
-   verifying that node attributes can be correctly queried, that the transitive
-   closure table is correctly generated, ...)
-3. Tests that require the submission of jobs
-
-We now describe how to write each of these type of tests.
-
-1. Tests that do not need the database
---------------------------------------
-
-* Create a ``test_MODULENAME.py`` in the appropriate subfolder of the `tests` directory.
-* For each group of tests create a new subclass of ``unittest.TestCase`` 
-  and then create the tests as methods using
-  the `unittest module <https://docs.python.org/2/library/unittest.html>`_.
-
-For an example, see ``tests.common.test_utils``.
-
-2. Tests that need the database
--------------------------------
-
-These tests use the `testing functionality of Django <https://docs.djangoproject.com/en/dev/topics/testing/>`_,
-adapted to run smoothly with AiiDA.
-
-* Create a ``test_MODULENAME.py`` in the appropriate subfolder of the `tests` directory.
-* For each group of tests create a new subclass of ``aiida.backends.testbase.AiidaTestCase``.
-
-**Note:**
-
-* The ``AiidaTestCase`` takes care of
-
-  * creating a temporary database
-  * populating the database with default data for each test class (in particular, a computer and a user; see the ``AiidaTestCase.setUpClass()`` method).
-  * cleaning the database when all tests of the class have finished
-
-* Run these tests **only** using ``verdi devel tests`` - or you risk corrupting your database.
+* Create a ``test_MODULENAME.py`` in the appropriate subfolder of the `tests` directory or directly add to an existing python file.
+* Write a python function starting with `test_`
+* Reuse existing fixtures where possible or add your own
 
 
-3. Tests that require the submission of jobs
---------------------------------------------
+**Note:** Some tests still use the ``AiidaTestCase`` unittest class. Make an effort to migrate such cases to ``pytest`` when you are touching them.
 
-These tests require an external engine to submit the calculations and then
-check the results at job completion. We use for this a continuous integration
-server, and the best approach is to write suitable workflows to run
-simulations and then verify the results at the end.
-
-Reusing test code
-+++++++++++++++++
-
-Some test modules contain dedicated routines to simplify the creation of new tests.
-
-For example, any method defined in ``tests.transport.test_all_plugins``
-that is decorated by ``@run_for_all_plugins`` will automatically run for all
-available transport plugins (testing e.g., to copy files, remove folders, etc.) - 
-in addition to the plugin specific tests
-inside ``tests.transports.test_ssh`` and ``aiida.transports.test_local``.
-
+.. _fixtures: https://aiida.readthedocs.io/projects/aiida-core/en/v1.5.0/howto/plugins_develop.html#testing-a-plugin-package
