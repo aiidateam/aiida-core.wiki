@@ -17,7 +17,7 @@ Types of tests
 
 #. Benchmark tests (``tests/benchmark/`` folder): A handful of performance benchmarks of common operations ([results](https://aiidateam.github.io/aiida-core/dev/bench/ubuntu-18.04/django/)). Run on GitHub actions at every commit to the `develop` branch of aiida-core.
 
-#. System tests (``.github/system_tests`` folder): A handful of tests that require infrastructure that is difficult to set up manage locally as part of a test run (e.g. an AiiDA daemon, a remove computer)  or would otherwise interfere with the standard test infrastructure. Run on GitHub actions at every commit on pull requests to aiida-core.
+#. System tests (``.github/system_tests`` folder): A handful of tests that require infrastructure that is difficult to set up and manage locally as part of a test run (e.g. an AiiDA daemon, a remote computer)  or would otherwise interfere with the standard test infrastructure. Run on GitHub actions at every commit on pull requests to aiida-core.
 
 #. Stress tests (``.molecule`` folder): Medium- to long-running tests that stress the AiiDA engine. Run on our local Jenkins runner at every commit to pull requests to aiida-core.
 
@@ -33,10 +33,13 @@ Setting up your local test environment
    * with setup: ``verdi setup --profile test_profile_1``
    * Note: The **profile name**, the **database name**, and the **repository folder** need to start with ``test_`` . This is to avoid accidental data loss (tests modify the database).
 
+You can also use [tox](https://tox.readthedocs.io), which automates the creation of local virtual environments within which to run the tests.
+The configuration is provided in `pyproject.toml`.
+
 Running the local test suite
 +++++++++++++++++++++++++++++
 
-* Run all tests: ``pytest``
+* Run all tests: ``pytest`` or ``tox``
 
   * By default this will use `pgtest` to set up a temporary postgres cluster that is used to run the tests.
   * If you have a test profile set up (see above), you can run the tests directly there by setting:
@@ -53,6 +56,11 @@ For transport tests, you need to be able to ssh into your local machine (``local
 
 * Make sure to have a ssh server running.
 * Configure a ssh key for your user on your machine, and add your public key to the authorized keys of localhost.
+
+RabbitMQ Tests
+--------------
+
+For tests that require the RabbitMQ message broker, you can set up RabbitMQ locally or there is also `.docker/docker-rabbitmq.yml` which can spin up a docker container running it and exposing the requisite ports (see instructions for use within the file).
 
 Linux (Ubuntu)
 ==============
