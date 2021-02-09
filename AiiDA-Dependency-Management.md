@@ -107,3 +107,4 @@ Impact on the build and install chain of aiida-core:
 - [3] `circus`: Extremely long turn-around on a PR from us to circus in the context of resolving issues with the tornado dependency is raising concerns about how well circus is currently maintained (blocking).
 - [4] `shortuiid`: A broken release (0.5.1) was removed from PyPI after upload.
 - [4] `frozendict`: project abandoned; will likely not support Python 3.10, see discussion [here](https://github.com/orgs/aiidateam/teams/dependency-manager/discussions/1).
+- [4] `plumpy`: Will require update for the support for Python 3.10 ([related issue](https://github.com/aiidalab/aiidalab-docker-stack/pull/164)).
