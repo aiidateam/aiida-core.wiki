@@ -15,7 +15,7 @@ Types of tests
 
 #. Local tests (``tests/`` folder): An extensive suite of (hundreds of) tests of the AiiDA python API and command line interface that can be run locally on your development machine. Also run on GitHub actions at every commit on pull requests to aiida-core.
 
-#. Benchmark tests (``tests/benchmark/`` folder): A handful of performance benchmarks of common operations ([results](https://aiidateam.github.io/aiida-core/dev/bench/ubuntu-18.04/django/)). Run on GitHub actions at every commit to the `develop` branch of aiida-core.
+#. Benchmark tests (``tests/benchmark/`` folder): A handful of performance benchmarks of common operations (see `results <https://aiidateam.github.io/aiida-core/dev/bench/ubuntu-18.04/django/>`_). Run on GitHub actions at every commit to the `develop` branch of aiida-core.
 
 #. System tests (``.github/system_tests`` folder): A handful of tests that require infrastructure that is difficult to set up and manage locally as part of a test run (e.g. an AiiDA daemon, a remote computer)  or would otherwise interfere with the standard test infrastructure. Run on GitHub actions at every commit on pull requests to aiida-core.
 
@@ -33,7 +33,7 @@ Setting up your local test environment
    * with setup: ``verdi setup --profile test_profile_1``
    * Note: The **profile name**, the **database name**, and the **repository folder** need to start with ``test_`` . This is to avoid accidental data loss (tests modify the database).
 
-You can also use [tox](https://tox.readthedocs.io), which automates the creation of local virtual environments within which to run the tests.
+You can also use `tox <https://tox.readthedocs.io>`_, which automates the creation of local virtual environments within which to run the tests.
 The configuration is provided in `pyproject.toml`.
 
 Running the local test suite
