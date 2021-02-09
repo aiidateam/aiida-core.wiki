@@ -29,7 +29,7 @@ The specification of a dependency within the `setup.json` is to be considered au
 In addition to above mentioned files, the DM must also be concerned with the modification of the following files:
 
  - `setup.py`: Indirectly specifies install dependencies sourced from `setup.json`
- - `util/dependency_management.py`: Utility script used for dependency management related tasks.
+ - `utils/dependency_management.py`: Utility script used for dependency management related tasks.
  - `.github/workflows/ci.yml`: Specifies the CI workflow that checks consistency for dependency-specifying files (`setup.json`, `requirements/*.txt`, etc.) and carries out tests for environments specified in `requirements/*.txt` files.
  - `.github/workflows/test-install.yml`: Specifies the a workflow that tests for the ability to install aiida-core with the given dependencies within the current ecosystem. It also defines a workflow for the semi-automated update of the `requirements/*.txt` files as part of a pull request. Is executed upon modification of dependencies (`setup.json`) and nightly.
 
