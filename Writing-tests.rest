@@ -57,11 +57,6 @@ For transport tests, you need to be able to ssh into your local machine (``local
 * Make sure to have a ssh server running.
 * Configure a ssh key for your user on your machine, and add your public key to the authorized keys of localhost.
 
-RabbitMQ Tests
---------------
-
-For tests that require the RabbitMQ message broker, you can set up RabbitMQ locally or there is also `.docker/docker-rabbitmq.yml` which can spin up a docker container running it and exposing the requisite ports (see instructions for use within the file).
-
 Linux (Ubuntu)
 ==============
 
@@ -72,6 +67,10 @@ Linux (Ubuntu)
   Edit ``/etc/ssh/sshd_config``, changing ``#ListenAddress 0.0.0.0`` to ``ListenAddress 127.0.0.1`` (note the missing ``#``).
 * ``ssh localhost`` should now work
 
+RabbitMQ Tests
+--------------
+
+For tests that require the RabbitMQ message broker, you can set up RabbitMQ locally or there is also `.docker/docker-rabbitmq.yml` which can spin up a docker container running it and exposing the requisite ports (see instructions for use within the file).
 
 Writing new tests
 ++++++++++++++++++
