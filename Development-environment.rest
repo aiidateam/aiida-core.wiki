@@ -1,12 +1,21 @@
 Getting the code
 ++++++++++++++++
 
-* [[fork|https://help.github.com/articles/fork-a-repo/]] the [[aiida_core|https://github.com/aiidateam/aiida_core]] repository
+* [[fork|https://help.github.com/articles/fork-a-repo/]] the [[aiida-core|https://github.com/aiidateam/aiida-core]] repository
 * ``git clone`` your fork to have a local copy. 
 * Check out [[the right branch|Branch-descriptions]] and create a new one for your development::
 
    git checkout develop
    git checkout -b my-new-addition
+
+Creating a python virtual environment
++++++++++++++++++++++++++++++++++++++
+We recommend doing any development on AiiDA in a separate virtual python environment.  
+If you don't already have your own tools to do this, we recommend using `conda` environments:
+
+* Download and install [Miniconda](https://docs.conda.io/en/latest/miniconda.html)
+* ``conda create -n aiida python=3.9``
+* ``conda activate aiida``
 
 Pre-commit hooks
 ++++++++++++++++
@@ -34,7 +43,7 @@ Besides of ``pre-commit``, you may want to take a look at other complements you 
 
 **Note**:
 
-* If you work in a ``conda`` environment, you may need to ``conda install virtualenv`` to avoid problems with virtualenv inside conda.
+* If you work in a ``conda`` environment on a system that *also* has ``virtualenv`` installed, you may need to ``conda install virtualenv`` to avoid problems with virtualenv inside conda.
 * On Ubuntu-18.04 you may need to ``sudo apt install ruby-dev``
 
 
