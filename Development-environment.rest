@@ -29,7 +29,7 @@ The AiiDA pre-commit hooks help you write clean code by running
 * checks for consistency of dependencies and version numbers
 * ...
 
-locally at every commit you make. We currently use `yapf`_ and `prospector`_, but more tools may follow.
+locally at every commit you make.
 
 Set up the hooks as follows::
 
