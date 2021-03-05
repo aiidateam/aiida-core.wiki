@@ -10,7 +10,7 @@ Getting the code
 
 Creating a python virtual environment
 +++++++++++++++++++++++++++++++++++++
-We recommend doing any development on AiiDA in a separate virtual python environment.  
+We recommend creating a separate virtual python environment for AiiDA development in order not to pollute the system python environment.  
 If you don't already have your own tools to do this, we recommend using `conda` environments:
 
 * Download and install [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]]
