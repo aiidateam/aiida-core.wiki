@@ -145,18 +145,14 @@ After this, create a pull request from the newly created branch into develop. Wh
 With the release tag created, the new release can be built and uploaded to the package repository.
 
 ## Activating the version on readthedocs
-For some reason, at the moment new versions don't seem to get automatically activated on readthedocs.
-Therefore:
-1. Login in readthedocs.org
-2. Go to the project `aiida-core`
-3. Go to `Versions`
-4. At the bottom, search for the version and activate it
 
-Note: We (on Oct 20, 2020) activated rules to automatically activate SemVer versions: https://readthedocs.org/dashboard/aiida-core/rules/
-At the next release, if the automation works, this section can be removed.
+RTD is set to automatically activate SemVer versions: https://readthedocs.org/dashboard/aiida-core/rules/,
+but it is best to check that this has occured.
 
 ## Dependent repositories and announcements
-1. PyPI build: There is an automatic travis hook that should deploy your latest version to PyPI. Nothing to be done! For reference, the old instructions are included [below](#manual-pypi-deployment)
+
+1. PyPI build: There is a `release` GitHub Action that should trigger when a GitHub release (and hence git tag is created), to deploy the latest version to PyPI. Check in https://github.com/aiidateam/aiida-core/actions/workflows/release.yml that this action triggered and successfully completed. For reference, the old instructions are included [below](#manual-pypi-deployment)
+1. Some time after the PyPI release is uploaded, the Conda-forge bot should automatically create a PR for the new release: **this does not automatically update dependencies**! So check those, then merge.
 1. Update dependent repositories:
    * [aiida-metapkg](https://github.com/aiidateam/aiida-metapkg) (also has travis hook for PyPI deployment)
    * [aiida-docker-base](https://github.com/aiidateam/aiida-docker-base)
@@ -173,6 +169,8 @@ At the next release, if the automation works, this section can be removed.
 
 
 ## Manual PyPI deployment
+
+This should no longer be necessary! (see above)
 
 To ensure we build from a clean repository, clone a new copy of the repository and checkout the latest release
 
