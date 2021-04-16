@@ -29,7 +29,7 @@ Setting up your local test environment
 #. Install extra dependencies: ``pip install -e .[testing]``
 #. (optional) Set up a test profile (starting with ``test_``)  for faster testing:
 
-   * with quicksetup: ``verdi quicksetup test_profile_1``
+   * with quicksetup: ``verdi quicksetup --profile test_profile_1``
    * with setup: ``verdi setup --profile test_profile_1``
    * Note: The **profile name**, the **database name**, and the **repository folder** need to start with ``test_`` . This is to avoid accidental data loss (tests modify the database).
 
