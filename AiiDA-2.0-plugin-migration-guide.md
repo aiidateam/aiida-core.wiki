@@ -94,6 +94,21 @@ When using these workarounds (3 & 4), we recommend placing a comment into your c
 
 This will let you know to remove the workaround once your code no longer needs to be compatible with older AiiDA versions. Make sure the comment is always exactly the same, to simplify searching for it.
 
+## `QueryBuilder`
+For the `Computer` class, the attribute `name` was already deprecated in AiiDA v1.0 and was replaced by `label`. However, the attribute `name` remained in the database table. This meant that in the `QueryBuilder` one had to continue using `name`. In AiiDA v2.0, the database table is now updated to match the ORM. If before you did the following:
+```python
+QueryBuilder().append(Computer, filters={'name': 'localhost'}, project=['name']).all()
+```
+now you have to use
+```python
+QueryBuilder().append(Computer, filters={'label': 'localhost'}, project=['label']).all()
+```
+
+## REST API
+The attribute `name` for the entity `Computer` was renamed to `label`.
+
+
+
 # Testing the migration
 
 This is a temporary section with instructions for developers to have them test the database migrations that are necessary for the new repository implementation. The instructions below hopefully make it as easy as possible to test this:
