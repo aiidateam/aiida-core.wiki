@@ -139,5 +139,9 @@ Finally, it would be great if you could add the following information [to the PR
 - Time taken for the actual migration (and any detailed report of errors, if any)
 
 
-In addition, it would be great if you could report any problems that you encountered during the migration or suggest improvements for any error messaging. ~For example, currently if you perform the migration and it fails and then migrate again, you will get a `RuntimeError` saying that the `container` already exists and to delete it manually.~ This has been fixed as of [#4889](https://github.com/aiidateam/aiida-core/pull/4889). We should probably catch these exceptions and print a nice critical error instead.
+In addition, it would be great if you could report any problems that you encountered during the migration or suggest improvements for any error messaging. ~For example, currently if you perform the migration and it fails and then migrate again, you will get a `RuntimeError` saying that the `container` already exists and to delete it manually.~ 
+
+~This has been fixed as of [#4889](https://github.com/aiidateam/aiida-core/pull/4889). We should probably catch these exceptions and print a nice critical error instead.~
+
+The above is not really true, that PR addressed another problem. I already changed the `RuntimeError` in the original new repo PR #4345 and replaced it with a `DatabaseMigrationError`. This exception is also already caught in `verdi database migrate` and calls `echo_critical` with the error message. So I think the above request is already satisfied.
 
