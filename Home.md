@@ -22,7 +22,7 @@ For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[Ai
 
 ## Plugin developer wiki
 * [[Testing plugin against latest AiiDA]]
-* [[Migrating `PluginTestCase` to native `pytest`]]
+* [[Migrating PluginTestCase to native pytest]]
 
 ## Core developer wiki
 * [[Modifying the database schema]]
