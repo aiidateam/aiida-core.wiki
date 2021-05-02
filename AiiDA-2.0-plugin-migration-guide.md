@@ -109,7 +109,7 @@ The attribute `name` for the entity `Computer` was renamed to `label`.
 
 ## Unit tests
 
-This section explains how to migration from the `PluginTestCase` unittest class to using native `pytest`.
+This affects only plugins still using the `PluginTestCase` class.
 
 ### Background
 
@@ -121,8 +121,8 @@ The `PluginTestCase` class could still be run through `pytest` (and the [aiida-p
 ### Migrating to `pytest`
 The canonical way of writing tests in pytest is through simple test functions and pytest fixtures. See the [pytest documentation](https://docs.pytest.org/) for details.
 
-However, pytest *also* offers support for test classes with unittest-style `setup` methods.
-Below we show a minimalist approach of removing the dependency on the `PluginTestCase`:
+However, pytest *also* offers [support for test classes with unittest-style `setup` methods](https://docs.pytest.org/en/6.2.x/xunit_setup.html).
+For a minimalist approach to removing the dependency on the `PluginTestCase`, see [this migration diff from the `aiida-plugin-cutter`](https://github.com/aiidateam/aiida-plugin-cutter/commit/3c57e963c2a3c2b96ad09a76f881e62eb2b7d3cb#diff-0f8a63d84aef5c1d4ef36f23785cd92f5d830cf35a86284fb29e9743720dee69).
 
 # Testing the migration
 
