@@ -107,7 +107,9 @@ QueryBuilder().append(Computer, filters={'label': 'localhost'}, project=['label'
 ## REST API
 The attribute `name` for the entity `Computer` was renamed to `label`.
 
-### PluginTestCase to native pytest
+### Unit tests
+
+This section explains how to migration from the `PluginTestCase` unittest class to using native `pytest`.
 
 ### Background
 
