@@ -22,20 +22,9 @@ Please note: All of these resources are working drafts and subject to change.
 
 Tentative roadmap of upcoming releases with major features/changes that will be included:
 
-* v1.6.0  (December 31, 2020)
-    * [[#3184]](https://github.com/aiidateam/aiida-core/issues/3184) Major change is migration from `tornado` to `asyncio`
-    * [[#2150]](https://github.com/aiidateam/aiida-core/issues/2150) Calculation job file stashing
-    * [[#4600]](https://github.com/aiidateam/aiida-core/issues/4600) Transfer calcjob
-    * [[#4599]](https://github.com/aiidateam/aiida-core/issues/4599) Create `verdi archive` and deprecate `verdi export`/`verdi import`
-* v2.0.0  (April 2021)
-    * Extend Calculation job file stashing feature of v1.6 with more stashing modes, such as using an external script installed on the target machine.
-    * [[#3445]](https://github.com/aiidateam/aiida-core/issues/3445) New file repository implementation
-    * [[#4601]](https://github.com/aiidateam/aiida-core/issues/4601) New archive file format
-    * [[#4321]](https://github.com/aiidateam/aiida-core/issues/4321) Repository maintenance interface
-    * [[#3011]](https://github.com/aiidateam/aiida-core/issues/3011) Resetting of the database migrations
-    * [[#2686]](https://github.com/aiidateam/aiida-core/issues/2686) Preparing the moving out of all materials science specific code. This will need a separate AEP that describes the procedure. Deprecations will be added in v2.0 and the final removal of legacy code and corresponding data migrations will be shipped with v3.0
-    * [[#2761]](https://github.com/aiidateam/aiida-core/issues/2761) Remove all deprecated code
-
+* v2.0.0: [milestone](https://github.com/aiidateam/aiida-core/milestone/18)
+    * End of August 2021: Release candidate
+    * End of September 2021: Release
 
 ## Development roadmap
 This is a short overview of directions under discussion for future AiiDA development. 
