@@ -110,6 +110,7 @@ The attribute `name` for the entity `Computer` was renamed to `label`.
 ## Miscellaneous
 
 - The `Transport.get_valid_transports()` method has been removed, use `get_entry_point_names('aiida.transports')` instead, with `aiida.plugins.entry_point.get_entry_point_names`.
+- The `Scheduler.get_valid_transports()` method has been removed, use `get_entry_point_names('aiida.schedulers')` instead, with `aiida.plugins.entry_point.get_entry_point_names`.
 
 ## Unit tests
 
