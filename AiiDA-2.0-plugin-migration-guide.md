@@ -107,6 +107,10 @@ QueryBuilder().append(Computer, filters={'label': 'localhost'}, project=['label'
 ## REST API
 The attribute `name` for the entity `Computer` was renamed to `label`.
 
+## Miscellaneous
+
+- The `Transport.get_valid_transports()` method has been removed, use `get_entry_point_names('aiida.transports')` instead, with `aiida.plugins.entry_point.get_entry_point_names`.
+
 ## Unit tests
 
 This affects only plugins still using the `PluginTestCase` class.
