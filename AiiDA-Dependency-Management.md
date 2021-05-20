@@ -48,6 +48,7 @@ The newly introduced dependency
 - [ ] supports all Python versions supported by aiida-core (as specified in [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json)),
 - [ ] is available on [PyPI](https://pypi.org/) **and** [conda-forge](https://conda-forge.org/) [1],
 - [ ] appears to be within a stable development stage, e.g., has reached a version 1.0 for projects that follow semantic versioning.
+- [ ] uses an MIT-compatible license (e.g. MIT, BSD, Apache, LGPL but *not* GPL)
 
 [1] In case that a dependency is not yet available through aforementioned channels, but is considered critical enough to be included anyways, the following steps can be taken:
 1. For lightweight dependencies, consider to vendor the package if permissible by license.
