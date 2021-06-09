@@ -107,6 +107,21 @@ QueryBuilder().append(Computer, filters={'label': 'localhost'}, project=['label'
 ## REST API
 The attribute `name` for the entity `Computer` was renamed to `label`.
 
+## Transport plugins
+In [PR #3787](https://github.com/aiidateam/aiida-core/pull/3787) a change to the API of transport plugins has been introduced,
+to support also transferring bytes (rather than only Unicode strings) in the stdout/stderr of "remote" commands (via the transport).
+
+The required changes in your plugin (if you wrote a transport plugin) are:
+- rename the `exec_command_wait` function in your plugin implementation with `exec_command_wait_bytes`
+- ensure that you have a `stdin` in the parameters (the signature should be `exec_command_wait_bytes(self, command, stdin=None, **kwargs)`) and that you (also) accepts bytes in input in the `stdin` parameter. Ideally, if you get bytes, you shouldn't do any encoding/decoding, to ensure your plugin works also if the stdin contains binary data.
+- return bytes for stdout and stderr (most probably internally you are already getting bytes - just do not decode them to strings)
+
+See e.g. the [changes to the `local` transport plugin](https://github.com/aiidateam/aiida-core/commit/68df47e64f8d1997e614fb655f1ad0744bd261ba#diff-9546c1d564eeb0b060e03488be354061f23d9e2ffa0bc8021c1ad01bd6bad1ff) to see an example what needs to be changes.
+
+Note that one can still call `exec_command_wait` that is now defined in the parent `Transport` class (that now has an `encoding` optional parameter with default=utf8, as it used to be), and takes care of the decoding.
+More details can be found in the PR and in the [corresponding commit message](https://github.com/aiidateam/aiida-core/commit/68df47e64f8d1997e614fb655f1ad0744bd261ba), including how to support both v1.6 and v2.0 of AiiDA (by still defining also the `exec_command_wait` in your plugin, during the transition period).
+
+
 ## Miscellaneous
 
 - The `Transport.get_valid_transports()` method has been removed, use `get_entry_point_names('aiida.transports')` instead, with `aiida.plugins.entry_point.get_entry_point_names`.
