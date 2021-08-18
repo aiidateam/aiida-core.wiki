@@ -60,7 +60,6 @@ Do they make simple and useful assertions?
 ## Glossary
 
 * PR = pull request
-* CL = change list (self-contained list of changes submitted for review) = PR in our case
 
 ## Sources
 
