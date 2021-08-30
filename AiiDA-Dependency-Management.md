@@ -85,13 +85,11 @@ Any changes to files that specify dependencies (`setup.py`, `setup.json`) also t
 
 # Constraint dependencies
 
-This is a list of dependencies that are currently constrained and where we should make an effort towards loosening that constraint:
-
-- numpy 1.19 - (~1.17,<1.18)
-
-The [`topics/dependencies/constraint`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aopen+is%3Aissue+label%3Atopics%2Fdependencies%2Fconstraint) label is applied to all issues that are causing a particular constraint.
+The set of dependencies that are currently constrained and where we should make an effort towards loosening them is maintained in the form of GitHub issues with the [`topic/dependenciesc/constraint`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aopen+is%3Aissue+label%3Atopic%2Fdependencies%2Fconstraint) label.
 
 # Problematic dependencies
+
+*Note: The following list of problematic dependencies should be considered outdated as of 2021-08-30.*
 
 This is a list of dependencies that might be problematic for some reason.
 
