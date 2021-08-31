@@ -1,5 +1,47 @@
 This page will contain a summary of the backwards incompatible changes going from v1.0 to v2.0 of `aiida-core` with, where applicable, more detailed guides on how to migrate existing plugin code or scripts.
 
+## Entry points
+The entry point system allows external packages to extend the functionality of `aiida-core`.
+This concept was formally introduced in v1.0 and since there have been unwritten guidelines and naming conventions for entry points.
+Particularly, entry points defined by a plugin package are encouraged to be prefixed with the name of the plugin package.
+For example, the entry points of `aiida-quantumespresso` all start with the prefix `quantumespresso.`.
+This ensures that entry points are properly namespaced and there is minimal risk that the entry points of different plugin packages overlap and therefore cannot be uniquely resolved, rendering them unusable.
+
+To this day, however, `aiida-core` itself has not been respecting this guideline and provides many entry points that are not namespaced with `core.`.
+This not only causes many namespaces to essentially be blocked for use for any potential plugin packages, it also makes it unclear where certain entry points come from.
+Therefore, the decision was made to change the entry point in `aiida-core` in v2.0 and properly prefix them with `core.`.
+The change was implemented in [PR #5073](https://github.com/aiidateam/aiida-core/pull/5073).
+
+This change has been made largely backward compatible, by updating the various plugin factories (imported from the `aiida.plugins` module) with a special condition that detects the old entry point names.
+If detected, it emits a deprecation warning and then proceeds to actually load the new entry point.
+For example, the following code:
+```python
+from aiida.plugins import DataFactory
+Int = DataFactory('int')
+```
+will emit the following warning in v2.0:
+```
+In [1]: Int = DataFactory('int')
+aiida/plugins/factories.py:40: AiidaDeprecationWarning: The entry point `int` is deprecated. Please replace it with `core.int`.
+```
+To get rid of the deprecation warning, simply update the entry point by prefixing it with `core.`:
+```python
+from aiida.plugins import DataFactory
+Int = DataFactory('core.int')
+```
+Note that entry point names are also used on the command line.
+For example, when creating a new computer, let's say the localhost configured with the `DirectScheduler`, this used to be done with
+```
+verdi computer setup -L localhost -T local -S direct
+```
+which should now become
+```
+verdi computer setup -L localhost -T core.local -S core.direct
+```
+The old entry points will continue to work for v2.0, but will also cause the deprecation warning to be printed since the CLI goes through the plugin factories to load the entry points behind the scenes.
+
+Given that entry point names are also stored in the database in certain places (for example the `node_type` attribute of `Data` nodes, and the `scheduler_type` of `Computer` instances), the data of existing databases will be automatically migrated.
+
 ## Repository
 The file repository arguably underwent the greatest change of all components of AiiDA in v2.0 and as such various backwards incompatible changes had to be introduced.
 
