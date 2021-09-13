@@ -24,7 +24,7 @@ For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[Ai
 * [[Testing plugin against latest AiiDA]]
 * [[AiiDA 1.0 plugin migration guide]]
 * [[AiiDA 2.0 plugin migration guide]]
-* [[Writing a CalcJobImporter plugin]]
+* [[Writing a `CalcJobImporter` plugin]]
 
 ## Core developer wiki
 * [[Modifying the database schema]]
