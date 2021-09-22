@@ -65,7 +65,7 @@ The file repository arguably underwent the greatest change of all components of 
  * `Node.list_object_names`: `key` argument was renamed to `path`
  * `SinglefileData.open`: `key` argument was renamed to `path`
  * `Node.open`: can no longer be called without context manager
- * `Node.open`: only mode `r` and `rb` are supported
+ * `Node.open`: only mode `r` and `rb` are supported, [use `put_object_from_` methods instead](https://github.com/aiidateam/aiida-core/issues/4721#issuecomment-920100415)
  * `Node.get_object_content`: only mode `r` and `rb` are supported
  * `Node.put_object_from_tree`: argument `contents_only` was removed
  * `Node.put_object_from_tree`: argument `force` was removed
