@@ -1,7 +1,15 @@
 This page will contain a summary of the backwards incompatible changes going from v1.0 to v2.0 of `aiida-core` with, where applicable, more detailed guides on how to migrate existing plugin code or scripts.
 
-## Tab-completion
+## `verdi`
+
+### Tab-completion
 The library `click`, which is what `verdi` is built with, was upgraded. It now comes with tab-completion built-in, which means we could drop the additional dependency `click-completion`. The completion works the same, except that the string that should be put in the activation script to enable it is now shell-dependent. See [the documentation](https://aiida.readthedocs.io/projects/aiida-core/en/latest/howto/installation.html#activating-tab-completion) to find out what string you should use for your shell. See [this PR for more details](https://github.com/aiidateam/aiida-core/pull/5111).
+
+### `verdi code setup`
+There is a small change in `verdi code setup` where the order of prompts has changed. If you have scripts that use the interactive mode for this command, they might start to fail, since the wrong values are passed for the wrong arguments. However, it is in general not advisable to use the interactive (prompting) mode for automated scripts. Please use the `--non-interactive` flag to ensure the command doesn't prompt and simply use the various parameter flags to specify the values, .e.g.:
+```
+verdi code setup --non-interactive -L label -D "description" .....
+```
 
 ## Entry points
 The entry point system allows external packages to extend the functionality of `aiida-core`.
