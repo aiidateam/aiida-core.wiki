@@ -36,3 +36,5 @@ def database_version():
 ```
 
 This decorator can be found in `aiida.cmdline.utils.decorators`. It is important to note that the decorator must go below the `verdi` decorator and that only proper click commands have to be decorated, the decorator has no effect on groups of commands.
+
+If the procedure needs to be forwarded to another command, one can use the `Context.forward()` method (see the [click docs](https://click.palletsprojects.com/en/5.x/advanced/#invoking-other-commands) for more information).
