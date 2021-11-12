@@ -32,7 +32,6 @@ def database_version():
 
     .. deprecated:: v2.1.0
     """
-    pass
 ```
 
 This decorator can be found in `aiida.cmdline.utils.decorators`. It is important to note that the decorator must go below the `verdi` decorator and that only proper click commands have to be decorated, the decorator has no effect on groups of commands.
