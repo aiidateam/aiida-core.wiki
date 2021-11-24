@@ -53,6 +53,16 @@ The old entry points will continue to work for v2.0, but will also cause the dep
 
 Given that entry point names are also stored in the database in certain places (for example the `node_type` attribute of `Data` nodes, and the `scheduler_type` of `Computer` instances), the data of existing databases will be automatically migrated.
 
+Note that the new entry points do not only apply when they are used as command arguments, but also if the entry point _is itself_ a command, the full entry point name needs to be used. A good example are the subcommands of the `verdi data` command, which are themselves entry points. For example, what used to be:
+```
+verdi data bands list
+```
+has now become:
+```
+verdi data core.bands list
+```
+Remember that you can always use tab-completion to automatically discover the subcommands that are available.
+
 ## Repository
 The file repository arguably underwent the greatest change of all components of AiiDA in v2.0 and as such various backwards incompatible changes had to be introduced.
 
