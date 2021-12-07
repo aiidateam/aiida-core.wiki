@@ -184,6 +184,35 @@ See e.g. the [changes to the `local` transport plugin](https://github.com/aiidat
 Note that one can still call `exec_command_wait` that is now defined in the parent `Transport` class (that now has an `encoding` optional parameter with default=utf8, as it used to be), and takes care of the decoding.
 More details can be found in the PR and in the [corresponding commit message](https://github.com/aiidateam/aiida-core/commit/68df47e64f8d1997e614fb655f1ad0744bd261ba), including how to support both v1.6 and v2.0 of AiiDA (by still defining also the `exec_command_wait` in your plugin, during the transition period).
 
+## Equality comparison of `Dict` nodes
+
+Since AiiDA v1.6.0, nodes of all types compare equal when they have the same UUID (See PR [#4753](https://github.com/aiidateam/aiida-core/pull/4753)).
+However, most of the Pythonic base data types (`Bool`, `Int`, `Float`, `Str` and `List`) already went one step further and also compared equal to other nodes based on the node content.
+The only base type that was the exception here was `Dict`.
+After some discussion (see [#5187](https://github.com/aiidateam/aiida-core/discussions/5187) for a summary), it was decided to make the way compare equal to be consistent among the base types and hence make `Dict` nodes compare equal when they have the same content (see [PR #5251](https://github.com/aiidateam/aiida-core/pull/5251)).
+
+In case your code relies on `Dict` nodes only comparing equal when it is strictly the same node, you can use the `uuid` property of the nodes.
+For example, when you define two different `Dict` nodes based on the same dictionary:
+
+```python
+In [1]: d1 = Dict({'a': 1})
+
+In [2]: d2 = Dict({'a': 1})
+```
+
+They will now be equal according to the `==` operator:
+
+```python
+In [3]: d1 == d2
+Out[3]: True
+```
+
+However, you can still see if they are the same node using the `uuid` property:
+
+```python
+In [4]: d1.uuid == d2.uuid
+Out[4]: False
+```
 
 ## Miscellaneous
 
