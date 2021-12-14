@@ -48,7 +48,7 @@ AiiDA uses the computer's file system to store files that are too large to be st
 While a simple solution, this can create issues when the number of files grows large (reaching the limit of inodes of the file system). 
 It also currently does not provide a way to compress files in order to save space.
 
-See the enhancement proposal https://github.com/aiidateam/AEP/pull/11
+See the enhancement proposal https://github.com/aiidateam/AEP/pull/11 (will be released with 2.0)
 
 Contacts: [@giovannipizzi](https://github.com/giovannipizzi)
 
@@ -58,6 +58,11 @@ When serving static AiiDA provenance graphs (such as on [materialscloud.org](mat
 The natural solution would seem to be to support specifying an object store as the location of the AiiDA file repository.
 
 One open question is whether explicit support in AiiDA is needed, given that there are adapters like the [swift virtual file system](https://github.com/ovh/svfs) that allow mounting an object store container on disk.
+
+Note: The basic API for this is included in 2.0 and the interface to the disk-objectstore.
+Further tests with network-based object stores are performed by [@espenfl](https://github.com/espenfl)
+
+Contacts: [@giovannipizzi](https://github.com/giovannipizzi), [@espenfl](https://github.com/espenfl)
 
 #### Automatic integration tests for plugins registered on AiiDA registry
 
@@ -69,6 +74,8 @@ Early implementation: https://github.com/aiidateam/aiida-plugin-ci
 
 An important open question is whether it would be better to start with a "soft touch" approach, asking plugin developers to simply `pytest.mark` some of their tests to be run by the AiiDA registry, or whether a custom framework is necessary to inspect tests more deeply (e.g. to ensure that a full integration test of a simulation code plugin works with a specific version of the code).
 
+Contact: [@giovannipizzi](https://github.com/giovannipizzi), [@ltalirz](https://github.com/ltalirz)
+
 #### Support for python-based simulation codes
 
 AiiDA has two classes of processes: the locally running process functions, and the 
@@ -77,19 +84,22 @@ While you can use python packages inside work functions and calculation function
 
 For python codes, it seems wasteful to serialize/deserialize python objects from/to files, and a direct reuse of python objects would seem to be useful.
 
-Related projects: [pyOS](https://github.com/muhrin/pyos), [mincePy](https://github.com/muhrin/mincepy)
+Related projects: [pyOS](https://github.com/muhrin/pyos), [mincePy](https://github.com/muhrin/mincepy), [aiida-dynamic-workflows](https://github.com/microsoft/aiida-dynamic-workflows/)
+
 
 #### Support for containerized simulation codes
 
 See the [Google Summer of Code project](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects#project-2---built-in-support-for-codes-encapsulated-in-containers-docker-shifter-singularity-)
 
-Contacts: [@ltalirz](https://github.com/ltalirz), [@giovannipizzi](https://github.com/giovannipizzi)
+Note: Basic support for containerized codes is scheduled to be released with AiiDA 2.0.
+
+Contacts: [@giovannipizzi](https://github.com/giovannipizzi), Contact: [@unkcpz](https://github.com/unkcpz)
 
 #### Performance optmizations at the ORM level
 
 See the [Google Summer of Code project](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects#project-1---performance-optimizations-at-the-orm-level)
 
-Contacts: [@ltalirz](https://github.com/ltalirz), [@giovannipizzi](https://github.com/giovannipizzi)
+Contacts: [@chrisjsewell](https://github.com/chrisjsewell), [@giovannipizzi](https://github.com/giovannipizzi)
 
 #### Simplify generation of CLI/GUI for ORM classes
 
@@ -109,7 +119,7 @@ For such cases, it would be useful if AiiDA could pack multiple jobs into one.
 
 See section "10. Task farming" in the [report of the 2020 AiiDA hackathon](http://www.aiida.net/wp-content/uploads/2020/02/Bologna-hackathon-report.pdf) for more details.
 
-Contacts: [@giovannipizzi](https://github.com/giovannipizzi), [@pzarabadip](https://github.com/pzarabadip)
+Contacts: [@mbercxz](https://github.com/mbercxz), [@giovannipizzi](https://github.com/giovannipizzi), [@pzarabadip](https://github.com/pzarabadip)
 
 #### Cross-computer scheduling
 
@@ -182,6 +192,8 @@ This would require adding a new entry point group `aiida.rest` and using this gr
 
 One important open question in this regard is whether a switch from REST to GraphQL would make this easier (see [aiida-graphql prototype]() and [presentation](https://slides.com/tizianomuller/aiida-graphql) ).
 
+See also: https://github.com/aiidateam/aiida-restapi
+
 Contacts: [@ltalirz](https://github.com/ltalirz), [@dev-zero](https://github.com/dev-zero)
 
 #### Workflow management through the REST API
@@ -189,4 +201,6 @@ Contacts: [@ltalirz](https://github.com/ltalirz), [@dev-zero](https://github.com
 While AiiDA has a web interface to *query* the AiiDA graph (the AiiDA REST API), it does currently *not* have a web interface for workflow management.
 In order to integrate AiiDA into existing workflow management platforms, a web interface for workflow management (mimicking e.g. what can currently be achieved via the `verdi` command line interface) is necessary.
 
-Contacts: [@ltalirz](https://github.com/ltalirz), [@dgiovannipizzi](https://github.com/giovannipizzi)
+Prototype implementation: https://github.com/aiidateam/aiida-restapi
+
+Contacts: [@ltalirz](https://github.com/ltalirz), [@chrisjsewell](https://github.com/chrisjsewell)
