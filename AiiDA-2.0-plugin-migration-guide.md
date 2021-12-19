@@ -214,6 +214,12 @@ In [4]: d1.uuid == d2.uuid
 Out[4]: False
 ```
 
+## Schedulers
+
+Scheduler plugins implementing the `Scheduler` class, had to implement the `_get_submit_script_header` method, which was also responsible for writing the environment variable declarations if the `job_environment` variable was set on the job template.
+This functionality has now been factored out to the method `_get_submit_script_environment_variables` (see [PR 5283](https://github.com/aiidateam/aiida-core/pull/5283)).
+Instead of formatting the environment variables themselves, it is advised that plugin simply call this function from `_get_submit_script_header` and include the generated string in the returned string.
+
 ## Miscellaneous
 
 - The `Transport.get_valid_transports()` method has been removed, use `get_entry_point_names('aiida.transports')` instead, with `aiida.plugins.entry_point.get_entry_point_names`.
