@@ -1,7 +1,7 @@
 ## Summary
 Unfortunately, RabbitMQ with versions >= 3.8 have changed and reduced some default timeouts, making it in practice incompatible with AiiDA and its design: AiiDA will work, but any workflow running for longer than 30 minutes (or whatever time is set by RabbitMQ) will Except.
 
-For more details, you can check issue 5105 (and optionally the related #5278 and #5300).
+For more details, you can check issue [#5105](https://github.com/aiidateam/aiida-core/issues/5105) (and optionally the related [#5278](https://github.com/aiidateam/aiida-core/issues/5278) and [#5300](https://github.com/aiidateam/aiida-core/issues/5300)).
 
 As a consequence, while we find a longer-term solution (probably requiring to drop RabbitMQ and replace it with something else, that will require some development effort), we recommend to use a version of RabbitMQ <=3.7 (e.g. 3.7.28). Since this version is quite old, recent distributions might not even offer it, so we suggest here ways to use it. 
 
