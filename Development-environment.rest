@@ -17,6 +17,13 @@ If you don't already have your own tools to do this, we recommend using `conda` 
 * ``conda create -n aiida python=3.9``
 * ``conda activate aiida``
 
+You can also use the [[tox|https://tox.wiki/en/latest/]] configuration (located in `pyproject.toml`),
+optionally with [[tox-conda|https://github.com/tox-dev/tox-conda]], to automate the generation of virtual environments when running tests::
+
+   pip install --upgrade pip tox tox-conda
+   tox -av
+   tox path/to/test/file.py -- -x
+
 Pre-commit hooks
 ++++++++++++++++
 
