@@ -41,3 +41,4 @@ Note that the first time docker will have to pull the image; after that, subsequ
 - you need to increase the timeouts (e.g. to multiple days, anyway longer than the longest workflow you expect to run)
 - you need to restart RabbitMQ
 - if you already have started AiiDA, it might have already created queues with the small timeouts and won't allow you to change those and fail. In this case, explain how to purge the queues.
+- A partial workaround is described [in this issue comment](https://github.com/aiidateam/aiida-core/issues/5031#issuecomment-911042165).
