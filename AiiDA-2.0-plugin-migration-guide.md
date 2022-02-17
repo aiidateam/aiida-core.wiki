@@ -244,37 +244,60 @@ For a minimalist approach to removing the dependency on the `PluginTestCase`, se
 
 # Testing the migration
 
-This is a temporary section with instructions for developers to have them test the database migrations that are necessary for the new repository implementation. The instructions below hopefully make it as easy as possible to test this:
+This is a temporary section with instructions for developers to have them test the database migrations that will be released with v2.0. The instructions below hopefully make it as easy as possible to test this.
 
-- turn off the daemon
-- Clone the database that you want to migrate in Postgres
+
+## Preparing environment
+- Checkout the latest `develop` branch: `git checkout develop && git pull`
+- Install latest dependencies: `pip install -U -e .[tests,pre-commit]`
+- Run `verdi status`: this will update your configuration to the latest schema version
+
+## Setting up profile
+- Create a clone of the PostgreSQL database you want to migrate
     - Login as the `postgres` user: `sudo su - postgres`
     - Load the postgres program: `psql`
-    - Create the clone: `CREATE DATABASE aiida_clone WITH TEMPLATE aiida_original_db OWNER aiida;`
-    - Make sure to replace `aiida_original_db` and `aiida` with the actual database name and database user
-    - Get statistics: `\c aiida_clone` followed by `select count(*) from db_dbnode;`
-- Duplicate the profile whose database you want to test migrate. Easiest is just to copy paste the profile manually in the `config.json`
-- Change the `AIIDADB_NAME` key in the profile to that of the newly created database, in this example `aiida_clone`. There is no need to change the `repository_url` in the profile (see the next point).
-- **IMPORTANT** Even though the migration should not touch the repository, it is best to make sure it is backed up. The migration will only read from the existing repository and create the new repository along side it. The file content will therefore be duplicated so make sure you have enough space available on the file system. 
-- Count number of files in original repository: `time find /path/to/.aiida/repository/node -type f -printf x | wc -c`
-- Get the size of the original repository: `time du -sh /path/to/.aiida/repository/node`
-- Checkout the ~[`aiidateam/fix/3445/disk-object-store-repository`](https://github.com/aiidateam/aiida-core/tree/fix/3445/disk-object-store-repository) branch that I added from my fork to the `aiidateam` repo for convenience~ latest `develop` branch (the original branch has been merged into `develop`). Also, `pip install -U -e .` to update dependencies
-- Run the migration (*after* the statistics above (with time), to use caches): `time verdi -p profile-name database migrate -f` **NOTE** do not forget the `time` in front. We would like to gather this information to get an idea of how long the migrations typically take.
+    - If it is already loaded in postgres, you can clone it in `psql` directly: `CREATE DATABASE aiida_clone WITH TEMPLATE aiida_original_db OWNER aiida;`
+      Make sure to change the names of the databases and the owner of course.
+    - If the database is on another machine and you want to test the migration on your workstation.
+        - Go to the remote machine and dump the database: `pg_dump -h localhost -d aiida_original_db -U aiida -W > aiida_original_db.psql`
+        - Copy over the `aiida_original_db.psql` file to your workstation
+        - Create a new database in `psql`: `CREATE DATABASE aiida_clone OWNER aiida;`
+        - Load the database dump: `psql -h localhost -d aiida_original_db -U aiida -W > aiida_original_db.psql`
+- Check statistics of the database (this information should be kept for reporting):
+    - Note whether it is Django or SqlAlchemy. If you don't know, run `SELECT * FROM alembic_version;` in `psql`. If it returns a value, it is SqlAlchemy, if it errors with `ERROR:  relation "alembic_version" does not exist` it is Django
+    - Get database node count: `SELECT count(*) FROM db_dbnode;`
+    - Get database size: `SELECT pg_size_pretty(pg_database_size('aiida_clone'));`
+    - Get database revision:
+        - For SqlAlchemy: `SELECT * FROM alembic_version;`
+        - For Django: `SELECT name FROM django_migrations WHERE app = 'db' ORDER BY id DESC LIMIT 1;`
+- Create a clone of the repository (Note: this is only necessary if your database revision is below a certain revision; the migrations above it will not affect the repository, including the repository migration itself, as it will leave the original repo intact and simply write the new disk object store in parallel.)
+    - Django: if you have revision 0027 or above, there is no need to clone the repo
+    - SqlAlchemy: if your revision is in the following list, there is no need to clone the repo: `['535039300e4a', '1feaea71bd5a', '7536a82b2cc4', '0edcdd5a30f0', 'bf591f31dd12', '118349c10896', '91b573400be5', '7b38a9e783e7', 'e734dd5e50d7', 'e797afa09270', '26d561acd560', '07fac78e6209', 'de2eaf6978b4', '1830c8430131', '1b8ed3425af9', '3d6190594e19', '5a49629f0d45', '5ddd24e52864', 'd254fdfed416', '61fc0913fae9', 'ce56d84bcc35']`
+- Create a profile with the correct database and repository configured
+    - Easiest is to open `config.json` and clone an entry and simply update the name of the database and the location of the repository
+    - **IMPORTANT**: if the database has an old schema version (see the point above) you should have made a clone of the repository and you should make sure that the `storage.config.repository_uri` key points to the correct path
 
-Ideally, also start a `verdi shell` in the new `profile-name` repository and try to access some nodes with files to see if everything worked correctly (e.g. the `inputcat` or `outputcat` of a CalcJob, an array inside an ArrayData (or subclass), the content of a UpfData, ...) - check if the content seems correct and not scrambled.
+## Running the migration
+- Make sure the daemon is not running
+- Run `time verdi -p aiida-profile storage migrate -f`. **IMPORTANT** do not forget the `time` in front. We would like to gather this information to get an idea of how long the migrations typically take.
+- Copy the log messages from the migrations printed to stdout.
 
-Finally, it would be great if you could add the following information [to the PR](https://github.com/aiidateam/aiida-core/pull/4345) (you should have collected these numbers in the instructions above):
+## Checks after the migration
+- Rerun the statistics database size and node count in `psql`:
+    - `SELECT count(*) FROM db_dbnode;`
+    - `SELECT pg_size_pretty(pg_database_size('aiida_clone'));`
+- Run `verdi status` and check that storage connection is green
+- Open `verdi shell` and do some tests: queries, opening repository files of some nodes etc.
+
+## Reporting
+For each database for which you test the migration, please report the following:
 
 - Database backend (Django or SqlAlchemy)
-- Number of nodes in the database
-- Number of files in the repository (and time taken)
-- Size of the repository (and time taken)
-- Time taken for the actual migration (and any detailed report of errors, if any)
-
-
-In addition, it would be great if you could report any problems that you encountered during the migration or suggest improvements for any error messaging. ~For example, currently if you perform the migration and it fails and then migrate again, you will get a `RuntimeError` saying that the `container` already exists and to delete it manually.~ 
-
-~This has been fixed as of [#4889](https://github.com/aiidateam/aiida-core/pull/4889). We should probably catch these exceptions and print a nice critical error instead.~
-
-The above is not really true, that PR addressed another problem. I already changed the `RuntimeError` in the original new repo PR #4345 and replaced it with a `DatabaseMigrationError`. This exception is also already caught in `verdi database migrate` and calls `echo_critical` with the error message. So I think the above request is already satisfied.
-
+- Starting revision
+- Node count before migration
+- Node count after migration
+- Database size before migration
+- Database size after migration
+- Time taken for the actual migration
+- Messages printed to stdout by the migrations
+- Any errors you encountered or problems you noticed afterwards when manually inspecting the data
