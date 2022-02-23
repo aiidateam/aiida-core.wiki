@@ -262,7 +262,7 @@ This is a temporary section with instructions for developers to have them test t
         - Go to the remote machine and dump the database: `pg_dump -h localhost -d aiida_original_db -U aiida -W > aiida_original_db.psql`
         - Copy over the `aiida_original_db.psql` file to your workstation
         - Create a new database in `psql`: `CREATE DATABASE aiida_clone OWNER aiida;`
-        - Load the database dump: `psql -h localhost -d aiida_original_db -U aiida -W > aiida_original_db.psql`
+        - Load the database dump: `psql -h localhost -d aiida_original_db -U aiida -W < aiida_original_db.psql`
 - Check statistics of the database (this information should be kept for reporting):
     - Note whether it is Django or SqlAlchemy. If you don't know, run `SELECT * FROM alembic_version;` in `psql`. If it returns a value, it is SqlAlchemy, if it errors with `ERROR:  relation "alembic_version" does not exist` it is Django
     - Get database node count: `SELECT count(*) FROM db_dbnode;`
