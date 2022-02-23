@@ -275,6 +275,7 @@ This is a temporary section with instructions for developers to have them test t
     - SqlAlchemy: if your revision is in the following list, there is no need to clone the repo: `['1de112340b16', '1de112340b17', '1de112340b18', '34a831f4286d', '535039300e4a', '1feaea71bd5a', '7536a82b2cc4', '0edcdd5a30f0', 'bf591f31dd12', '118349c10896', '91b573400be5', '7b38a9e783e7', 'e734dd5e50d7', 'e797afa09270', '26d561acd560', '07fac78e6209', 'de2eaf6978b4', '1830c8430131', '1b8ed3425af9', '3d6190594e19', '5a49629f0d45', '5ddd24e52864', 'd254fdfed416', '61fc0913fae9', 'ce56d84bcc35']`
 - Create a profile with the correct database and repository configured
     - Easiest is to open `config.json` and clone an entry and simply update the name of the database and the location of the repository
+    - For the `storage.backend` key you should simply put `"psql_dos"` regardless whether the database has a Django or SqlAlchemy schema. The migrations will automatically detect this from the database itself.
     - **IMPORTANT**: if the database has an old schema version (see the point above) you should have made a clone of the repository and you should make sure that the `storage.config.repository_uri` key points to the correct path
 
 ## Running the migration
