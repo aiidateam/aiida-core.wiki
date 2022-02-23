@@ -278,6 +278,8 @@ This is a temporary section with instructions for developers to have them test t
     - For the `storage.backend` key you should simply put `"psql_dos"` regardless whether the database has a Django or SqlAlchemy schema. The migrations will automatically detect this from the database itself.
     - **IMPORTANT**: if the database has an old schema version (see the point above) you should have made a clone of the repository and you should make sure that the `storage.config.repository_uri` key points to the correct path
 
+- Before running any migration, you should be able to run `verdi -p PROFILE status` and `verdi -p PROFILE storage version`
+
 ## Running the migration
 - Make sure the daemon is not running
 - Run `time verdi -p aiida-profile storage migrate -f`. **IMPORTANT** do not forget the `time` in front. We would like to gather this information to get an idea of how long the migrations typically take.
