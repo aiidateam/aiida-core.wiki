@@ -283,6 +283,9 @@ This is a temporary section with instructions for developers to have them test t
 - Copy the log messages from the migrations printed to stdout.
 
 ## Checks after the migration
+
+Note: You can use `verdi devel run-sql "SQL_TEXT"`, to run any SQL against the profile's database
+
 - Rerun the statistics database size and node count in `psql`:
     - `SELECT count(*) FROM db_dbnode;`
     - `SELECT pg_size_pretty(pg_database_size('aiida_clone'));`
