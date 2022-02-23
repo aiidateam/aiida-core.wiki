@@ -293,6 +293,7 @@ Note: You can use `verdi devel run-sql "SQL_TEXT"`, to run any SQL against the p
     - `SELECT count(*) FROM db_dbnode;`
     - `SELECT pg_size_pretty(pg_database_size('aiida_clone'));`
 - Run `verdi status` and check that storage connection is green
+- Run `verdi storage info --statistics` and check the outcome is as expected
 - Open `verdi shell` and do some tests: queries, opening repository files of some nodes etc.
 
 ## Reporting
@@ -307,5 +308,4 @@ For each database for which you test the migration, please report the following:
 - Time taken for the actual migration
 - Messages printed to stdout by the migrations
 - Any errors you encountered or problems you noticed afterwards when manually inspecting the data
-- Output of `verdi storage info`
 - Output of the following command: `verdi devel run-sql "SELECT pt.tablename AS TableName, t.indexname AS IndexName, pc.reltuples, pg_size_pretty(pg_relation_size(quote_ident(pt.tablename)::text)), pg_size_pretty(pg_relation_size(quote_ident(t.indexrelname)::text)), t.idx_scan FROM pg_tables AS pt LEFT OUTER JOIN pg_class AS pc ON pt.tablename=pc.relname LEFT OUTER JOIN (SELECT pc.relname AS TableName, pc2.relname AS IndexName, psai.idx_scan, psai.indexrelname FROM pg_index AS pi JOIN pg_class AS pc ON pc.oid = pi.indrelid JOIN pg_class AS pc2 ON pc2.oid = pi.indexrelid JOIN pg_stat_all_indexes AS psai ON pi.indexrelid = psai.indexrelid )AS T ON pt.tablename = T.TableName WHERE pt.schemaname='public';"`
