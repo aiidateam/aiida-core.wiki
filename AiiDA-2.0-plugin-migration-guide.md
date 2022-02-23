@@ -242,6 +242,9 @@ The canonical way of writing tests in pytest is through simple test functions an
 However, pytest *also* offers [support for test classes with unittest-style `setup` methods](https://docs.pytest.org/en/6.2.x/xunit_setup.html).
 For a minimalist approach to removing the dependency on the `PluginTestCase`, see [this migration diff from the `aiida-plugin-cutter`](https://github.com/aiidateam/aiida-plugin-cutter/commit/3c57e963c2a3c2b96ad09a76f881e62eb2b7d3cb#diff-0f8a63d84aef5c1d4ef36f23785cd92f5d830cf35a86284fb29e9743720dee69).
 
+The fixtures `clear_database`, `clear_database_after_test`, `clear_database_before_test` are now deprecated, in favour of the `aiida_profile_clean` fixture, which ensures (before the test) the default profile is reset with clean storage, and that all previous resources are closed.
+If you only require the profile to be reset before a class of tests, then you can use `aiida_profile_clean_class`.
+
 # Testing the migration
 
 This is a temporary section with instructions for developers to have them test the database migrations that will be released with v2.0. The instructions below hopefully make it as easy as possible to test this.
