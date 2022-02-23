@@ -257,7 +257,7 @@ This is a temporary section with instructions for developers to have them test t
     - Login as the `postgres` user: `sudo su - postgres`
     - Load the postgres program: `psql`
     - If it is already loaded in postgres, you can clone it in `psql` directly: `CREATE DATABASE aiida_clone WITH TEMPLATE aiida_original_db OWNER aiida;`
-      Make sure to change the names of the databases and the owner of course.
+      Make sure to change the names of the databases and the owner of course. IMPORTANT: if you are setting a new database owner, you'll need also to assign permissions for each table. Check [[here|Changing-owner-of-all-tables-in-a-database-in-PostgreSQL]] to know how to do it.
     - If the database is on another machine and you want to test the migration on your workstation.
         - Go to the remote machine and dump the database: `pg_dump -h localhost -d aiida_original_db -U aiida -W > aiida_original_db.psql`
         - Copy over the `aiida_original_db.psql` file to your workstation
