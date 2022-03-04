@@ -1,11 +1,27 @@
 ## Summary
-Unfortunately, RabbitMQ with versions >= 3.8 have changed and reduced some default timeouts, making it in practice incompatible with AiiDA and its design: AiiDA will work, but any workflow running for longer than 30 minutes (or whatever time is set by RabbitMQ) will Except.
+Unfortunately, RabbitMQ with versions >= 3.8 have reduced some default timeouts, making it in practice incompatible with AiiDA and its design: AiiDA will work, but any workflow running for longer than 30 minutes (or whatever timeout is set by RabbitMQ) will except.
 
 For more details, you can check issue [#5105](https://github.com/aiidateam/aiida-core/issues/5105) (and optionally the related [#5278](https://github.com/aiidateam/aiida-core/issues/5278) and [#5300](https://github.com/aiidateam/aiida-core/issues/5300)).
 
-As a consequence, while we find a longer-term solution (probably requiring to drop RabbitMQ and replace it with something else, that will require some development effort), we recommend to use a version of RabbitMQ <=3.7 (e.g. 3.7.28). Since this version is quite old, recent distributions might not even offer it, so we suggest here ways to use it. 
+When using RabbitMQ >=3.8 you may edit a configuration file to change the timeout configured by default (see below).
+Otherwise, you can try installing RabbitMQ <=3.7 (e.g. 3.7.28). Since this version is somewhat dated, we offer some suggestions on how to install it. 
 
-Alternatively, one can use more recent versions of RabbitMQ adapting the timeouts; this however requires a bit of experience and requires to change some RabbitMQ configuration.
+In the medium term, we may need to find a different solution (probably requiring to drop RabbitMQ and replace it with something else, that will require some development effort).
+
+## Using a recent RabbitMQ version
+
+These are instructions for Ubuntu
+- Become the root user (`sudo su root`)
+- Create `/etc/rabbitmq/rabbitmq.conf` with content (see [docs](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout))
+```
+# 100 hours in milliseconds (increase if you expect your workflows to run longer)
+consumer_timeout = 3600000
+```
+- Restart rabbitmq via `service rabbitmq-server restart` 
+- Run `rabbitmq-diagnostics status` and make sure that the configuration file is listed under the "Config files" section
+- **TBD** If you already have started AiiDA, it might have already created queues with the small timeouts and won't allow you to change those and fail (aiida-core docker container: remove the `~/.rabbitmq` folder )
+
+For more details, see also [this issue comment](https://github.com/aiidateam/aiida-core/issues/5031#issuecomment-911042165).
 
 ## Using an old RabbitMQ version
 In general, if you have a version of RabbitMQ <=3.7 (or you can install one on your computer in some way), then you are OK and you don't need to read further.
@@ -34,11 +50,3 @@ Note that the first time docker will have to pull the image; after that, subsequ
   * Another option is instead to not specify a `--restart` in the command, but put `--rm` to clean up the container automatically upon stopping. Then one does not need to run `docker rm`, but needs to restart the service at every failure or reboot.
 
 * If docker complains that the ports (5671, 5672) are already used, it means you already have some other rabbitmq server running in your machine (probably a system-wide installation). Either stop it (and make sure it does not restart at the next reboot); or change the ports in the command above to bind the ports to other ones. **However**, remember then to also configure AiiDA to connect to the correct Rabbitmq ports!
-
-## Using a recent RabbitMQ version
-
-**TBD** This section still needs to be written. Some quick comments on what would need to be added here:
-- you need to increase the timeouts (e.g. to multiple days, anyway longer than the longest workflow you expect to run)
-- you need to restart RabbitMQ
-- if you already have started AiiDA, it might have already created queues with the small timeouts and won't allow you to change those and fail. In this case, explain how to purge the queues.
-- A partial workaround is described [in this issue comment](https://github.com/aiidateam/aiida-core/issues/5031#issuecomment-911042165).
