@@ -19,7 +19,7 @@ consumer_timeout = 3600000
 ```
 - Restart rabbitmq via `service rabbitmq-server restart` 
 - Run `rabbitmq-diagnostics status` and check that your new configuration file is listed under the "Config files" section
-- **TBD** If you already have started AiiDA, it might have already created queues with the small timeouts and won't allow you to change those and fail (aiida-core docker container: remove the `~/.rabbitmq` folder )
+- **TBD** If you already started AiiDA before, it might have already created queues with the small timeouts and won't allow you to change those and fail (aiida-core docker container: remove the `~/.rabbitmq` folder )
 
 For more details, see also [this issue comment](https://github.com/aiidateam/aiida-core/issues/5031#issuecomment-911042165).
 
