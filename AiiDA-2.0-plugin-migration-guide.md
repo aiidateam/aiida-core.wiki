@@ -1,5 +1,21 @@
 This page will contain a summary of the backwards incompatible changes going from v1.0 to v2.0 of `aiida-core` with, where applicable, more detailed guides on how to migrate existing plugin code or scripts.
 
+## Installation
+
+### Update `pip`
+To be able to install `aiida-core==2.0` in editable mode with `pip`, you need `pip>=21.0.0`. To update `pip`, simply run:
+
+    pip install --upgrade pip
+
+The reason for this requirement is that as of v2.0, AiiDA adopts [PEP 621](https://www.python.org/dev/peps/pep-0621/) (see [PR #5312](https://github.com/aiidateam/aiida-core/pull/5312)). This means that the `setup.py`, which has been deprecated for a long time, and the old bespoke `setup.json`, are fully replaced by the [`pyproject.toml` file](https://github.com/aiidateam/aiida-core/blob/develop/pyproject.toml). This is the new standard in Python packaging and full support was added in pip v21.
+
+### Delete old editable installs
+If you are using an editable install and are reinstalling in the same repository that you used for an installation of AiiDA v1.x, you need to remove the old `.egg-info` file:
+
+    rm ./*.egg-info
+
+Failing to do so, may cause problems with entry points as the old ones will still be registered. When there are duplicates, one will be chosen at random and so sometimes you can end up with the wrong entry point.
+
 ## `verdi`
 
 ### Tab-completion
