@@ -1,8 +1,23 @@
-This page will contain a summary of the backwards incompatible changes going from v1.0 to v2.0 of `aiida-core` with, where applicable, more detailed guides on how to migrate existing plugin code or scripts.
+This page will contain important information to help migrate plugins from AiiDA `v1.x` to `v2.0`. First, it will give a quick overview of minimal things to do to update your environment and plugin to quickly get you started. The rest of the page will provide more in depth details about relevant changes that may affect your plugin.
+
+# Get Started
+
+To start migrating your plugin to AiiDA v2.0, follow these steps:
+
+* Update `pip`: `pip install --upgrade pip`. See [this section](update-pip) for more details
+* Install `aiida-core`: `pip install aiida-core[tests]==2.0 --pre`. Read [this section](delete-old-editable-installs) if you use editable installs.
+* Create a new branch for your plugin: `git checkout -b fix/compatibility-aiida-2.0`
+* Run the automated migration plugin: `TODO`
+* Run your test suite
+
+These minimal steps should give you a working environment with `aiida-core==2.0` installed. If your tests are failing, please refer to the detailed discussion of changes in AiiDA v2.0 below to find the potential source of the errors. If you cannot find the answer, feel free to contact us on Slack, open [a new discussion](https://github.com/aiidateam/aiida-core/discussions/new) or [open a new issue](https://github.com/aiidateam/aiida-core/issues/new/choose).
+
+
+# Detailed discussion
 
 ## Installation
 
-### Update `pip`
+### Update pip
 To be able to install `aiida-core==2.0` in editable mode with `pip`, you need `pip>=21.0.0`. To update `pip`, simply run:
 
     pip install --upgrade pip
