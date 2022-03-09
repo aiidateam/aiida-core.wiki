@@ -9,6 +9,7 @@ To start migrating your plugin to AiiDA v2.0, follow these steps:
 * Create a new branch for your plugin: `git checkout -b fix/compatibility-aiida-2.0`
 * Run the automated migration plugin: `TODO`
 * Run your test suite
+* Check the rest of this document to see the changes introduced in AiiDA 2.0, check which apply to your plugin, and update it accordingly
 
 These minimal steps should give you a working environment with `aiida-core==2.0` installed. If your tests are failing, please refer to the detailed discussion of changes in AiiDA v2.0 below to find the potential source of the errors. If you cannot find the answer, feel free to contact us on Slack, open [a new discussion](https://github.com/aiidateam/aiida-core/discussions/new) or [open a new issue](https://github.com/aiidateam/aiida-core/issues/new/choose).
 
