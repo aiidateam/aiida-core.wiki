@@ -1,5 +1,7 @@
 This page will contain important information to help migrate plugins from AiiDA `v1.x` to `v2.0`. First, it will give a quick overview of minimal things to do to update your environment and plugin to [quickly get you started](#quick-start). The rest of the page will provide [more in depth details](#detailed-discussion) about relevant changes that may affect your plugin.
 
+**NOTE**: https://github.com/aiidateam/aiida-upgrade/ is currently in development, to provide an automated migration for some API changes.
+
 # Quick Start
 
 To start migrating your plugin to AiiDA v2.0, follow these steps:
