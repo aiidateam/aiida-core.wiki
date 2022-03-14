@@ -9,7 +9,7 @@ To start migrating your plugin to AiiDA v2.0, follow these steps:
 * Update `pip`: `pip install --upgrade pip`. See [this section](#update-pip) for more details
 * Install `aiida-core`: `pip install aiida-core[tests]==2.0 --pre`. Read [this section](#delete-old-editable-installs) if you use editable installs.
 * Create a new branch for your plugin: `git checkout -b fix/compatibility-aiida-2.0`
-* Run the automated migration plugin: `TODO`
+* Run the automated migration plugin, see https://github.com/aiidateam/aiida-upgrade/
 * Run your test suite
 * Check the rest of this document to see the changes introduced in AiiDA 2.0, check which apply to your plugin, and update it accordingly
 
