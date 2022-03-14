@@ -30,7 +30,7 @@ The reason for this requirement is that as of v2.0, AiiDA adopts [PEP 621](https
 ### Delete old editable installs
 If you are using an editable install and are reinstalling in the same repository that you used for an installation of AiiDA v1.x, you need to remove the old `.egg-info` file:
 
-    rm ./*.egg-info
+    rm -r ./*.egg-info
 
 Failing to do so, may cause problems with entry points as the old ones will still be registered. When there are duplicates, one will be chosen at random and so sometimes you can end up with the wrong entry point.
 
