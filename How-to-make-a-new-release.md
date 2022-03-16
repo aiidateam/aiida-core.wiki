@@ -144,6 +144,19 @@ After this, create a pull request from the newly created branch into develop. Wh
 
 With the release tag created, the new release can be built and uploaded to the package repository.
 
+### Post release: adding `.post0` qualifier to version attribute
+
+After a release has been made, the first commit that should be made to `develop` is to add the `.post0` qualifier to the version attribute in the `aiida/__init__.py`.
+An example can be seen here: https://github.com/aiidateam/aiida-core/commit/8fa2d4e1744715a27d0b34285094861b62196ad8
+This will warn users that are (accidentally) running of the `develop` branch in order to prevent they perform production runs with a non-released version:
+```
+Warning: You are currently using a post release development version of AiiDA: 2.0.0.post0
+Warning: Be aware that this is not recommended for production and is not officially supported.
+Warning: Databases used with this version may not be compatible with future releases of AiiDA
+Warning: as you might not be able to automatically migrate your data.
+```
+This works because every time [`Manager.load_profile`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L96) is called, it calls [`Manager.check_version`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L448) which checks the version attribute of the current installation, and if it is a post-release (i.e. the version attribute has the post release qualifier), the warning is displayed. The choice for using the post-release identifier is a bit arbitrary, but we chose it because it is [PEP440](https://peps.python.org/pep-0440/) compliant which allow us to reliably use the version parsing functionality of the [`packaging` library](https://packaging.pypa.io).
+
 ## Activating the version on readthedocs
 
 RTD is set to automatically activate SemVer versions: https://readthedocs.org/dashboard/aiida-core/rules/,
