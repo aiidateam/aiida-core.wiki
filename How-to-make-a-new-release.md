@@ -147,7 +147,7 @@ With the release tag created, the new release can be built and uploaded to the p
 ### Post release: adding `.post0` qualifier to version attribute
 
 After a release has been made, the first commit that should be made to `develop` is to add the `.post0` qualifier to the version attribute in the `aiida/__init__.py`.
-An example can be seen here: https://github.com/aiidateam/aiida-core/commit/8fa2d4e1744715a27d0b34285094861b62196ad8
+An example can be seen in [this commit](https://github.com/aiidateam/aiida-core/commit/8fa2d4e1744715a27d0b34285094861b62196ad8).
 This will warn users that are (accidentally) running of the `develop` branch in order to prevent they perform production runs with a non-released version:
 ```
 Warning: You are currently using a post release development version of AiiDA: 2.0.0.post0
