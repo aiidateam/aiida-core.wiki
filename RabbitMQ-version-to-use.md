@@ -1,10 +1,10 @@
 ## Summary
-Unfortunately, RabbitMQ with versions >= 3.8 have reduced some default timeouts, making it in practice incompatible with AiiDA and its design: AiiDA will work, but any workflow running for longer than 30 minutes (or whatever timeout is set by RabbitMQ) will except.
+Unfortunately, RabbitMQ with versions >= 3.8.15 have reduced some default timeouts, making it in practice incompatible with AiiDA and its design: AiiDA will work, but any workflow running for longer than 30 minutes (or whatever timeout is set by RabbitMQ) will except.
 
 For more details, you can check issue [#5105](https://github.com/aiidateam/aiida-core/issues/5105) (and optionally the related [#5278](https://github.com/aiidateam/aiida-core/issues/5278) and [#5300](https://github.com/aiidateam/aiida-core/issues/5300)).
 
-When using RabbitMQ >=3.8 you may edit a configuration file to change the timeout configured by default (see below).
-Otherwise, you can try installing RabbitMQ <=3.7 (e.g. 3.7.28). Since this version is somewhat dated, we offer some suggestions on how to install it. 
+When using RabbitMQ >=3.8.15 you may edit a configuration file to change the timeout configured by default (see below).
+Otherwise, you can try installing RabbitMQ <=3.8.14 (e.g. 3.7.28). Since this version is somewhat dated, we offer some suggestions on how to install it. 
 
 In the medium term, we may need to find a different solution (probably requiring to drop RabbitMQ and replace it with something else, that will require some development effort).
 
@@ -24,7 +24,7 @@ consumer_timeout = 3600000
 For more details, see also [this issue comment](https://github.com/aiidateam/aiida-core/issues/5031#issuecomment-911042165).
 
 ## Using an old RabbitMQ version
-In general, if you have a version of RabbitMQ <=3.7 (or you can install one on your computer in some way), then you are OK and you don't need to read further.
+In general, if you have a version of RabbitMQ < 3.8.15 (or you can install one on your computer in some way), then you are OK and you don't need to read further.
 
 If however you are on a recent OS or distribution, the simplest way to use a compatible version of RabbitMQ is to run it via docker.
 
