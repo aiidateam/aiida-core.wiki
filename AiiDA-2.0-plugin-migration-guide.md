@@ -248,6 +248,24 @@ In [4]: d1.uuid == d2.uuid
 Out[4]: False
 ```
 
+## Default cell in `StructureData` nodes
+
+The default cell for `StructureData` nodes used to be 3 unit vectors, which is a valid cell.
+This made it easy for users to forget to set the actual cell of their structure.
+In https://github.com/aiidateam/aiida-core/pull/5341, the default has now been changed to `[[0,0,0],[0,0,0],[0,0,0]]` , which is no longer a valid cell for a periodic structure (only for `pbc=False`). Users therefore need to set a valid cell when creating a `StructureData`.
+
+```python
+# Used to work, fails now
+s = orm.StructureData().store()
+
+# Correct
+s = orm.StructureData(cell=[v1,v2,v3]).store()
+
+# Quick fix for tests
+s = orm.StructureData(pbc=False).store()
+```
+Note: The validity check is performed only upon storing. Any intermediate manipulation of the periodicity/cell will continue to work.
+
 ## Schedulers
 
 Scheduler plugins implementing the `Scheduler` class, had to implement the `_get_submit_script_header` method, which was also responsible for writing the environment variable declarations if the `job_environment` variable was set on the job template.
