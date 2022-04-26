@@ -34,6 +34,17 @@ If you are using an editable install and are reinstalling in the same repository
 
 Failing to do so, may cause problems with entry points as the old ones will still be registered. When there are duplicates, one will be chosen at random and so sometimes you can end up with the wrong entry point.
 
+## Deprecation warnigns
+AiiDA v2.0 comes with quite a few changes, but the bulk of them are backwards compatible.
+When a changed or removed resource is used, a deprecation warning is emitted which includes the future version in which the deprecated resource will be removed.
+These are hidden by default, but they can be activated using the `AIIDA_WARN_v3` environmental variable:
+
+```bash
+export AIIDA_WARN_v3=1
+```
+We recommend you add this environment variable to your continuous integration environment so you see the deprecations and can address them.
+
+
 ## `verdi`
 
 ### Tab-completion
@@ -96,6 +107,89 @@ has now become:
 verdi data core.bands list
 ```
 Remember that you can always use tab-completion to automatically discover the subcommands that are available.
+
+## Node namespace restructuring
+The `Node` class, and thus its subclasses, have many methods and attributes in its public namespace.
+This has been noted [as being a problem](https://github.com/aiidateam/aiida-core/issues/4976) for those using auto-completion, since it makes it difficult to select suitable methods and attributes.
+The restructuring is fully backwards-compatible, and existing methods/attributes will continue to work, until `aiida-core` `v3.0`.
+
+The methods/attributes of the `Node` class have been partitioned into "sub-namespaces" for specific purposes:
+
+* `Node.base.attributes`: Interface to the attributes of a node instance.
+* `Node.base.caching`: Interface to control caching of a node instance.
+* `Node.base.comments`: Interface for comments of a node instance.
+* `Node.base.extras`: Interface to the extras of a node instance.
+* `Node.base.links`: Interface for links of a node instance.
+* `Node.base.repository`: Interface to the file repository of a node instance.
+
+The table below gives a complete overview of the changes in the `Node` namespace:
+
+| Current name                | New name                                        |
+| --------------------------- | ----------------------------------------------- |
+| `Collection`                | Deprecated, use `NodeCollection` directly       |
+| `add_comment`               | `Node.base.comments.add`                        |
+| `add_incoming`              | `Node.base.links.add_incoming`                  |
+| `attributes`                | `Node.base.attributes.all`                      |
+| `attributes_items`          | `Node.base.attributes.items`                    |
+| `attributes_keys`           | `Node.base.attributes.keys`                     |
+| `check_mutability`          | `Node._check_mutability_attributes`             |
+| `clear_attributes`          | `Node.base.attributes.clear`                    |
+| `clear_extras`              | `Node.base.extras.clear`                        |
+| `clear_hash`                | `Node.base.caching.clear_hash`                  |
+| `copy_tree`                 | `Node.base.repository.copy_tree`                |
+| `delete_attribute`          | `Node.base.attributes.delete`                   |
+| `delete_attribute_many`     | `Node.base.attributes.delete_many`              |
+| `delete_extra`              | `Node.base.extras.delete`                       |
+| `delete_extra_many`         | `Node.base.extras.delete_many`                  |
+| `delete_object`             | `Node.base.repository.delete_object`            |
+| `erase`                     | `Node.base.repository.erase`                    |
+| `extras`                    | `Node.base.extras.all`                          |
+| `extras_items`              | `Node.base.extras.items`                        |
+| `extras_keys`               | `Node.base.extras.keys`                         |
+| `get`                       | Deprecated, use `Node.objects.get`              |
+| `get_all_same_nodes`        | `Node.base.caching.get_all_same_nodes`          |
+| `get_attribute`             | `Node.base.attributes.get`                      |
+| `get_attribute_many`        | `Node.base.attributes.get_many`                 |
+| `get_cache_source`          | `Node.base.caching.get_cache_source`            |
+| `get_comment`               | `Node.base.comments.get`                        |
+| `get_comments`              | `Node.base.comments.all`                        |
+| `get_extra`                 | `Node.base.extras.get`                          |
+| `get_extra_many`            | `Node.base.extras.get_many`                     |
+| `get_hash`                  | `Node.base.caching.get_hash`                    |
+| `get_incoming`              | `Node.base.links.get_incoming`                  |
+| `get_object`                | `Node.base.repository.get_object`               |
+| `get_object_content`        | `Node.base.repository.get_object_content`       |
+| `get_outgoing`              | `Node.base.links.get_outgoing`                  |
+| `get_stored_link_triples`   | `Node.base.links.get_stored_link_triples`       |
+| `glob`                      | `Node.base.repository.glob`                     |
+| `has_cached_links`          | `Node.base.caching.has_cached_links`            |
+| `id`                        | Deprecated, use `pk`                            |
+| `is_created_from_cache`     | `Node.base.caching.is_created_from_cache`       |
+| `is_valid_cache`            | `Node.base.caching.is_valid_cache`              |
+| `list_object_names`         | `Node.base.repository.list_object_names`        |
+| `list_objects`              | `Node.base.repository.list_objects`             |
+| `objects`                   | `collection`                                    |
+| `open`                      | `Node.base.repository.open`                     |
+| `put_object_from_file`      | `Node.base.repository.put_object_from_file`     |
+| `put_object_from_filelike`  | `Node.base.repository.put_object_from_filelike` |
+| `put_object_from_tree`      | `Node.base.repository.put_object_from_tree`     |
+| `rehash`                    | `Node.base.caching.rehash`                      |
+| `remove_comment`            | `Node.base.comments.remove`                     |
+| `repository_metadata`       | `Node.base.repository.metadata`                 |
+| `repository_serialize`      | `Node.base.repository.serialize`                |
+| `reset_attributes`          | `Node.base.attributes.reset`                    |
+| `reset_extras`              | `Node.base.extras.reset`                        |
+| `set_attribute`             | `Node.base.attributes.set`                      |
+| `set_attribute_many`        | `Node.base.attributes.set_many`                 |
+| `set_extra`                 | `Node.base.extras.set`                          |
+| `set_extra_many`            | `Node.base.extras.set_many`                     |
+| `update_comment`            | `Node.base.comments.update`                     |
+| `validate_incoming`         | `Node.base.links.validate_incoming`             |
+| `validate_outgoing`         | `Node.base.links.validate_outgoing`             |
+| `validate_storability`      | `Node._validate_storability`                    |
+| `verify_are_parents_stored` | `Node._verify_are_parents_stored`               |
+| `walk`                      | `Node.base.repository.walk`                     |
+
 
 ## Repository
 The file repository arguably underwent the greatest change of all components of AiiDA in v2.0 and as such various backwards incompatible changes had to be introduced.
