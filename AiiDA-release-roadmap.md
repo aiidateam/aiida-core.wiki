@@ -23,8 +23,7 @@ Please note: All of these resources are working drafts and subject to change.
 Tentative roadmap of upcoming releases with major features/changes that will be included:
 
 * v2.0.0: [milestone](https://github.com/aiidateam/aiida-core/milestone/18)
-    * ~~End of August 2021~~ January 15th, 2021: Release candidate
-    * ~~End of September 2021~~ Mid February, 2021: Release
+    * Released on April 27
 
 ## Development roadmap
 This is a short overview of directions under discussion for future AiiDA development. 
