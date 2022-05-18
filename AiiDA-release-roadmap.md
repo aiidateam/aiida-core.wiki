@@ -47,7 +47,8 @@ AiiDA uses the computer's file system to store files that are too large to be st
 While a simple solution, this can create issues when the number of files grows large (reaching the limit of inodes of the file system). 
 It also currently does not provide a way to compress files in order to save space.
 
-See the enhancement proposal https://github.com/aiidateam/AEP/pull/11 (will be released with 2.0)
+See the enhancement proposal https://github.com/aiidateam/AEP/pull/11
+This was released with v2.0
 
 Contacts: [@giovannipizzi](https://github.com/giovannipizzi)
 
