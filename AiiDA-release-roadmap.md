@@ -91,7 +91,8 @@ Related projects: [pyOS](https://github.com/muhrin/pyos), [mincePy](https://gith
 
 See the [Google Summer of Code project](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects#project-2---built-in-support-for-codes-encapsulated-in-containers-docker-shifter-singularity-)
 
-Note: Basic support for containerized codes is scheduled to be released with AiiDA 2.0.
+Note: Basic support for containerized codes is scheduled to be released with AiiDA 2.1.
+This is being dealt with in #5507
 
 Contacts: [@giovannipizzi](https://github.com/giovannipizzi), Contact: [@unkcpz](https://github.com/unkcpz)
 
