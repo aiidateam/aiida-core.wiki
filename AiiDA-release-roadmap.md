@@ -109,6 +109,8 @@ It would be useful, if the Computer/Code/... classes could be annotated in a way
 One open question in this respect is how to deal with validation - most of the validation currently occurs at the `click` level. 
 In order to avoid duplication of validation checks, these would need to move into the ORM classes themselves.
 
+This is added for creating codes in #5510. The ORM class provides a simple spec of its properties and the CLI is generated automatically from this. This is done using the `aiida.cmdline.groups.dynamic.DynamicEntryPointCommandGroup`.
+
 #### Task farming: Disguise multiple jobs as one
 
 AiiDA originated from the *ab initio* electronic structure community, where individual calculation jobs usually occupy a full compute node.
