@@ -122,7 +122,9 @@ For such cases, it would be useful if AiiDA could pack multiple jobs into one.
 
 See section "10. Task farming" in the [report of the 2020 AiiDA hackathon](http://www.aiida.net/wp-content/uploads/2020/02/Bologna-hackathon-report.pdf) for more details.
 
-Contacts: [@mbercxz](https://github.com/mbercxz), [@giovannipizzi](https://github.com/giovannipizzi), [@pzarabadip](https://github.com/pzarabadip)
+We also need to make sure that the plugin is well-documented, and clearly advertised on the main AiiDA documentation etc so it is easy to find.
+
+Contacts: [@mbercx](https://github.com/mbercx), [@giovannipizzi](https://github.com/giovannipizzi), [@pzarabadip](https://github.com/pzarabadip)
 
 #### Cross-computer scheduling
 
