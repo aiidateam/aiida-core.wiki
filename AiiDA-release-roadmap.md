@@ -22,8 +22,9 @@ Please note: All of these resources are working drafts and subject to change.
 
 Tentative roadmap of upcoming releases with major features/changes that will be included:
 
-* v2.0.0: [milestone](https://github.com/aiidateam/aiida-core/milestone/18)
+* v2.0: [milestone](https://github.com/aiidateam/aiida-core/milestone/18)
     * Released on April 27
+* v2.1: [milestone](https://github.com/aiidateam/aiida-core/milestone/46)
 
 ## Development roadmap
 This is a short overview of directions under discussion for future AiiDA development. 
@@ -41,40 +42,11 @@ There are multiple routes to explore -- simpler installation on login nodes of H
 
 For more details, see https://github.com/aiidateam/aiida-core/issues/3929
 
-#### Efficient file repository for large numbers of files
 
-AiiDA uses the computer's file system to store files that are too large to be stored in the database.
-While a simple solution, this can create issues when the number of files grows large (reaching the limit of inodes of the file system). 
-It also currently does not provide a way to compress files in order to save space.
+#### Support for simple shell-based simulation codes
 
-See the enhancement proposal https://github.com/aiidateam/AEP/pull/11
-This was released with v2.0
+See https://github.com/sphuber/aiida-shell
 
-Contacts: [@giovannipizzi](https://github.com/giovannipizzi)
-
-#### Support object store API for static file repositories
-
-When serving static AiiDA provenance graphs (such as on [materialscloud.org](materialscloud.org/explore)), it can be convenient to have a web API for accessing files from AiiDA file repositories, so that multiple servers can access the same repository.
-The natural solution would seem to be to support specifying an object store as the location of the AiiDA file repository.
-
-One open question is whether explicit support in AiiDA is needed, given that there are adapters like the [swift virtual file system](https://github.com/ovh/svfs) that allow mounting an object store container on disk.
-
-Note: The basic API for this is included in 2.0 and the interface to the disk-objectstore.
-Further tests with network-based object stores are performed by [@espenfl](https://github.com/espenfl)
-
-Contacts: [@giovannipizzi](https://github.com/giovannipizzi), [@espenfl](https://github.com/espenfl)
-
-#### Automatic integration tests for plugins registered on AiiDA registry
-
-The AiiDA registry could run specific tests of AiiDA plugins to check whether they work with certain python / AiiDA versions, providing a basic level of quality control.
-
-Early implementation: https://github.com/aiidateam/aiida-plugin-ci
-
-[Presentation on the topic](https://docs.google.com/presentation/d/1VuiS8I6tB-Qq759hMFIp8S3uOU1ZbF-JZI3OTui92Z0/edit?usp=sharing)
-
-An important open question is whether it would be better to start with a "soft touch" approach, asking plugin developers to simply `pytest.mark` some of their tests to be run by the AiiDA registry, or whether a custom framework is necessary to inspect tests more deeply (e.g. to ensure that a full integration test of a simulation code plugin works with a specific version of the code).
-
-Contact: [@giovannipizzi](https://github.com/giovannipizzi), [@ltalirz](https://github.com/ltalirz)
 
 #### Support for python-based simulation codes
 
@@ -207,5 +179,7 @@ While AiiDA has a web interface to *query* the AiiDA graph (the AiiDA REST API),
 In order to integrate AiiDA into existing workflow management platforms, a web interface for workflow management (mimicking e.g. what can currently be achieved via the `verdi` command line interface) is necessary.
 
 Prototype implementation: https://github.com/aiidateam/aiida-restapi
+
+Comment [GP]: should we first focus on a generic REST API interface for workflows, or rather on a specific (but generalisable) one, e.g. for the [common workflows](https://github.com/aiidateam/aiida-common-workflows)?
 
 Contacts: [@ltalirz](https://github.com/ltalirz), [@chrisjsewell](https://github.com/chrisjsewell)
