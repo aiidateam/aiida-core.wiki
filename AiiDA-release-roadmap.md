@@ -150,9 +150,9 @@ It would be useful to create an online registry of computer and code setups for 
 An open question is how to best deal with customizations needed on an individual user level (e.g. which queues to use, etc.).
 Do we need an additional templating language in the `yaml` files (like jinja2) or can we get away without it? 
 
-First draft: https://github.com/ltalirz/aiida-code-registry
+Repository: https://github.com/aiidateam/aiida-code-registry
 
-Contact: [@ltalirz](https://github.com/ltalirz)
+Contact: [@ltalirz](https://github.com/ltalirz) [@unkcpz](https://github.com/unkcpz)
 
 #### Domain-agnostic AiiDA core
 
