@@ -195,3 +195,12 @@ The caching policy needs to be redesigned a bit to overcome these issues and bal
 See https://github.com/aiidateam/aiida-core/issues/3735 and https://github.com/aiidateam/aiida-core/issues/5178 for more details.
 
 Contacts: [@jusong](https://github.com/unkcpz)
+
+#### CI testing framework for workflow plugins
+
+For plugins that consist of many new workflows and work chains, it is hard to create unit tests during development but have to create profiles and actually run the workflows. 
+The GitHub CI test has to be configured to run the daemon in the background and run the workflow as a whole to check the outputs. 
+There are efforts to tackle this with caching and pre-installed/config code, e.g [aiida-testing](https://github.com/aiidateam/aiida-testing). But it is not easy to use and still test workflow in a whole test case.  
+The idea is to have a test framework based on `pytest` that can easily create mock tests for specific steps of a workflow.
+
+Contacts: [@jusong](https://github.com/unkcpz)
