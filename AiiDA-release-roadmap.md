@@ -64,9 +64,9 @@ Related projects: [pyOS](https://github.com/muhrin/pyos), [mincePy](https://gith
 See the [Google Summer of Code project](https://github.com/aiidateam/aiida-core/wiki/GSoC-2020-Projects#project-2---built-in-support-for-codes-encapsulated-in-containers-docker-shifter-singularity-)
 
 Note: Basic support for containerized codes is scheduled to be released with AiiDA 2.1.
-This is being dealt with in #5507
+This is being dealt with in [#5507](https://github.com/aiidateam/aiida-core/pull/5507)
 
-Contacts: [@giovannipizzi](https://github.com/giovannipizzi), Contact: [@unkcpz](https://github.com/unkcpz)
+Contacts: [@giovannipizzi](https://github.com/giovannipizzi), Contact: [@jusong](https://github.com/unkcpz)
 
 #### Performance optmizations at the ORM level
 
@@ -152,7 +152,7 @@ Do we need an additional templating language in the `yaml` files (like jinja2) o
 
 Repository: https://github.com/aiidateam/aiida-code-registry
 
-Contact: [@ltalirz](https://github.com/ltalirz) [@unkcpz](https://github.com/unkcpz)
+Contact: [@ltalirz](https://github.com/ltalirz) [@jusong](https://github.com/unkcpz)
 
 #### Domain-agnostic AiiDA core
 
@@ -183,3 +183,13 @@ Prototype implementation: https://github.com/aiidateam/aiida-restapi
 Comment [GP]: should we first focus on a generic REST API interface for workflows, or rather on a specific (but generalisable) one, e.g. for the [common workflows](https://github.com/aiidateam/aiida-common-workflows)?
 
 Contacts: [@ltalirz](https://github.com/ltalirz), [@chrisjsewell](https://github.com/chrisjsewell)
+
+#### Clever caching policy
+
+Calculations which pass (part of) their outputs on as a RemoteData input are broken once their scratch directory is cleaned. 
+It becomes problematic however when caching is introduced: When trying to re-run the calculation (to regenerate the remote folder), caching will happily use the existing calculation (without a remote folder). 
+As a result, subsequent calculations which use the remote folder will fail.
+Moreover, the cached Calculation node point to the same remote folder which is a 'shallow copy' of the original calculation node that causes the issue when cleaning the remote workdir of cached node, the original node is unable to used for parent calculation to pass their outputs on as a `RemoteData`.
+The caching policy needs to be redesigned a bit to overcome these issues and balance with not increasing the connection burden and remote disk storage too much.
+
+Contacts: [@jusong](https://github.com/unkcpz)
