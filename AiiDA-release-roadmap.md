@@ -184,6 +184,8 @@ Comment [GP]: should we first focus on a generic REST API interface for workflow
 
 Contacts: [@ltalirz](https://github.com/ltalirz), [@chrisjsewell](https://github.com/chrisjsewell)
 
+Interest: [@csadorf](https://github.com/csadorf)
+
 #### Clever caching policy
 
 Calculations which pass (part of) their outputs on as a RemoteData input are broken once their scratch directory is cleaned. 
