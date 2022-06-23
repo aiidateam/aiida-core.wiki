@@ -50,7 +50,7 @@ See https://github.com/sphuber/aiida-shell
 
 #### Support for python-based simulation codes
 
-AiiDA has two classes of processes: the locally running process functions, and the 
+AiiDA has two classes of processes: the locally running process functions, and the remotely executed `CalcJob`s.
 AiiDA will treat simulation codes written in python just as any other executable with input files and output files.
 While you can use python packages inside work functions and calculation functions that run locally on your computer, for codes running on remote machines AiiDA supports only file-based interaction.
 
