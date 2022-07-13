@@ -204,3 +204,28 @@ Verify that the release build was successfully uploaded by installing it in a fr
 
     mkvirtualenv aiida_test_release
     pip install aiida-core
+
+
+## Making a patch release
+
+If a fix needs to be available urgently, it makes sense to create a patch release containing just the critical change by `cherry-pick`, and keeping the rest of the changes for the next minor/major release. Assuming the current release is `v2.0.1`, the following steps need to be followed in order to make a patch release:
+
+1) Make a new branch from the last release:  
+`git checkout v2.0.1 -b release/2.0.2`
+2) Cherry-pick the critical commit(s) to this branch:  
+`git cherry-pick <commit-hash>`
+3) Amend the commit message to include the original commit hash:  
+`git commit --amend`  
+and append `"Cherry-pick: <original-commit-hash>"` to the end
+4) Update the version number in `aiida/__init__.py`
+5) Update `CHANGELOG.md`
+6) ``git commit -m "Release `v2.0.2`"``
+7) Push the branch to GitHub, wait for tests to succeed, and ask other maintainers to review the branch
+8) Make a release and tag on GitHub based on this branch. PyPi is updated automatically.
+9) Continue locally by merging `release/2.0.2` to `main`, and solve the version number conflict by using the new version (`2.0.2`)
+10) In main branch, update version number in `aiida/__init__.py` to `2.0.2.post0` and commit by  
+``git commit -m "Post release: add the `.post0` qualifier to version attribute"``  
+and push to GitHub.
+11) The `release/2.0.2` branch can be deleted both locally and on GitHub.
+
+Note: Unfortunately there is no good way for other maintainers to review and comment on this process e.g. via a PR.
