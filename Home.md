@@ -2,7 +2,7 @@ This wiki collects practical tips and guidelines on how to *contribute* to ``aii
 For documentation of AiiDA internals and writing AiiDA **plugins**, see the [[AiiDA documentation|https://aiida-core.readthedocs.io/en/stable/]].
 
 ## User wiki
-* [[RabbitMQ version to use]] with AiiDA (<=3.7)
+* [[RabbitMQ version to use]] with AiiDA (<=3.8.14)
 
 ## Contributor wiki - please read before making a pull request!
 * [[Setting up your development environment|Development environment]]
