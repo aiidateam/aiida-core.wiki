@@ -113,11 +113,10 @@ It is **crucial** that the branch is **not rebased nor squashed**.
 
 ### 7. Creating the tag and release
 
-Make sure you have the release commit checked out and then create the tag:
+Determine the hash of the release commit and create a tag for it:
 
-    git tag -a v0.8.2
+    git tag -a v0.8.2 <HASH> -m 'Release `v0.8.2`'
 
-and use as the tag message "Release `v0.8.2`".
 Push the tag to the remote:
 
     git push --tags
