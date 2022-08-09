@@ -101,6 +101,10 @@ For example, if you have `v2.1.0` and `v2.0.256`, one should keep `v2.1.0` even 
 Make sure to add the `.post0` suffix to the version number in the merge commit.
 See [this comment section](#post-release-suffix) for details on why this is necessary.
 
+The version should look like the following
+
+    __version__ = 'v2.1.0.post0'
+
 ### 6. Create and merge pull request
 
 Once the release branch is ready, create a pull request on Github to merge the release branch into main.
