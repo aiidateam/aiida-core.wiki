@@ -18,14 +18,14 @@ The main branch is called `main` and all development happens directly on that br
 
 Creating a new release consists of the following steps:
 
-1. [Deciding the type of release](#deciding-the-type-of-release)
-1. [Creating the release branch](#creating-the-release-branch)
-1. [Cherry-picking commits](#cherry-picking-commits)
-1. [Adding the release commit](#adding-the-release-commit)
-1. [Merging the release branch](#merging-the-release-branch)
-1. [Creating the tag and release](#creating-the-tag-and-release)
-1. [Adding post release identifier](#adding-post-release-identifier)
-1. [Communication and dependent packages](#communication-and-dependent-packages)
+1. [Deciding the type of release](#1-deciding-the-type-of-release)
+1. [Creating the release branch](#2-creating-the-release-branch)
+1. [Cherry-picking commits](#3-cherry-picking-commits)
+1. [Adding the release commit](#4-adding-the-release-commit)
+1. [Merging the release branch](#5-merging-the-release-branch)
+1. [Creating the tag and release](#6-creating-the-tag-and-release)
+1. [Adding post release identifier](#7-adding-post-release-identifier)
+1. [Communication and dependent packages](#8-communication-and-dependent-packages)
 
 ### Deciding the type of release
 We use [semantic versioning](https://semver.org/), i.e. version labels have the form `v<major>.<minor>.<patch>`
