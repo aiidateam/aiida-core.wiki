@@ -22,9 +22,9 @@ Creating a new release consists of the following steps:
 1. [Creating the release branch](#2-creating-the-release-branch)
 1. [Cherry-picking commits](#3-cherry-picking-commits)
 1. [Adding the release commit](#4-adding-the-release-commit)
-1. [Merging the release branch](#5-merging-the-release-branch)
-1. [Creating the tag and release](#6-creating-the-tag-and-release)
-1. [Adding post release identifier](#7-adding-post-release-identifier)
+1. [Merging main into release branch](#5-merging-main-into-release-branch)
+1. [Create and merge pull request](#7-create-and-merge-pull-request)
+1. [Creating the tag and release](#7-creating-the-tag-and-release)
 1. [Communication and dependent packages](#8-communication-and-dependent-packages)
 
 ### 1. Deciding the type of release
@@ -88,16 +88,35 @@ This should contain the following changes:
 When the changes are complete, commit the changes using the title `Release v0.8.2`.
 Then push the release branch to the `origin` remote
 
-### 5. Merging the release branch
+### 5. Merging `main` into release branch
 
-The release branch should now be merged back into the `main` branch through creating a pull request of the release branch onto `main`.
-Once the changes are approved, which should just be the changes of the release commit, the pull request should be **merged with a merge commit**.
-It is crucial that this merge is **not** performed with a rebase.
+The `main` branch should now be merged into the release branch, to make sure it is up to date and there are no merge conflicts.
+To do so, checkout the release branch and run:
 
-In case of cherry-picked commits, there should be a merge conflict at least in `aiida/__init__.py` because the `__version__` attribute was changed in both branches.
-Make sure to keep the version number that was on `main`.
+    git merge main
 
-### 6. Creating the tag and release
+Resolve any merge conflicts, which should at least include the change of the version number, stored in the `__version__` attribute of `aiida/__init__.py`.
+You should keep the most recent version number, which is not the one that corresponds to the most recent release in time, but the highest version number.
+For example, if you have `v2.1.0` and `v2.0.256`, one should keep `v2.1.0` even if `v2.0.256` has a later release date.
+
+Make sure to add the `.post0` suffix to the version number in the merge commit.
+This will warn users that are (accidentally) running of the `develop` branch in order to prevent they perform production runs with a non-released version:
+```
+Warning: You are currently using a post release development version of AiiDA: 2.0.0.post0
+Warning: Be aware that this is not recommended for production and is not officially supported.
+Warning: Databases used with this version may not be compatible with future releases of AiiDA
+Warning: as you might not be able to automatically migrate your data.
+```
+This works because every time [`Manager.load_profile`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L96) is called, it calls [`Manager.check_version`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L448) which checks the version attribute of the current installation, and if it is a post-release (i.e. the version attribute has the post release qualifier), the warning is displayed.
+The choice for using the post-release identifier is a bit arbitrary, but we chose it because it is [PEP440](https://peps.python.org/pep-0440/) compliant which allow us to reliably use the version parsing functionality of the [`packaging` library](https://packaging.pypa.io).
+
+### 6. Create and merge pull request
+
+Once the release branch is ready, create a pull request on Github to merge the release branch into main.
+Once the PR has been reviewed and approved, it should be merge using a **merge commit**.
+It is **crucial** that the branch is **not rebased nor squashed**.
+
+### 7. Creating the tag and release
 
 Prepare a new release through the [Github interface](https://github.com/aiidateam/aiida-core/releases/new).
 For "Choose a tag" type the new version number (a tag should not exist yet) and as the target branch, select the release branch.
@@ -108,20 +127,6 @@ The release title should be set to `AiiDA v0.8.2` and the body can be set to:
 Once you save the release, a tag should be created.
 The creation of the tag should automatically trigger the `release.yml` workflow.
 This will run the tests and, if successful, will deploy the code to PyPI.
-
-### 7. Adding post release identifier
-
-After a release has been made, the first commit that should be made to `main` is to add the `.post0` qualifier to the version attribute in the `aiida/__init__.py`.
-An example can be seen in [this commit](https://github.com/aiidateam/aiida-core/commit/8fa2d4e1744715a27d0b34285094861b62196ad8).
-This will warn users that are (accidentally) running of the `develop` branch in order to prevent they perform production runs with a non-released version:
-```
-Warning: You are currently using a post release development version of AiiDA: 2.0.0.post0
-Warning: Be aware that this is not recommended for production and is not officially supported.
-Warning: Databases used with this version may not be compatible with future releases of AiiDA
-Warning: as you might not be able to automatically migrate your data.
-```
-This works because every time [`Manager.load_profile`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L96) is called, it calls [`Manager.check_version`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L448) which checks the version attribute of the current installation, and if it is a post-release (i.e. the version attribute has the post release qualifier), the warning is displayed.
-The choice for using the post-release identifier is a bit arbitrary, but we chose it because it is [PEP440](https://peps.python.org/pep-0440/) compliant which allow us to reliably use the version parsing functionality of the [`packaging` library](https://packaging.pypa.io).
 
 ### 8. Communication and dependent packages
 
