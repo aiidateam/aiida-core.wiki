@@ -27,14 +27,14 @@ Creating a new release consists of the following steps:
 1. [Adding post release identifier](#7-adding-post-release-identifier)
 1. [Communication and dependent packages](#8-communication-and-dependent-packages)
 
-### Deciding the type of release
+### 1. Deciding the type of release
 We use [semantic versioning](https://semver.org/), i.e. version labels have the form `v<major>.<minor>.<patch>`
 
 * Major release: `v0.8.1` to `v1.0.0`, bug fixes and new features that break backwards compatibility
 * Minor release: `v0.8.1` to `v0.9.0`, bug fixes and new features that maintain backwards compatibility
 * Patch release: `v0.8.1` to `v0.8.2`, only bug fixes
 
-### Creating the release branch
+### 2. Creating the release branch
 The exact release procedure depends on what type of release needs to be created and the current state of `main`.
 
 * Major release: in this case, the current state of `main` likely represents the state of the code to be released.
@@ -62,7 +62,7 @@ The exact release procedure depends on what type of release needs to be created 
 
   Now the commits that should be released should be [cherry-picked](#cherry-picking-commits) from `main` onto the release branch.
 
-### Cherry-picking commits
+### 3. Cherry-picking commits
 
 If the release cannot be made directly off of `main` because it contains commits that should not be released, the commits that are to be released should be cherry-picked onto the release branch.
 This is done using the `git cherry-pick` command.
@@ -73,7 +73,7 @@ Find the hashes of all commits that are to be released and apply the following p
 
 Once done, you can check with `git log` that all relevant commits have now been added to the release branch.
 
-### Adding the release commit
+### 4. Adding the release commit
 
 The final commit on the release branch should be the release commit.
 This should contain the following changes:
@@ -88,7 +88,7 @@ This should contain the following changes:
 When the changes are complete, commit the changes using the title `Release v0.8.2`.
 Then push the release branch to the `origin` remote
 
-### Merging the release branch
+### 5. Merging the release branch
 
 The release branch should now be merged back into the `main` branch through creating a pull request of the release branch onto `main`.
 Once the changes are approved, which should just be the changes of the release commit, the pull request should be **merged with a merge commit**.
@@ -97,7 +97,7 @@ It is crucial that this merge is **not** performed with a rebase.
 In case of cherry-picked commits, there should be a merge conflict at least in `aiida/__init__.py` because the `__version__` attribute was changed in both branches.
 Make sure to keep the version number that was on `main`.
 
-### Creating the tag and release
+### 6. Creating the tag and release
 
 Prepare a new release through the [Github interface](https://github.com/aiidateam/aiida-core/releases/new).
 For "Choose a tag" type the new version number (a tag should not exist yet) and as the target branch, select the release branch.
@@ -109,7 +109,7 @@ Once you save the release, a tag should be created.
 The creation of the tag should automatically trigger the `release.yml` workflow.
 This will run the tests and, if successful, will deploy the code to PyPI.
 
-### Adding post release identifier
+### 7. Adding post release identifier
 
 After a release has been made, the first commit that should be made to `main` is to add the `.post0` qualifier to the version attribute in the `aiida/__init__.py`.
 An example can be seen in [this commit](https://github.com/aiidateam/aiida-core/commit/8fa2d4e1744715a27d0b34285094861b62196ad8).
@@ -123,7 +123,7 @@ Warning: as you might not be able to automatically migrate your data.
 This works because every time [`Manager.load_profile`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L96) is called, it calls [`Manager.check_version`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L448) which checks the version attribute of the current installation, and if it is a post-release (i.e. the version attribute has the post release qualifier), the warning is displayed.
 The choice for using the post-release identifier is a bit arbitrary, but we chose it because it is [PEP440](https://peps.python.org/pep-0440/) compliant which allow us to reliably use the version parsing functionality of the [`packaging` library](https://packaging.pypa.io).
 
-### Communication and dependent packages
+### 8. Communication and dependent packages
 
 1. Announcements 
    * AiiDA website
