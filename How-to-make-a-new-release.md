@@ -108,20 +108,28 @@ The version should look like the following
 ### 6. Create and merge pull request
 
 Once the release branch is ready, create a pull request on Github to merge the release branch into main.
-Once the PR has been reviewed and approved, it should be merge using a **merge commit**.
+Once the PR has been reviewed and approved, it should be merged using a **merge commit**.
 It is **crucial** that the branch is **not rebased nor squashed**.
 
 ### 7. Creating the tag and release
 
-Prepare a new release through the [Github interface](https://github.com/aiidateam/aiida-core/releases/new).
-For "Choose a tag" type the new version number (a tag should not exist yet) and as the target branch, select the release branch.
+Make sure you have the release commit checked out and then create the tag:
+
+    git tag -a v0.8.2
+
+and use as the tag message "Release `v0.8.2`".
+Push the tag to the remote:
+
+    git push --tags
+
+The creation of the tag should automatically trigger the `release.yml` workflow.
+This will run the tests and, if successful, will deploy the code to PyPI.
+
+If the tag corresponds to the most recent version, we also want to make a "release" through the [Github interface](https://github.com/aiidateam/aiida-core/releases/new).
+For "Choose a tag" type the new version number.
 The release title should be set to `AiiDA v0.8.2` and the body can be set to:
 
     See [CHANGELOG.md](https://github.com/aiidateam/aiida-core/blob/v0.8.2/CHANGELOG.md) 
-
-Once you save the release, a tag should be created.
-The creation of the tag should automatically trigger the `release.yml` workflow.
-This will run the tests and, if successful, will deploy the code to PyPI.
 
 ### 8. Communication and dependent packages
 
