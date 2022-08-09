@@ -113,7 +113,7 @@ It is **crucial** that the branch is **not rebased nor squashed**.
 
 ### 7. Creating the tag and release
 
-Determine the hash of the release commit and create a tag for it:
+Determine the hash of the release commit (the one created in step [4. Adding the merge commit](#4-adding-the-merge-commit), not the merge commit) and create a tag for it:
 
     git tag -a v0.8.2 <HASH> -m 'Release `v0.8.2`'
 
