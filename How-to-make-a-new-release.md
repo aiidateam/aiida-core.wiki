@@ -98,17 +98,8 @@ To do so, checkout the release branch and run:
 Resolve any merge conflicts, which should at least include the change of the version number, stored in the `__version__` attribute of `aiida/__init__.py`.
 You should keep the most recent version number, which is not the one that corresponds to the most recent release in time, but the highest version number.
 For example, if you have `v2.1.0` and `v2.0.256`, one should keep `v2.1.0` even if `v2.0.256` has a later release date.
-
 Make sure to add the `.post0` suffix to the version number in the merge commit.
-This will warn users that are (accidentally) running of the `develop` branch in order to prevent they perform production runs with a non-released version:
-```
-Warning: You are currently using a post release development version of AiiDA: 2.0.0.post0
-Warning: Be aware that this is not recommended for production and is not officially supported.
-Warning: Databases used with this version may not be compatible with future releases of AiiDA
-Warning: as you might not be able to automatically migrate your data.
-```
-This works because every time [`Manager.load_profile`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L96) is called, it calls [`Manager.check_version`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L448) which checks the version attribute of the current installation, and if it is a post-release (i.e. the version attribute has the post release qualifier), the warning is displayed.
-The choice for using the post-release identifier is a bit arbitrary, but we chose it because it is [PEP440](https://peps.python.org/pep-0440/) compliant which allow us to reliably use the version parsing functionality of the [`packaging` library](https://packaging.pypa.io).
+See [this comment section](#post-release-suffix) for details on why this is necessary.
 
 ### 6. Create and merge pull request
 
@@ -137,3 +128,18 @@ This will run the tests and, if successful, will deploy the code to PyPI.
    * Twitter
 1. Dependent packages
     * [`aiida-core-feedstock`](https://github.com/conda-forge/aiida-core-feedstock): a PR should automatically be created.
+
+
+## Comments
+
+### Post release suffix
+We have adopted the policy to always use the `.post0` suffix for the `__version__` attribute in `aiida/__init__.py` on the `main` branch.
+This will warn users that are (accidentally) running of the `main` branch in order to prevent they perform production runs with a non-released version:
+```
+Warning: You are currently using a post release development version of AiiDA: 2.0.0.post0
+Warning: Be aware that this is not recommended for production and is not officially supported.
+Warning: Databases used with this version may not be compatible with future releases of AiiDA
+Warning: as you might not be able to automatically migrate your data.
+```
+This works because every time [`Manager.load_profile`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L96) is called, it calls [`Manager.check_version`](https://github.com/aiidateam/aiida-core/blob/8fa2d4e1744715a27d0b34285094861b62196ad8/aiida/manage/manager.py#L448) which checks the version attribute of the current installation, and if it is a post-release (i.e. the version attribute has the post release qualifier), the warning is displayed.
+The choice for using the post-release identifier is a bit arbitrary, but we chose it because it is [PEP440](https://peps.python.org/pep-0440/) compliant which allow us to reliably use the version parsing functionality of the [`packaging` library](https://packaging.pypa.io).
