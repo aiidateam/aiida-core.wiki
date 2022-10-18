@@ -19,19 +19,19 @@ Types of tests
 
 #. System tests (``.github/system_tests`` folder): A handful of tests that require infrastructure that is difficult to set up and manage locally as part of a test run (e.g. an AiiDA daemon, a remote computer)  or would otherwise interfere with the standard test infrastructure. Run on GitHub actions at every commit on pull requests to aiida-core.
 
-#. Stress tests (``.molecule`` folder): Medium- to long-running tests that stress the AiiDA engine. Run on our local Jenkins runner at every commit to pull requests to aiida-core.
+#. Stress tests (``.molecule`` folder): Medium- to long-running tests that stress the AiiDA engine. They are not part of the automated CI pipeline.
 
 
 
 Setting up your local test environment
 ++++++++++++++++++++++++++++++++++++++
 
-#. Install extra dependencies: ``pip install -e .[testing]``
-#. (optional) Set up a test profile (starting with ``test_``)  for faster testing:
+#. Install extra dependencies: ``pip install -e .[tests]``
+#. (optional) Set up a test profile for faster testing :
 
-   * with quicksetup: ``verdi quicksetup --profile test_profile_1``
-   * with setup: ``verdi setup --profile test_profile_1``
-   * Note: The **profile name**, the **database name**, and the **repository folder** need to start with ``test_`` . This is to avoid accidental data loss (tests modify the database).
+   * with quicksetup: ``verdi quicksetup --profile test_profile --test-profile``
+   * with setup: ``verdi setup --profile test_profile_1 --test-profile``
+   * Note: The **database name**, and the **repository folder** need to start with ``test_`` . This is to avoid accidental data loss (tests modify the database).
 
 You can also use `tox <https://tox.readthedocs.io>`_, which automates the creation of local virtual environments within which to run the tests.
 The configuration is provided in `pyproject.toml`.
@@ -42,11 +42,12 @@ Running the local test suite
 * Run all tests: ``pytest`` or ``tox``
 
   * By default this will use `pgtest` to set up a temporary postgres cluster that is used to run the tests.
-  * If you have a test profile set up (see above), you can run the tests directly there by setting:
+  * If you have a test profile set up (see above), you can run the tests directly there by running:
     ```
-    export AIIDA_TEST_PROFILE=test_profile_1
-    export AIIDA_TEST_BACKEND=django
+    AIIDA_TEST_PROFILE=test_profile_1 pytest
     ```
+  * Alternatively, you can export the variable `export AIIDA_TEST_PROFILE=test_profile_1`. Then you don't have to specify it each time you run the tests.
+
 * Run subset of tests: ``pytest tests/path/to/test``
 
 Transport tests
