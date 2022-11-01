@@ -14,8 +14,8 @@ These are instructions for Ubuntu
 - Become the root user (`sudo su root`)
 - Create `/etc/rabbitmq/rabbitmq.conf` with content (see [docs](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout))
 ```
-# 100 hours in milliseconds (increase if you expect your workflows to run longer)
-consumer_timeout = 3600000
+# 1000 hours in milliseconds (increase if you expect your workflows to run longer)
+consumer_timeout = 3600000000
 ```
 - Restart rabbitmq via `service rabbitmq-server restart` 
 - Run `rabbitmq-diagnostics status` and check that your new configuration file is listed under the "Config files" section
