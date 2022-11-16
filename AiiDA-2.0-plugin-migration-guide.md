@@ -34,7 +34,7 @@ If you are using an editable install and are reinstalling in the same repository
 
 Failing to do so, may cause problems with entry points as the old ones will still be registered. When there are duplicates, one will be chosen at random and so sometimes you can end up with the wrong entry point.
 
-## Deprecation warnigns
+## Deprecation warnings
 AiiDA v2.0 comes with quite a few changes, but the bulk of them are backwards compatible.
 When a changed or removed resource is used, a deprecation warning is emitted which includes the future version in which the deprecated resource will be removed.
 These are hidden by default, but they can be activated using the `AIIDA_WARN_v3` environmental variable:
