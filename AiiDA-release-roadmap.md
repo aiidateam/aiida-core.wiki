@@ -16,8 +16,6 @@ Suggested features & future plans:
 
  * [GitHub issues](https://github.com/aiidateam/aiida-core/issues): Open issues with [`type/feature request`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22type%2Ffeature+request%22) or [`type/enhancement`](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3Atype%2Fenhancement) 
 
- * Development roadmap (below)
-
 Please note: All of these resources are working drafts and subject to change.
 
 ## Upcoming releases
