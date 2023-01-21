@@ -32,6 +32,8 @@ We expect you to be familiar with object-oriented programming in python. You nee
 
 ## Project 2 - Ranking system for AiiDA plugin registry
 
+**level** *intermediate*
+
 ### Expected outcomes
 
 We expect a new AiiDA plugin registry where the information of plugins is not pulled from each plugin but pushed from every plugin by GitHub actions in every plugin.
@@ -40,7 +42,18 @@ The order shown on the page is not in the alphabet but in the usefulness of the 
 ### Skills
 
 We expect you to be familiar with programming in python and know how GitHub action works. 
-Some familiarity with `flask` will be beneficial.
+Some familiarity with web development will be beneficial.
+
+## Project 3 - Easy Computer/Code setup with AiiDA code registry
+
+**level** *intermediate*
+
+### Expected outcomes
+
+### Skills
+
+We expect you to be familiar with python programming and have experience with the Jinja templating engine.
+Some familiarity with web development will be beneficial.
 
 ## Project N - Your Idea Here
 
