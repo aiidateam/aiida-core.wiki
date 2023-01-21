@@ -18,7 +18,7 @@ A background in materials science is not needed, but a basic interest in materia
 
 ## Project 1 - Training model to generate querybuilder from natural language 
 
-**Level:** *advance*
+**Level:** *advanced*
 
 ### Expected outcomes
 
@@ -29,6 +29,18 @@ It should be a python tool that can be an option to install and integrate with A
 ### Skills
 
 We expect you to be familiar with object-oriented programming in python. You need to have experience in natural language processing and know how to train a model from scratch.
+
+## Project 2 - Ranking system for AiiDA plugin registry
+
+### Expected outcomes
+
+We expect a new AiiDA plugin registry where the information of plugins is not pulled from each plugin but pushed from every plugin by GitHub actions in every plugin.
+The order shown on the page is not in the alphabet but in the usefulness of the plugin which can be how many stars or ranking by the number of other tools use it.
+
+### Skills
+
+We expect you to be familiar with programming in python and know how GitHub action works. 
+Some familiarity with `flask` will be beneficial.
 
 ## Project N - Your Idea Here
 
