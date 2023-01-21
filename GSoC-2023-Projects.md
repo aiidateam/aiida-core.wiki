@@ -22,9 +22,13 @@ A background in materials science is not needed, but a basic interest in materia
 
 ### Expected outcomes
 
+At the end of the project, we expect to have a lightweight tool that can run locally to generate querybuilder from the sentence input from the user. 
+It should be a python tool that can be an option to install and integrate with AiiDA, which can be called by `verdi` command to generate querybuilder.
+
+
 ### Skills
 
-- Knowing how
+We expect you to be familiar with object-oriented programming in python. You need to have experience in natural language processing and know how to train a model from scratch.
 
 ## Project N - Your Idea Here
 
