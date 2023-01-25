@@ -66,10 +66,16 @@ Some familiarity with web development such as HTML development will be helpful.
 
 ## Project 4 - Explore the AiiDA node graph in the browser
 
-**level** *intermediate*
+**level** *advanced*
+
+AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. This project plan to provide a more intuitive tool for browsing AiiDA graphs using the interactive browser. We can use an open-source library for node graph (e.g. [Rete](https://rete.js.org/#/docs)) or build it from scratch. The node graph viewer will communicate with AiiDA with the REST API. 
 
 ### Expected outcomes
-AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. Tihs project plan to provide a more intuitive tool for browsing AiiDA graphs using the interactive browser.
+
+An AiiDA node graph viewer
+- allows the user to explore the AiiDA provenance dynamically, e.g. forward and backward along the provenance graph.
+- shows input and output nodes of a selected node.
+- allows preview of the node
 
 ### Skills
 
@@ -81,5 +87,6 @@ The mentors for GSOC 2023 are
 
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
  - Xing Wang [@superstar54](https://github.com/superstar54)
+ - Marnik Bercx [@mbercx](https://github.com/mbercx)
 
 Please use the [GSOC 2023 discussion thread]() to say hi and ask any questions you may have.
