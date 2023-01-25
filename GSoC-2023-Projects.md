@@ -16,35 +16,7 @@ To be considered as a GSoC student, we ask you to make a small pull request to `
 
 A background in materials science is not needed, but a basic interest in materials science topics will make things easier for you.
 
-## Project 1 - Training model to generate querybuilder from natural language 
-
-**Level:** *advanced*
-
-### Expected outcomes
-
-At the end of the project, we expect to have a lightweight tool that can run locally to generate querybuilder from the sentence input from the user. 
-It should be a python tool that can be an option to install and integrate with AiiDA, which can be called by `verdi` command to generate querybuilder.
-
-
-### Skills
-
-We expect you to be familiar with object-oriented programming in python. You need to have experience in natural language processing and know how to train a model from scratch.
-
-## Project 2 - Ranking system for AiiDA plugin registry
-
-**level** *intermediate*
-
-### Expected outcomes
-
-We expect a new AiiDA plugin registry where the information of plugins is not pulled from each plugin but pushed from every plugin by GitHub actions in every plugin.
-The order shown on the page is not in the alphabet but in the usefulness of the plugin which can be how many stars or ranking by the number of other tools use it.
-
-### Skills
-
-We expect you to be familiar with programming in python and know how GitHub action works. 
-Some familiarity with web development such as HTML development will be helpful.
-
-## Project 3 - Easy Computer/Code setup with AiiDA code registry
+## Project 1 - Easy Computer/Code setup with AiiDA code registry
 
 **level** *intermediate*
 
@@ -61,6 +33,35 @@ The computer/code can be set up from a YAML file, and we provide repository [aii
 
 We expect you to be familiar with python programming and have experience with the Jinja templating engine.
 It will be benefit if student have experience on web development (REST API, HTML etc.)
+
+## Project 2 - Training model to generate querybuilder from natural language 
+
+**Level:** *advanced*
+
+### Expected outcomes
+
+At the end of the project, we expect to have a lightweight tool that can run locally to generate querybuilder from the sentence input from the user. 
+It should be a python tool that can be an option to install and integrate with AiiDA, which can be called by `verdi` command to generate querybuilder.
+
+
+### Skills
+
+We expect you to be familiar with object-oriented programming in python. You need to have experience in natural language processing and know how to train a model from scratch.
+
+## Project 3 - Ranking system for AiiDA plugin registry
+
+**level** *intermediate*
+
+### Expected outcomes
+
+We expect a new AiiDA plugin registry where the information of plugins is not pulled from each plugin but pushed from every plugin by GitHub actions in every plugin.
+The order shown on the page is not in the alphabet but in the usefulness of the plugin which can be how many stars or ranking by the number of other tools use it.
+
+### Skills
+
+We expect you to be familiar with programming in python and know how GitHub action works. 
+Some familiarity with web development such as HTML development will be helpful.
+
 ## Project N - Your Idea Here
 
 If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check
