@@ -20,37 +20,22 @@ A background in materials science is not needed, but a basic interest in materia
 
 **Level** *intermediate*
 
-For beginners and even for the experienced AiiDA user, setting up computers and codes is still a tedious mission. If using the interactive mode, although it is good that options are prompted up and the user can set every option one by one carefully, it requires going through all options even if some are not necessary and time-consuming for a similar setup that have shared options with other code/computer setup. AiiDA provides the non-interactive mode to set up the computer/code from a config YAML file, which lower the burden for users who need to set up the computer/code next time. However, the non-interactive mode requires a YAML file as the input and not clear which options are mandatory and let alone it is not clear which default value will be used without checking the command help message or even the source code. Let alone for the computer setup it is a two-stage process, user needs to set up the computer for attributes that are common information for the computer that is stored in the database using `verdi` computer setup. Then running verdi computer configuration <transport> <label> to set up information of the computer that is specific to the user or required to modify after the node stored in the database.
+For beginners and even for the experienced AiiDA user, setting up computers and codes is still a tedious mission. If using the interactive mode, although it is good that options are prompted up and the user can set every option one by one carefully, it requires going through all options even if some are not necessary and time-consuming for a similar setup that have shared options with other code/computer setup. 
 
-The computer/code can be set up from a YAML file, and we provide repository [aiida-code-registry](https://github.com/aiidateam/aiida-code-registry) to store the YAML files for public computers and codes to share with others. Need to mention that the interactive setup command can accept a URL of a remote YAML file for setup. This makes it possible to not download/clone the `aiida-code-registry` repo to use the YAML to set up computer/code.
+The computer/code can be set up from a YAML file, and we provide a repository [aiida-code-registry](https://github.com/aiidateam/aiida-code-registry) to store the YAML files for public computers and codes to share with others. Need to mention that the interactive setup command can accept a URL of a remote YAML file for setup. This makes it possible to not download/clone the `aiida-code-registry` repo to use the YAML to set up the computer/code.
 
 ### Expected outcomes
 
 - Set up the computer/code from the template config file.
-- A new `aiida-code-registry` repository and corresponding registry page for users to upload/change and fetch the computer/code config files.
+- Redesign the folder structure of `aiida-code-registry` repository and corresponding registry page for users to upload/change and fetch the computer/code config files.
 
 ### Skills
 
 We expect you to be familiar with python programming and have experience with the Jinja templating engine.
-It will be benefit if student have experience on web development (REST API, HTML etc.)
-
-## Project 2 - Training model to generate querybuilder from natural language 
-
-**Level:** *advanced*
+It will be beneficial if students have experience in web development (REST API, HTML etc.)
 
 
-
-### Expected outcomes
-
-At the end of the project, we expect to have a lightweight tool that can run locally to generate querybuilder from the sentence input from the user. 
-It should be a python tool that can be an option to install and integrate with AiiDA, which can be called by `verdi` command to generate querybuilder.
-
-
-### Skills
-
-We expect you to be familiar with object-oriented programming in python. You need to have experience in natural language processing and know how to train a model from scratch.
-
-## Project 3 - Ranking system for AiiDA plugin registry
+## Project 2 - Ranking system for AiiDA plugin registry
 
 **Level** *intermediate*
 
@@ -64,7 +49,7 @@ The order shown on the page is not in the alphabet but in the usefulness of the 
 We expect you to be familiar with programming in python and know how GitHub action works. 
 Some familiarity with web development such as HTML development will be helpful.
 
-## Project 4 - Explore the AiiDA node graph in the browser
+## Project 3 - Explore the AiiDA node graph in the browser
 
 **level** *advanced*
 
@@ -79,7 +64,7 @@ An AiiDA node graph viewer
 
 ### Skills
 
-Python, REST API, HTML, Javascript, React or Vue.
+Python, REST API, HTML, Javascript, React, or Vue.
 
 ## Mentorship
 
@@ -90,3 +75,17 @@ The mentors for GSOC 2023 are
  - Marnik Bercx [@mbercx](https://github.com/mbercx)
 
 Please use the [GSOC 2023 discussion thread]() to say hi and ask any questions you may have.
+
+<!-- ## Backup Project 2 - Training model to generate querybuilder from natural language 
+
+**Level:** *advanced*
+
+### Expected outcomes
+
+At the end of the project, we expect to have a lightweight tool that can run locally to generate querybuilder from the sentence input from the user. 
+It should be a python tool that can be an option to install and integrate with AiiDA, which can be called by `verdi` command to generate querybuilder.
+
+
+### Skills
+
+We expect you to be familiar with object-oriented programming in python. You need to have experience in natural language processing and know how to train a model from scratch. -->
