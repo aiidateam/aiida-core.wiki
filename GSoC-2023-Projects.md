@@ -18,7 +18,7 @@ A background in materials science is not needed, but a basic interest in materia
 
 ## Project 1 - Easy Computer/Code setup with AiiDA code registry
 
-**level** *intermediate*
+**Level** *intermediate*
 
 For beginners and even for the experienced AiiDA user, setting up computers and codes is still a tedious mission. If using the interactive mode, although it is good that options are prompted up and the user can set every option one by one carefully, it requires going through all options even if some are not necessary and time-consuming for a similar setup that have shared options with other code/computer setup. AiiDA provides the non-interactive mode to set up the computer/code from a config YAML file, which lower the burden for users who need to set up the computer/code next time. However, the non-interactive mode requires a YAML file as the input and not clear which options are mandatory and let alone it is not clear which default value will be used without checking the command help message or even the source code. Let alone for the computer setup it is a two-stage process, user needs to set up the computer for attributes that are common information for the computer that is stored in the database using `verdi` computer setup. Then running verdi computer configuration <transport> <label> to set up information of the computer that is specific to the user or required to modify after the node stored in the database.
 
@@ -38,6 +38,8 @@ It will be benefit if student have experience on web development (REST API, HTML
 
 **Level:** *advanced*
 
+
+
 ### Expected outcomes
 
 At the end of the project, we expect to have a lightweight tool that can run locally to generate querybuilder from the sentence input from the user. 
@@ -50,7 +52,7 @@ We expect you to be familiar with object-oriented programming in python. You nee
 
 ## Project 3 - Ranking system for AiiDA plugin registry
 
-**level** *intermediate*
+**Level** *intermediate*
 
 ### Expected outcomes
 
@@ -61,12 +63,6 @@ The order shown on the page is not in the alphabet but in the usefulness of the 
 
 We expect you to be familiar with programming in python and know how GitHub action works. 
 Some familiarity with web development such as HTML development will be helpful.
-
-## Project N - Your Idea Here
-
-If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check
-the [development roadmap](https://github.com/orgs/aiidateam/projects/3) for further interesting project ideas). (make roadmap well maintained and public)
-In this case, please think about the steps you would take to attack the problem and contact us in advance so that we can draw up a rough work plan.
 
 ## Mentorship
 
