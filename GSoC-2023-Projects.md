@@ -64,10 +64,22 @@ The order shown on the page is not in the alphabet but in the usefulness of the 
 We expect you to be familiar with programming in python and know how GitHub action works. 
 Some familiarity with web development such as HTML development will be helpful.
 
+## Project 4 - Explore the AiiDA node graph in the browser
+
+**level** *intermediate*
+
+### Expected outcomes
+AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. Tihs project plan to provide a more intuitive tool for browsing AiiDA graphs using the interactive browser.
+
+### Skills
+
+Python, REST API, HTML, Javascript, React or Vue.
+
 ## Mentorship
 
 The mentors for GSOC 2023 are
 
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
+ - Xing Wang [@superstar54](https://github.com/superstar54)
 
 Please use the [GSOC 2023 discussion thread]() to say hi and ask any questions you may have.
