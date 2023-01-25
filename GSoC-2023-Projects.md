@@ -1,11 +1,11 @@
 ## Getting started with <img src="https://aiida.readthedocs.io/projects/aiida-core/en/latest/_images/aiida-icon.svg" alt="AiiDA" height="20"/>
 
 [AiiDA](https://www.aiida.net) is a python framework for managing computational science workflows, with roots in computational *materials* science.
-It helps researchers manage large numbers of simulations (1k, 10k, 100k, ...) and complex workflows involving multiple executables. At the same time, it records the provenance of the entire simulation pipeline with the aim to make it fully reproducible.
+It helps researchers manage large numbers of simulations (10k, 100k, 1M, ...) and complex workflows involving multiple executables. At the same time, it records the provenance of the entire simulation pipeline with the aim to make it fully reproducible.
 
 AiiDA is used in research projects at universities, research institutes and companies (see [SciPy 2020 talk](https://www.youtube.com/watch?v=9RxkHR113O0), [publications](https://www.aiida.net/science/), and [testimonials](https://www.aiida.net/testimonials/)).
 
-To be considered as a GSoC student, we ask you to make a small pull request to aiida-core - could be a simple bug fix, improving the documentation, etc. See e.g. [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+To be considered as a GSoC student, we ask you to make a small pull request to `aiida-core` - could be a simple bug fix, improving the documentation, etc. See e.g. [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
 ## Why work on AiiDA?
 
@@ -42,23 +42,29 @@ The order shown on the page is not in the alphabet but in the usefulness of the 
 ### Skills
 
 We expect you to be familiar with programming in python and know how GitHub action works. 
-Some familiarity with web development will be beneficial.
+Some familiarity with web development such as HTML development will be helpful.
 
 ## Project 3 - Easy Computer/Code setup with AiiDA code registry
 
 **level** *intermediate*
 
+For beginners and even for the experienced AiiDA user, setting up computers and codes is still a tedious mission. If using the interactive mode, although it is good that options are prompted up and the user can set every option one by one carefully, it requires going through all options even if some are not necessary and time-consuming for a similar setup that have shared options with other code/computer setup. AiiDA provides the non-interactive mode to set up the computer/code from a config YAML file, which lower the burden for users who need to set up the computer/code next time. However, the non-interactive mode requires a YAML file as the input and not clear which options are mandatory and let alone it is not clear which default value will be used without checking the command help message or even the source code. Let alone for the computer setup it is a two-stage process, user needs to set up the computer for attributes that are common information for the computer that is stored in the database using `verdi` computer setup. Then running verdi computer configuration <transport> <label> to set up information of the computer that is specific to the user or required to modify after the node stored in the database.
+
+The computer/code can be set up from a YAML file, and we provide repository [aiida-code-registry](https://github.com/aiidateam/aiida-code-registry) to store the YAML files for public computers and codes to share with others. Need to mention that the interactive setup command can accept a URL of a remote YAML file for setup. This makes it possible to not download/clone the `aiida-code-registry` repo to use the YAML to set up computer/code.
+
 ### Expected outcomes
+
+- Set up the computer/code from the template config file.
+- A new `aiida-code-registry` repository and corresponding registry page for users to upload/change and fetch the computer/code config files.
 
 ### Skills
 
 We expect you to be familiar with python programming and have experience with the Jinja templating engine.
-Some familiarity with web development will be beneficial.
-
+It will be benefit if student have experience on web development (REST API, HTML etc.)
 ## Project N - Your Idea Here
 
 If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check
-the [development roadmap](https://github.com/aiidateam/aiida-core/wiki/AiiDA-release-roadmap#roadmap) for further interesting project ideas). (make roadmap well maintained and public)
+the [development roadmap](https://github.com/orgs/aiidateam/projects/3) for further interesting project ideas). (make roadmap well maintained and public)
 In this case, please think about the steps you would take to attack the problem and contact us in advance so that we can draw up a rough work plan.
 
 ## Mentorship
