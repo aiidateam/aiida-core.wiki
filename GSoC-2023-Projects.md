@@ -34,6 +34,10 @@ The computer/code can be set up from a YAML file, and we provide a repository [a
 We expect you to be familiar with python programming and have experience with the Jinja templating engine.
 It will be beneficial if students have experience in web development (REST API, HTML etc.)
 
+### Mendors
+
+- Jusong Yu [@unkcpz](https://github.com/unkcpz)
+- Marnik Bercx [@mbercx](https://github.com/mbercx)
 
 ## Project 2 - Ranking system for AiiDA plugin registry
 
@@ -48,6 +52,10 @@ The order shown on the page is not in the alphabet but in the usefulness of the 
 
 We expect you to be familiar with programming in python and know how GitHub action works. 
 Some familiarity with web development such as HTML development will be helpful.
+
+### Mendors
+
+TBD
 
 ## Project 3 - Explore the AiiDA node graph in the browser
 
@@ -65,6 +73,11 @@ An AiiDA node graph viewer
 ### Skills
 
 Python, REST API, HTML, Javascript, React, or Vue.
+
+### Mendors
+
+- Jusong Yu [@unkcpz](https://github.com/unkcpz)
+- Xing Wang [@superstar54](https://github.com/superstar54)
 
 ## Mentorship
 
