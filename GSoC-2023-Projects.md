@@ -47,7 +47,7 @@ It will be beneficial if students have experience in web development (REST API, 
 
 **Expected Size** *350h*
 
-The [AiiDA plugin registry] is a centralized gallery page to display the AiiDA plugins. The page currently shows the development status, `aiida-core` compatible version, and metadata of the plugin. The plugin developers need to go to the [plugin registry repo](https://github.com/aiidateam/aiida-registry) to register or update the plugin information. 
+The [AiiDA plugin registry](https://aiidateam.github.io/aiida-registry/) is a centralized gallery page to display the AiiDA plugins. The page currently shows the development status, `aiida-core` compatible version, and metadata of the plugin. The plugin developers need to go to the [plugin registry repo](https://github.com/aiidateam/aiida-registry) to register or update the plugin information. 
 
 After years, some plugins are not actively maintained anymore and some metadata are staled. The plugins on the gallery page are currently displayed in alphabet order, which is not intuitionistic for core developers and for the community to find which are the popular plugins and require more effort to maintain. 
 
