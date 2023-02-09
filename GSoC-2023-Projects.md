@@ -19,7 +19,8 @@ A background in materials science is not needed, but a basic interest in materia
 ## Project 1 - Easy Computer/Code setup with AiiDA code registry
 
 **Level** *intermediate*
-**Expected Size** 350h
+
+**Expected Size** *350h*
 
 For beginners and even for the experienced AiiDA user, setting up computers and codes is still a tedious mission. If using the interactive mode, although it is good that options are prompted up and the user can set every option one by one carefully, it requires going through all options even if some are not necessary and time-consuming for a similar setup that have shared options with other code/computer setup. 
 
@@ -43,7 +44,8 @@ It will be beneficial if students have experience in web development (REST API, 
 ## Project 2 - Ranking system for AiiDA plugin registry
 
 **Level** *intermediate*
-**Expected Size** 350h
+
+**Expected Size** *350h*
 
 The [AiiDA plugin registry] is a centralized gallery page to display the AiiDA plugins. The page currently shows the development status, `aiida-core` compatible version, and metadata of the plugin. The plugin developers need to go to the [plugin registry repo](https://github.com/aiidateam/aiida-registry) to register or update the plugin information. 
 
@@ -67,7 +69,8 @@ TBD
 ## Project 3 - Explore the AiiDA node graph in the browser
 
 **level** *advanced*
-**Expected Size** 350h
+
+**Expected Size** *350h*
 
 AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. This project plan to provide a more intuitive tool for browsing AiiDA graphs using the interactive browser. We can use an open-source library for node graph (e.g. [Rete](https://rete.js.org/#/docs)) or build it from scratch. The node graph viewer will communicate with AiiDA with the REST API. 
 
