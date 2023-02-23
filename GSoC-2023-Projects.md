@@ -98,7 +98,7 @@ The mentors for GSOC 2023 are
  - Xing Wang [@superstar54](https://github.com/superstar54)
  - Marnik Bercx [@mbercx](https://github.com/mbercx)
 
-Please use the [GSOC 2023 discussion thread]() to say hi and ask any questions you may have.
+Please use the [GSOC 2023 discussion thread](https://github.com/aiidateam/aiida-core/discussions/5902) to say hi and ask any questions you may have.
 
 <!-- ## Backup Project 2 - Training model to generate querybuilder from natural language 
 
