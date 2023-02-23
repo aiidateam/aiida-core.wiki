@@ -36,7 +36,7 @@ The computer/code can be set up from a YAML file, and we provide a repository [a
 We expect you to be familiar with python programming and have experience with the Jinja templating engine.
 It will be beneficial if students have experience in web development (REST API, HTML etc.)
 
-### Mendors
+### Mentors
 
 - Jusong Yu [@unkcpz](https://github.com/unkcpz)
 - Marnik Bercx [@mbercx](https://github.com/mbercx)
@@ -62,7 +62,7 @@ The order shown on the page is not in the alphabet but in the usefulness of the 
 We expect you to be familiar with programming in python and know how GitHub action works. 
 Some familiarity with web development such as HTML development will be helpful.
 
-### Mendors
+### Mentors
 
 TBD
 
@@ -85,7 +85,7 @@ An AiiDA node graph viewer
 
 Python, REST API, HTML, Javascript, React, or Vue.
 
-### Mendors
+### Mentors
 
 - Jusong Yu [@unkcpz](https://github.com/unkcpz)
 - Xing Wang [@superstar54](https://github.com/superstar54)
