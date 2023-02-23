@@ -52,18 +52,26 @@ The [AiiDA plugin registry](https://aiidateam.github.io/aiida-registry/) is a we
 
 The registry currently lists the development status, `aiida-core` compatible version, and information about the extensions (entry points) each plugin provides, and links out to the plugin's source code, documentation, etc.
 
-While this information is useful for finding plugins, it is currently not straightforward to understand what capabilities a plugin provides and how well maintained / popular it is (plugins are simply listed in alphabetic order).
+While this information is useful for _finding_ plugins, it is currently not straightforward to understand what capabilities a plugin provides and how well maintained / popular it is, as plugins are simply listed in alphabetic order.
+
+The long-term goal here is to transform the AiiDA plugin registry from a list of software packages into a list of _capabilities_ (a user should be able to search for "geometry relaxation" and find plugins that provide calculations/workflows for this).
+In this project, we will take first steps, by taking advantage of existing capabilities in AiiDA to extract additional information about plugin entry points and collecting indicators of development/user activity, such as most recent release, number of downloads, etc.
+
 
 ### Expected outcomes
 
-We expect a new AiiDA plugin registry [repository](https://github.com/aiidateam/aiida-registry) and [gallery page](https://aiidateam.github.io/aiida-registry/) where the information of plugins is not pulled from each plugin to generate the gallery page but pushed from every plugin by [GitHub actions](https://github.com/features/actions).
+We expect an overhaul of the [AiiDA plugin registry web page](https://aiidateam.github.io/aiida-registry/) that provides
+- additional information about calculations, workflows, data types of the plugins
+- a more useful sort order (e.g. based on most recent release / number of downloads / ...)
+- (bonus) a search box to search the entire website, including sub pages
 
-The order shown on the page is not in the alphabet but in the usefulness of the plugin which can be how many stars or ranking by the number of other tools use it.
+The current registry web page is created from a JSON document containing the plugin metadata via a home-built static HTML generator.
+We propose switching to the [React](https://reactjs.org/) javascript framework, but are open to alternative routes (to be discussed).
 
 ### Skills
 
 We expect you to be familiar with programming in python and know how GitHub action works. 
-Some familiarity with web development such as HTML development will be helpful.
+Some familiarity with web development such as HTML, Javascript and/or React will be helpful.
 
 ### Mentors
 
