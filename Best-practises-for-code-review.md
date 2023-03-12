@@ -43,7 +43,7 @@
 
 #### Tests
   * Are there tests for new functionality? \
-Are bugs covered by a test that breaks if the bug resurfaces?
+For bug fixes: is there a test that breaks if the bug resurfaces?
   * Are the tests correct and useful? \
 Do they make simple and useful assertions?
 
