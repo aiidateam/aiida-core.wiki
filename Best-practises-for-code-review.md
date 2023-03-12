@@ -44,8 +44,7 @@
 #### Tests
   * Are there tests for new functionality? \
 For bug fixes: is there a test that breaks if the bug resurfaces?
-  * Are the tests correct and useful? \
-Do they make simple and useful assertions?
+  * Are the tests correct, useful, and easy to understand?
 
 #### Naming
   * A good name is long enough to communicate what the item does, without being so long that it becomes hard to read
