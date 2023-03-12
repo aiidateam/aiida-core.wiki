@@ -47,7 +47,7 @@ For bug fixes: is there a test that breaks if the bug resurfaces?
   * Are the tests correct, useful, and easy to understand?
 
 #### Naming
-  * A good name is long enough to communicate what the item does, without being so long that it becomes hard to read
+  * Good name: long enough to communicate what the item does, without being so long that it becomes hard to read
 
 #### Comments
   * Do comments explain *why* code exists (rather than *what* it is doing)?
