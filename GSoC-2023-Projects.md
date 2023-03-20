@@ -7,6 +7,8 @@ AiiDA is used in research projects at universities, research institutes and comp
 
 To be considered as a GSoC student, we ask you to make a small pull request to `aiida-core`, or any active repositories in [aiidateam](https://github.com/aiidateam) and [aiidalab](https://github.com/aiidalab) organizations - could be a simple bug fix, improving the documentation, etc. See e.g. (for `aiida-core`) [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
+Say hi on our [discussions page](https://github.com/aiidateam/aiida-core/discussions/5902).
+
 ## Why work on AiiDA?
 
  * Help accelerate the transition to open (computational) science
