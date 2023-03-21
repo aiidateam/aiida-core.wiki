@@ -23,6 +23,11 @@ consumer_timeout = 3600000000
 
 For more details, see also [this issue comment](https://github.com/aiidateam/aiida-core/issues/5031#issuecomment-911042165).
 
+Once RabbitMQ is properly configured, the warning of the version that is not supported can be suppressed through:
+```console
+verdi config set warnings.rabbitmq_version false
+```
+
 ## Using an old RabbitMQ version
 In general, if you have a version of RabbitMQ < 3.8.15 (or you can install one on your computer in some way), then you are OK and you don't need to read further.
 
