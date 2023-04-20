@@ -133,8 +133,8 @@ The release title should be set to `AiiDA v0.8.2` and the body can be set to:
 ### 8. Communication and dependent packages
 
 1. Announcements 
-   * AiiDA website
-   * Mailing list
+   * [AiiDA website](https://github.com/aiidateam/aiida-website)
+   * [Mailing list](https://groups.google.com/g/aiidausers/)
    * Facebook
    * Twitter
 1. Dependent packages
