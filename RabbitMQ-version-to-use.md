@@ -10,16 +10,40 @@ In the medium term, we may need to find a different solution (probably requiring
 
 ## Using a recent RabbitMQ version
 
-These are instructions for Ubuntu
-- Become the root user (`sudo su root`)
-- Create `/etc/rabbitmq/rabbitmq.conf` with content (see [docs](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout))
-```
-# 1000 hours in milliseconds (increase if you expect your workflows to run longer)
-consumer_timeout = 3600000000
-```
-- Restart rabbitmq via `service rabbitmq-server restart` 
-- Run `rabbitmq-diagnostics status` and check that your new configuration file is listed under the "Config files" section
-- **TBD** If you already started AiiDA before, it might have already created queues with the small timeouts and won't allow you to change those and fail (aiida-core docker container: remove the `~/.rabbitmq` folder )
+**Ubuntu instructions**
+
+* Become the root user (`sudo su root`)
+* Create `/etc/rabbitmq/rabbitmq.conf` with content (see [docs](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout))
+
+  ```
+  # 1000 hours in milliseconds (increase if you expect your workflows to run longer)
+  consumer_timeout = 3600000000
+  ```
+* Restart RabbitMQ via
+  ```
+  service rabbitmq-server restart
+  ```
+
+**MacOS (Homebrew)**
+
+These instructions assume you have installed RabbitMQ using [Homebrew](https://brew.sh/) (recommended).
+
+* Create the `/opt/homebrew/etc/rabbitmq/rabbitmq` file with the following content (see [docs](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout)):
+
+  ```
+  # 1000 hours in milliseconds (increase if you expect your workflows to run longer)
+  consumer_timeout = 3600000000
+  ```
+* Restart RabbitMQ via
+  ```
+  brew services restart rabbitmq
+  ```
+
+**Both Ubuntu & MacOS - wrap up**
+
+Finally, run `rabbitmq-diagnostics status` and check that your new configuration file is listed under the "Config files" section.
+
+**TBD:** If you already started AiiDA before, it might have already created queues with the small timeouts and won't allow you to change those and fail (aiida-core docker container: remove the `~/.rabbitmq` folder )
 
 For more details, see also [this issue comment](https://github.com/aiidateam/aiida-core/issues/5031#issuecomment-911042165).
 
