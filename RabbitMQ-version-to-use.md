@@ -41,7 +41,7 @@ These instructions assume you have installed RabbitMQ using [Homebrew](https://b
 
 **Both Ubuntu & MacOS - wrap up**
 
-Finally, run `rabbitmq-diagnostics status` and check that your new configuration file is listed under the "Config files" section.
+Finally, run `rabbitmq-diagnostics status` (you may need to open a new terminal first) and check that your new configuration file is listed under the "Config files" section.
 
 **TBD:** If you already started AiiDA before, it might have already created queues with the small timeouts and won't allow you to change those and fail (aiida-core docker container: remove the `~/.rabbitmq` folder )
 
