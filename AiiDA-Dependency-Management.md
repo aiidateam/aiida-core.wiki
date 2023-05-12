@@ -10,6 +10,7 @@ The dependencies for the `aiida-core` package must be managed according to [AEP 
 
 Dependency Manager (DM):
 - As of 2020-02: [@csadorf](https://github.com/csadorf)
+- As of 2022-10: [@sphuber](https://github.com/sphuber)
 
 The current dependency manager should be a member of the [dependency-manager](https://github.com/orgs/aiidateam/teams/dependency-manager) team.
 
