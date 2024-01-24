@@ -1,21 +1,30 @@
-Getting the code
-++++++++++++++++
+Create an independent development environment
+=============================================
+High possibility you are both `aiida-core` developer and user, so you probably don't want to mess your production AiiDA setup by the code you changed.
+There are different ways to create an independent environment. 
 
-* [[fork|https://help.github.com/articles/fork-a-repo/]] the [[aiida-core|https://github.com/aiidateam/aiida-core]] repository
-* ``git clone`` your fork to have a local copy. 
-* Check out [[the right branch|Branch-descriptions]] and create a new one for your development::
+Using the `aiida-core-with-serivces` docker container
++++++++++++++++++++++++++++++++++++++++++++++++++++++
+(We may provide the `aiida-core-dev` image in the future which include all the tools that helps for development.)
+By using container, it also have independent pre-requisite services, namely `PostgreSQL` and `RabbitMQ` which already configured and start in the container. 
+You need having a docker in your PC, checking `here <https://aiida.readthedocs.io/projects/aiida-core/en/latest/intro/run_docker.html>`_ for how to properly install docker. 
 
-   git checkout develop
-   git checkout -b my-new-addition
+Once the docker is installed, you can start the environment by::
 
-Creating a python virtual environment
+    docker run -it --name aiida-dev aiidateam/aiida-core-with-services:latest bash
+
+You can use vscode to attach the container and modify codes directly. By using vscode, the github credential is synchronous in to the container so you don't need to set up the GitHub token in the container. 
+Now you have the independent environment with independent services, you can jump to "Getting the code" section.
+
+Using python virtual environment
 +++++++++++++++++++++++++++++++++++++
 We recommend creating a separate virtual python environment for AiiDA development in order not to pollute the system python environment.  
-If you don't already have your own tools to do this, we recommend using `conda` environments:
+If you don't already have your own tools to do this, we strongly recommend using ``mamba`` instead of the default ``conda`` (or environment resolution may time out).
+           Consider using `Mambaforge <https://github.com/conda-forge/miniforge#mambaforge>`_ when starting from scratch, or ``conda install -c conda-forge mamba``.
 
 * Download and install [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]]
-* ``conda create -n aiida python=3.9``
-* ``conda activate aiida``
+* ``mamba create -n aiida python=3.10``
+* ``mamba activate aiida``
 
 You can also use the [[tox|https://tox.wiki/en/latest/]] configuration (located in `pyproject.toml`),
 optionally with [[tox-conda|https://github.com/tox-dev/tox-conda]], to automate the generation of virtual environments when running tests::
@@ -24,8 +33,18 @@ optionally with [[tox-conda|https://github.com/tox-dev/tox-conda]], to automate 
    tox -av
    tox path/to/test/file.py -- -x
 
+Getting the code
+================
+
+* [[fork|https://help.github.com/articles/fork-a-repo/]] the [[aiida-core|https://github.com/aiidateam/aiida-core]] repository
+* ``git clone`` your fork to have a local copy. 
+* Check out [[the right branch|Branch-descriptions]] and create a new one for your development::
+
+   git checkout main
+   git checkout -b my-new-addition
+
 Pre-commit hooks
-++++++++++++++++
+================
 
 The AiiDA pre-commit hooks help you write clean code by running
 
@@ -55,13 +74,13 @@ Besides of ``pre-commit``, you may want to take a look at other complements you 
 
 
 Useful commands
----------------
++++++++++++++++
 
 * Use ``pre-commit run`` to run the checks without committing
 * If you ever need to commit a 'work in progress' you may skip the checks via ``git commit --no-verify``. Yet, keep in mind that the pre-commit hooks will also run (and fail) at the continuous integration stage when you push them upstream.
 
 Troubleshooting
----------------
++++++++++++++++
 
 * In some cases of very long strings, yapf will not be able to split the string and then prospector will complain. 
   In this case just split the string manually. See discussion in `#2114`_.
