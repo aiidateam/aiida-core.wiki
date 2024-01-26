@@ -51,13 +51,12 @@ Python, REST API, HTML, Javascript, React, or Vue.
 
 **Expected Size** *350h*
 
-- AiiDA, query builder.
+- description of AiiDA, query builder.
 - LLM/ML can help.
-
-
 
 ### Expected outcomes
 
+- A database that mapping NL -> valid query which can incrementally expanded. 
 - LLM to convert natural language -> query builder
 - interface for process the translate and display of the results
 
