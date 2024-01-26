@@ -1,4 +1,4 @@
-## Getting started with <img src="https://aiida.readthedocs.io/projects/aiida-core/en/latest/_images/aiida-icon.svg" alt="AiiDA" height="20"/>
+## Getting started with AiiDA <img src="https://aiida.readthedocs.io/projects/aiida-core/en/latest/_images/aiida-icon.svg" alt="AiiDA" height="20"/>
 
 [AiiDA](https://www.aiida.net) is a python framework for managing computational science workflows, with roots in computational *materials* science.
 It helps researchers manage large numbers of simulations (10k, 100k, 1M, ...) and complex workflows involving multiple executables. At the same time, it records the provenance of the entire simulation pipeline with the aim to make it fully reproducible.
@@ -21,11 +21,11 @@ A background in materials science is not needed, but a basic interest in materia
 
 ## Project 1 - Explore the AiiDA node graph in the browser
 
-**level** *intermediate *
+**level** *intermediate*
 
-**Expected Size** *350h*
+**Expected Size** 350h
 
-AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. This project plan to provide a more intuitive tool for browsing AiiDA graphs using the interactive browser. We can use an open-source library for node graph (e.g. [Rete](https://rete.js.org/#/docs)) or build it from scratch. The node graph viewer will communicate with AiiDA with the REST API.
+AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. This project plan to provide a more intuitive tool for browsing AiiDA graphs using the interactive browser. We can use an open-source library for node graph (e.g. [Rete](https://rete.js.org/#/docs), [react-flow](https://reactflow.dev/) or similar) or build it from scratch. The node graph viewer will communicate with AiiDA with the REST API.
 
 The current AiiDA Provenance Browser (e.g. the [explore website](https://www.materialscloud.org/explore/mc3d/details/a95f38cc-ee40-484a-8f1a-ca33303edf18?nodeType=NODE)) represents the data nodes with circles, calculation nodes with squares and workflow nodes with diamond shapes. There is not much information the user can get from these nodes. Besides, when the user selects a new node, the page redirects to a new page, thus losing the smooth transition from one node to another. In the new implementation, we will create a new node component with a preview to show the basic information of the node (e.g., label, type, value). And we want only to update the nodes instead of the page when selecting a new node, thus, the user can explore the AiiDA provenance smoothly along the provenance graph. 
 
@@ -38,7 +38,7 @@ An AiiDA node graph viewer
 
 ### Skills
 
-Python, REST API, HTML, Javascript, React, or Vue.
+Python, REST API, HTML, Javascript, React.
 
 ### Mentors
 
@@ -47,9 +47,9 @@ Python, REST API, HTML, Javascript, React, or Vue.
 
 ## Project 2 - Training LLM to generate query builder from natural language 
 
-**level** *advanced *
+**level** *advanced*
 
-**Expected Size** *350h*
+**Expected Size** 350h
 
 - description of AiiDA, query builder.
 - LLM/ML can help.
@@ -75,7 +75,7 @@ We expect you to be familiar with object-oriented programming in **python**. You
 
 ## Mentorship
 
-The mentors for GSOC 2023 are
+The mentors for GSOC 2024 are
 
  - Marnik Bercx [@mbercx](https://github.com/mbercx)
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
