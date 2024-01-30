@@ -45,28 +45,32 @@ Python, REST API, HTML, Javascript, React.
 - Xing Wang [@superstar54](https://github.com/superstar54)
 - Kristjan Eimre [@eimrek](https://github.com/eimrek)
 
-## Project 2 - Training LLM to generate query builder from natural language 
+## Project 2 - Training an LLM to generate a queries from natural language prompts 
 
 **level** *advanced*
 
 **Expected Size** 350h
 
-- description of AiiDA, query builder.
-- LLM/ML can help.
+One of the most powerful aspects of using AiiDA to run your workflows is that the automatically generated provenance can be used to flexibly query for the data that the user is interested in.
+However, using the `QueryBuilder` tool designed for this purpose can be somewhat challenging to learn and even be time consuming for experienced users.
+
+This project aims to train a large language model (LLM) that allows users to easily request the query they are interested in by expressing their desired data in a few sentences.
+Existing LLM's such as ChatGPT already do a fair job at this, but the produced code is still often incorrect and outdated.
+Generating a diverse dataset of query prompts and corresponding Python code, and using this data to train a dedicated LLM will hopefully make the produced queries more accurate, creating a powerful tool for users to extract the results they are interested in.
 
 ### Expected outcomes
 
-- A database that mapping NL -> valid query which can incrementally expanded. 
-- LLM to convert natural language -> query builder
-- interface for process the translate and display of the results
+At the end of the project, we aim to have a lightweight tool that can run locally or on a web service to generate a correct `QueryBuilder` instance from a user prompt.
+This will require:
 
-At the end of the project, we expect to have a lightweight tool that can run locally to generate querybuilder from the sentence input from the user. 
-It should be a python tool that can be an option to install and integrate with AiiDA, which can be called by `verdi` command to generate querybuilder.
-
+- A database that maps natural language prompts to the corresponding queries, which can be easily and incrementally expanded. 
+- LLM trained on this database that converts prompts into a `QueryBuilder` instance.
+- A user-friendly interface for that can be installed locally in the form of a Python package and optionally an online tool integrated with the Materials Cloud.
 
 ### Skills
 
-We expect you to be familiar with object-oriented programming in **python**. You need to have experience in natural language processing and know how to **train a model** from scratch.
+We expect you to be familiar with object-oriented programming in **Python**.
+You need to have experience in natural language processing and know how to **train a model** from scratch.
 
 ### Mentors
 
