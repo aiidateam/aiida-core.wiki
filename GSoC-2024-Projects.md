@@ -60,7 +60,7 @@ Generating a diverse dataset of query prompts and corresponding Python code, and
 
 ### Expected outcomes
 
-At the end of the project, we aim to have a lightweight tool that can run locally or on a web service to generate a correct `QueryBuilder` instance from a user prompt.
+At the end of the project, we aim to have a lightweight tool that can generate a correct `QueryBuilder` instance from a user prompt.
 This will require:
 
 - A database that maps natural language prompts to the corresponding queries, which can be easily and incrementally expanded. 
@@ -71,6 +71,12 @@ This will require:
 
 We expect you to be familiar with object-oriented programming in **Python**.
 You need to have experience in natural language processing and know how to **train a model** from scratch.
+
+### Note
+
+This project poses an exciting challenge for both students and mentors. 
+While the AiiDA team may not have extensive experience with LLM, we eagerly anticipate students bringing their knowledge to the table. 
+We are ready to provide expertise for the actual queries and more, making this collaboration a dynamic and enriching opportunity.
 
 ### Mentors
 
