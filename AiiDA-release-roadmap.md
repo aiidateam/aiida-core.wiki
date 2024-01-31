@@ -2,7 +2,7 @@
 
 Information on upcoming AiiDA releases and features being actively worked on:
 
- * [Roadmap project](https://github.com/orgs/aiidateam/projects/3): We use this team project as the main reference site to track the most important changes and features that we are working.
+ * [Team compass](https://github.com/aiidateam/team-compass): We use this team compass as the main reference site to track the most important changes and features that we are working.
 
  * [GitHub milestones](https://github.com/aiidateam/aiida-core/milestones): We use milestones to collect issues we plan to *resolve in specific upcoming releases* of `aiida-core`. 
 
