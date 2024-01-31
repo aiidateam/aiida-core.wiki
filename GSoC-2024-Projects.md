@@ -78,17 +78,16 @@ This project poses an exciting challenge for both students and mentors.
 While the AiiDA team may not have extensive experience with LLM, we eagerly anticipate students bringing their knowledge to the table. 
 We are ready to provide expertise for the actual queries and more, making this collaboration a dynamic and enriching opportunity.
 
+### Mentors
+
+ - Marnik Bercx [@mbercx](https://github.com/mbercx)
+ - Jusong Yu [@unkcpz](https://github.com/unkcpz)
+
 ## Project N - Your Idea Here
 
 If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check
 the [development roadmap](https://github.com/aiidateam/aiida-core/wiki/AiiDA-release-roadmap#roadmap) for further interesting project ideas).
 In this case, please think about the steps you would take to attack the problem and contact us in advance so that we can draw up a rough work plan.
-
-
-### Mentors
-
- - Marnik Bercx [@mbercx](https://github.com/mbercx)
- - Jusong Yu [@unkcpz](https://github.com/unkcpz)
 
 ## Mentorship
 
