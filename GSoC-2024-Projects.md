@@ -1,4 +1,4 @@
-## Getting started with AiiDA <img src="https://aiida.readthedocs.io/projects/aiida-core/en/latest/_images/aiida-icon.svg" alt="AiiDA" height="20"/>
+## What is AiiDA <img src="https://aiida.readthedocs.io/projects/aiida-core/en/latest/_images/aiida-icon.svg" alt="AiiDA" height="20"/> ?
 
 [AiiDA](https://www.aiida.net) is a python framework for managing computational science workflows, with roots in computational *materials* science.
 It helps researchers manage large numbers of simulations (10k, 100k, 1M, ...) and complex workflows involving multiple executables. At the same time, it records the provenance of the entire simulation pipeline with the aim to make it fully reproducible.
