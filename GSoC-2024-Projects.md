@@ -5,10 +5,6 @@ It helps researchers manage large numbers of simulations (10k, 100k, 1M, ...) an
 
 AiiDA is used in research projects at universities, research institutes and companies (see [SciPy 2020 talk](https://www.youtube.com/watch?v=9RxkHR113O0), [SciPy 2022 talk](https://www.youtube.com/watch?v=jfMJWL_9_Bk), [publications](https://www.aiida.net/science/), and [testimonials](https://www.aiida.net/testimonials/)).
 
-To be considered as a GSoC student, we ask you to make a small pull request to `aiida-core`, or any active repositories in [aiidateam](https://github.com/aiidateam) and [aiidalab](https://github.com/aiidalab) organizations - could be a simple bug fix, improving the documentation, etc. See e.g. (for `aiida-core`) [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
-
-Say hi on our [GSOC 2024 discussions page](). (TODO: link will be available when the idea list published)
-
 ## Why work on AiiDA?
 
  * Help accelerate the transition to open (computational) science
@@ -17,6 +13,12 @@ Say hi on our [GSOC 2024 discussions page](). (TODO: link will be available when
    We have an active [Discourse community](https://aiida.discourse.group/) & biweekly developer meetings.
 
 A background in materials science is not needed, but a basic interest in materials science topics will make things easier for you.
+
+## Getting started
+
+To be considered as a GSoC student, we ask you to make a small pull request to `aiida-core`, or any active repositories in [aiidateam](https://github.com/aiidateam) and [aiidalab](https://github.com/aiidalab) organizations - could be a simple bug fix, improving the documentation, etc. See e.g. (for `aiida-core`) [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
+
+Say hi on our [GSOC 2024 discussions page](). (TODO: link will be available when the idea list published)
 
 
 ## Project 1 - Explore the AiiDA node graph in the browser
