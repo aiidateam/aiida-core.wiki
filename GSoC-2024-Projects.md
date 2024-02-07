@@ -27,16 +27,20 @@ Say hi on our [GSOC 2024 discussions page](). (TODO: link will be available when
 
 **Expected Size** 350h
 
-AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. This project plan to provide a more intuitive tool for browsing AiiDA graphs using the interactive browser. We can use an open-source library for node graph (e.g. [Rete](https://rete.js.org/#/docs), [react-flow](https://reactflow.dev/) or similar) or build it from scratch. The node graph viewer will communicate with AiiDA with the REST API.
+AiiDA automatically stores entities in its database and links them forming a directed graph. This directed graph automatically tracks the provenance of all data produced by calculations or returned by workflows. This project's plan is to develop an intuitive tool for browsing AiiDA graphs in the React framework. We can use an open-source library for node graph (e.g. [Rete](https://rete.js.org/#/docs), [react-flow](https://reactflow.dev/) or similar) or build it from scratch. The node graph viewer will communicate with AiiDA with the [REST API](https://github.com/aiidateam/aiida-restapi).
 
-The current AiiDA Provenance Browser (e.g. the [explore website](https://www.materialscloud.org/explore/mc3d/details/a95f38cc-ee40-484a-8f1a-ca33303edf18?nodeType=NODE)) represents the data nodes with circles, calculation nodes with squares and workflow nodes with diamond shapes. There is not much information the user can get from these nodes. Besides, when the user selects a new node, the page redirects to a new page, thus losing the smooth transition from one node to another. In the new implementation, we will create a new node component with a preview to show the basic information of the node (e.g., label, type, value). And we want only to update the nodes instead of the page when selecting a new node, thus, the user can explore the AiiDA provenance smoothly along the provenance graph. 
+The result of this project should replace the existing [AiiDA Provenance Browser](https://github.com/materialscloud-org/aiida-explorer), that is powering the [Materials Cloud Explore sections](https://www.materialscloud.org/explore/mc3d/details/a95f38cc-ee40-484a-8f1a-ca33303edf18?nodeType=NODE). The current solution is built on a deprecated framework (AngularJS) and has some drawbacks that should be improved upon, including:
+* the graph browser does not easily distinguish input and output nodes ([example](https://www.materialscloud.org/explore/mc3d/details/a95f38cc-ee40-484a-8f1a-ca33303edf18?nodeType=NODE)), one solution here is to keep inputs on one side, and outputs on other side of the selected node;
+* the graph browser should visualize all the connecting nodes (currently the maximum number shown is 10, [example](https://www.materialscloud.org/explore/mc3d/details/a95f38cc-ee40-484a-8f1a-ca33303edf18?nodeType=NODE));
+* when the user selects a new node, the page redirects to a new page, thus losing the smooth transition from one node to another. The new implementation should just update all the UI components when selecting a new node in the graph browser, instead of redirecting to a new page.
 
 ### Expected outcomes
 
 An AiiDA node graph viewer
-- allows the user to explore the AiiDA provenance dynamically, e.g. forward and backward along the provenance graph.
-- shows input and output nodes of a selected node.
-- allows preview of the node
+- that is built with React (and ideally published to the npm repository as a Component);
+- allows the user to explore the AiiDA provenance dynamically, e.g. forward and backward along the provenance graph;
+- shows input and output nodes of a selected node;
+- allows the preview of the node.
 
 ### Skills
 
