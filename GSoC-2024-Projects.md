@@ -103,3 +103,7 @@ The mentors for GSOC 2024 are
  - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 
 Please use the [GSOC 2024 discussion thread]() [TODO: will available once the idea list published] to say hi and ask any questions you may have.
+
+## GSoC 2024 relate info
+
+- The [timeline](https://summerofcode.withgoogle.com/programs/2024)
