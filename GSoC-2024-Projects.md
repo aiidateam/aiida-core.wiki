@@ -44,7 +44,7 @@ An AiiDA node graph viewer
 
 ### Skills
 
-Python, REST API, HTML, Javascript, React.
+REST API, HTML, Javascript, React.
 
 ### Mentors
 
