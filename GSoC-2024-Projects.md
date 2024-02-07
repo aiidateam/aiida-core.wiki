@@ -10,7 +10,7 @@ AiiDA is used in research projects at universities, research institutes and comp
  * Help accelerate the transition to open (computational) science
  * Help fix the [reproducibility crisis](https://doi.org/10.1038/533452a). Computational science is a good place to start.
  * Work with a team of computational scientists (mostly physics backgrounds) who are passionate about both science and coding.  
-   We have an active [Discourse community](https://aiida.discourse.group/) & biweekly developer meetings.
+ * We have an active [Discourse community](https://aiida.discourse.group/) & biweekly developer meetings.
 
 A background in materials science is not needed, but a basic interest in materials science topics will make things easier for you.
 
@@ -108,6 +108,6 @@ The mentors for GSOC 2024 are
 
 Please use the [GSOC 2024 discussion thread]() [TODO: will available once the idea list published] to say hi and ask any questions you may have.
 
-## GSoC 2024 relate info
+## GSoC 2024 related info
 
 - The [timeline](https://summerofcode.withgoogle.com/programs/2024)
