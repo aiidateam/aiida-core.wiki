@@ -51,6 +51,8 @@ REST API, HTML, Javascript, React.
 - Xing Wang [@superstar54](https://github.com/superstar54)
 - Kristjan Eimre [@eimrek](https://github.com/eimrek)
 
+<!--
+
 ## Project 2 - Training an LLM to generate a queries from natural language prompts 
 
 **level** *advanced*
@@ -90,6 +92,8 @@ We are ready to provide expertise for the actual queries and more, making this c
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
  - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 
+-->
+
 ## Project N - Your Idea Here
 
 If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check
@@ -99,12 +103,13 @@ In this case, please think about the steps you would take to attack the problem 
 ## Mentorship
 
 The mentors for GSOC 2024 are
-
+<!--
  - Marnik Bercx [@mbercx](https://github.com/mbercx)
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
+ - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
+-->
  - Kristjan Eimre [@eimrek](https://github.com/eimrek)
  - Xing Wang [@superstar54](https://github.com/superstar54)
- - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 
 Please use the [GSOC 2024 discussion thread]() [TODO: will available once the idea list published] to say hi and ask any questions you may have.
 
