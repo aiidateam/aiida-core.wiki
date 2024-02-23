@@ -18,7 +18,7 @@ A background in materials science is not needed, but a basic interest in materia
 
 To be considered as a GSoC student, we ask you to make a small pull request to `aiida-core`, or any active repositories in [aiidateam](https://github.com/aiidateam) and [aiidalab](https://github.com/aiidalab) organizations - could be a simple bug fix, improving the documentation, etc. See e.g. (for `aiida-core`) [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-Say hi on our [GSOC 2024 discussions page](). (TODO: link will be available when the idea list published)
+Say hi on our [GSOC 2024 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2024).
 
 
 ## Project 1 - Explore the AiiDA node graph in the browser
@@ -111,7 +111,7 @@ The mentors for GSOC 2024 are
  - Kristjan Eimre [@eimrek](https://github.com/eimrek)
  - Xing Wang [@superstar54](https://github.com/superstar54)
 
-Please use the [GSOC 2024 discussion thread]() [TODO: will available once the idea list published] to say hi and ask any questions you may have.
+Please use the [GSOC 2024 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2024)
 
 ## GSoC 2024 related info
 
