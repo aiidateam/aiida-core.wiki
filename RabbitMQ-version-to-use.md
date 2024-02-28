@@ -13,11 +13,15 @@ In the medium term, we may need to find a different solution (probably requiring
 **Ubuntu instructions**
 
 * Become the root user (`sudo su root`)
-* Create `/etc/rabbitmq/rabbitmq.conf` with content (see [docs](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout))
+* Create `/etc/rabbitmq/advanced.config` with content (see [docs](https://www.rabbitmq.com/consumers.html#acknowledgement-timeout))
 
   ```
-  # 1000 hours in milliseconds (increase if you expect your workflows to run longer)
-  consumer_timeout = 3600000000
+  %% advanced.config
+  [
+    {rabbit, [
+      {consumer_timeout, undefined}
+    ]}
+  ].
   ```
 * Restart RabbitMQ via
   ```
