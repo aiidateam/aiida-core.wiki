@@ -23,6 +23,10 @@ In the medium term, we may need to find a different solution (probably requiring
   ```
   service rabbitmq-server restart
   ```
+* Check that the configuration was properly picked up
+  ```
+  sudo rabbitmqctl environment | grep consumer_timeout
+  ```
 
 **MacOS (Homebrew)**
 
