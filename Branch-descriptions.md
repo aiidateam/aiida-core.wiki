@@ -2,7 +2,7 @@ AiiDA adopts the [[gitflow|http://nvie.com/posts/a-successful-git-branching-mode
 
 * **develop**: contains the latest development version of the code (the default branch when cloning the repository). Contributors should **make pull requests for new features, documentation improvements and bug fixes to this branch.**
 
-* **main**: points to the latest stable release tag, e.g. `v1.0.1`. Only updated by maintainers.
+* **master**: points to the latest stable release tag, e.g. `v1.0.1`. Only updated by maintainers.
 
 * **release/1.0.0**: release branch for the next stable release, e.g. `v1.1.0`. Only updated by maintainers.
 
