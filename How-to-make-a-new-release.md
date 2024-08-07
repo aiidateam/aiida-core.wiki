@@ -92,30 +92,13 @@ This should contain the following changes:
 When the changes are complete, commit the changes using the title `Release v0.8.2`.
 Then push the release branch to the `origin` remote
 
-### 5. Merging `main` into release branch
-
-The `main` branch should now be merged into the release branch, to make sure it is up to date and there are no merge conflicts.
-To do so, checkout the release branch and run:
-
-    git merge main
-
-Resolve any merge conflicts, which should at least include the change of the version number, stored in the `__version__` attribute of `aiida/__init__.py`.
-You should keep the most recent version number, which is not the one that corresponds to the most recent release in time, but the highest version number.
-For example, if you have `v2.1.0` and `v2.0.256`, one should keep `v2.1.0` even if `v2.0.256` has a later release date.
-Make sure to add the `.post0` suffix to the version number in the merge commit.
-See [this comment section](#post-release-suffix) for details on why this is necessary.
-
-The version should look like the following
-
-    __version__ = 'v2.1.0.post0'
-
-### 6. Create and merge pull request
+### 5. Create and merge pull request
 
 Once the release branch is ready, create a pull request on Github to merge the release branch into main.
 Once the PR has been reviewed and approved, it should be merged using a **merge commit**.
 It is **crucial** that the branch is **not rebased nor squashed**.
 
-### 7. Creating the tag and release
+### 6. Creating the tag and release
 
 Determine the hash of the release commit (the one created in step [4. Adding the merge commit](#4-adding-the-merge-commit), not the merge commit) and create a tag for it:
 
@@ -134,7 +117,7 @@ The release title should be set to `AiiDA v0.8.2` and the body can be set to:
 
     See [CHANGELOG.md](https://github.com/aiidateam/aiida-core/blob/v0.8.2/CHANGELOG.md) 
 
-### 8. Communication and dependent packages
+### 7. Communication and dependent packages
 
 1. Announcements 
    * [AiiDA website](https://github.com/aiidateam/aiida-website)
