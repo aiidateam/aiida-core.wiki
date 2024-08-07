@@ -116,7 +116,7 @@ Push the tag to the remote:
 The creation of the tag should automatically trigger the `release.yml` workflow.
 This will run the tests and, if successful, will deploy the code to PyPI.
 
-If the tag corresponds to the most recent version, we also want to make a "release" through the [Github interface](https://github.com/aiidateam/aiida-core/releases/new).
+We also want to make a "release" through the [Github interface](https://github.com/aiidateam/aiida-core/releases/new).
 For "Choose a tag" type the new version number.
 The release title should be set to `AiiDA v0.8.2` and the body can be set to:
 
