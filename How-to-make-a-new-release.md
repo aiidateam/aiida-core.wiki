@@ -94,7 +94,12 @@ Then push the release branch to the `origin` remote
 
 ### 5. Create and merge pull request
 
-Once the release branch is ready, create a pull request on Github to merge the release branch into main.
+Once the release branch is ready, create a pull request on Github to merge the release branch into main if the release branch actually has to be merged back into main.
+
+This is not the case, for example, when a patch release is made on a support branch.
+The code on the support branch and `main` have most likely diverged and so these changes do not have be merged back into `main`.
+Likewise, for a patch release that cherry-picks off of `main`, there is no point in merging back, since the code changes are already on `main`.
+
 Once the PR has been reviewed and approved, it should be merged using a **merge commit**.
 It is **crucial** that the branch is **not rebased nor squashed**.
 
