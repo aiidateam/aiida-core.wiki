@@ -83,10 +83,11 @@ This should contain the following changes:
   For small releases this can simply be a list of the added commits, divided in relevant categories.
   Usually using the commit title suffices, but try to add additional clarification where useful.
   For larger releases, an initial summary or more high-level descriptions can be useful.
-  **Tip**: To automatically obtain the summaries of the included commits to include in the updated the `CHANGELOG.md`, you can use a bash function:
+  **Tip**: To automatically obtain the summaries of the included commits to put in the updated the `CHANGELOG.md`, you can define a function `release-notes`:
   ```shell
   git log --pretty="- %s [[%h]]([https://github.com/$1/commit/%H)"](https://github.com/$1/commit/%H)%22) $(git describe --tags --abbrev=0)..HEAD
   ```
+  You can then use the function via `release-notes aiidateam/aiida-core`.
 * Update the `AUTHORS.txt` if there were new contributors.
 
 When the changes are complete, commit the changes using the title `Release v0.8.2`.
