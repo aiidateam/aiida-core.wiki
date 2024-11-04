@@ -85,9 +85,9 @@ This should contain the following changes:
   For larger releases, an initial summary or more high-level descriptions can be useful.
   **Tip**: To automatically obtain the summaries of the included commits to put in the updated `CHANGELOG.md`, you can define a function `release-notes`:
   ```shell
-  git log --pretty="- %s [[%h]]([https://github.com/$1/commit/%H)"](https://github.com/$1/commit/%H)%22) $(git describe --tags --abbrev=0)..HEAD
+  git log --pretty="- %s [[%h]](https://github.com/aiidateam/aiida-core/commit/%H)" $(git describe --tags --abbrev=0)..HEAD
   ```
-  You can then use the function via `release-notes aiidateam/aiida-core` and copy-paste the output to the `CHANGELOG.md`.
+  Be aware that you have to fetch the most recent tag before (use `git fetch --tags`) and that you can only do this for major releases since the commits on support branches will be different due to the cherry-picking.
 * Update the `AUTHORS.txt` if there were new contributors.
 
 When the changes are complete, commit the changes using the title `Release v0.8.2`.
