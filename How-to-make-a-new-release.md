@@ -87,7 +87,9 @@ This should contain the following changes:
   ```shell
   git log --pretty="- %s [[%h]](https://github.com/aiidateam/aiida-core/commit/%H)" $(git describe --tags --abbrev=0)..HEAD
   ```
-  Be aware that you have to fetch the most recent tag before (use `git fetch --tags`) and that you can only do this for major releases since the commits on support branches will be different due to the cherry-picking.
+  Be aware that you have to fetch the most recent tag before (use `git fetch --tags`) and that you can only do this for major releases since 
+the commits on support branches will be different due to the cherry-picking.
+  **Do not forget to update the date in the CHANGELOG on release day**
 * Update the `AUTHORS.txt` if there were new contributors.
 
 When the changes are complete, commit the changes using the title `Release v0.8.2`.
