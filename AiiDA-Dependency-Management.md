@@ -16,27 +16,24 @@ The current dependency manager should be a member of the [dependency-manager](ht
 
 # Specification of AiiDA core dependencies
 
-The dependencies for the aiida-core package are specified in the [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json) file are divided into `install_requires` and `extras_require` categories with various sub-categories.
+The dependencies for the aiida-core package are specified in the [pyproject.toml](https://github.com/aiidateam/aiida-core/blob/main/pyproject.toml) file are divided into main dependencies in `dependencies` list and optional dependencies (extras) in `project.optional-dependencies` table.
 
 Furthermore, dependencies are also specified in
 
  - `environment.yml`: to create a conda environment
- - `docs/requirements_for_rtd.txt`: for building documentation
- - `pyproject.toml`: to specify requirements for building the package
  - `requirements/requirements-py-3x.txt`: well-defined Python environments for all supported Python versions in compliance with dependencies used for CI testing; these files are automatically maintained by the 'update-requirements' workflow
 
-The specification of a dependency within the `setup.json` is to be considered authoritative.
+The specification of a dependency within the `pyproject.toml` is to be considered authoritative.
 
 In addition to above mentioned files, the DM must also be concerned with the modification of the following files:
 
- - `setup.py`: Indirectly specifies install dependencies sourced from `setup.json`
  - `utils/dependency_management.py`: Utility script used for dependency management related tasks.
- - `.github/workflows/ci.yml`: Specifies the CI workflow that checks consistency for dependency-specifying files (`setup.json`, `requirements/*.txt`, etc.) and carries out tests for environments specified in `requirements/*.txt` files.
- - `.github/workflows/test-install.yml`: Specifies the a workflow that tests for the ability to install aiida-core with the given dependencies within the current ecosystem. It also defines a workflow for the semi-automated update of the `requirements/*.txt` files as part of a pull request. Is executed upon modification of dependencies (`setup.json`) and nightly.
+ - `.github/workflows/ci.yml`: Specifies the CI workflow that checks consistency for dependency-specifying files (`pyproject.toml`, `requirements/*.txt`, etc.) and carries out tests for environments specified in `requirements/*.txt` files.
+ - `.github/workflows/test-install.yml`: Specifies the a workflow that tests for the ability to install aiida-core with the given dependencies within the current ecosystem. It also defines a workflow for the semi-automated update of the `requirements/*.txt` files as part of a pull request. Is executed upon modification of dependencies (`pyproject.toml`) and nightly.
 
 # Utility script
 
-The `utils/dependency_management.py` script within the `aiida-core` repository provides commands to validate the consistency of aforementioned files with the `setup.json` file as well as commands to re-generate them after updating a dependency.
+The `utils/dependency_management.py` script within the `aiida-core` repository provides commands to validate the consistency of aforementioned files with the `pyproject.toml` file as well as commands to re-generate them after updating a dependency.
 
 # How to modify the dependency specification
 
@@ -46,7 +43,7 @@ Before _adding_ a new dependency for the aiida-core package, make sure that the 
 
 The newly introduced dependency
 - [ ] is needed to close a non-trivial feature gap that could not be resolved easily otherwise,
-- [ ] supports all Python versions supported by aiida-core (as specified in [setup.json](https://github.com/aiidateam/aiida-core/blob/develop/setup.json)),
+- [ ] supports all Python versions supported by aiida-core (as specified in [pyproject.toml](https://github.com/aiidateam/aiida-core/blob/main/pyproject.toml)),
 - [ ] is available on [PyPI](https://pypi.org/) **and** [conda-forge](https://conda-forge.org/) [1],
 - [ ] appears to be within a stable development stage, e.g., has reached a version 1.0 for projects that follow semantic versioning.
 - [ ] uses an MIT-compatible license (e.g. MIT, BSD, Apache, LGPL but *not* GPL)
@@ -60,9 +57,9 @@ The newly introduced dependency
 
 This is the standard workflow for updating the aiida-core dependencies:
 
-### 1. Update the `setup.json` file:
+### 1. Update the `pyproject.toml` file:
 
-Modify the affected entries in `setup.json` and then update all dependent files with
+Modify the affected entries in `pyproject.toml` and then update all dependent files with
 ```
 ./util/dependency_management.py generate-all
 ```
@@ -72,7 +69,7 @@ For packages that are named differently between PyPI and conda-forge, you might 
 
 ### 2. Update the `requirements/` files
 
-The `requirements/requirements-py-3.?.txt` files define the Python _pinned_ environments used for testing and must be consistent with the dependency specification in the `setup.json` file. There are two ways you can update those files: **semi-automatically** and **manually**.
+The `requirements/requirements-py-3.?.txt` files define the Python _pinned_ environments used for testing and must be consistent with the dependency specification in the `pyproject.toml` file. There are two ways you can update those files: **semi-automatically** and **manually**.
 
 For a **semi-automated update** (recommended), push the branch that contains the updated dependency directly to the aiida-core package and create a pull request. The GitHub actions bot will then attempt to create a second pull request with the updated `requirements/*` files into that same branch. _Note: This will not work for pull requests from forks._
 
@@ -80,9 +77,9 @@ For a **manual update**, simply modify the affected entry within all requirement
 
 # Continuous Integration
 
-The consistency of the various files with `setup.json` is checked with a pre-commit hook that is executing the `generate-all` and the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
+The consistency of the various files with `pyproject.toml` is checked with a pre-commit hook that is executing the `generate-all` and the `validate-*` commands of `utils/dependency_management.py`. This hook is also executed for all commits as part of the aiida-core CI workflow.
 
-Any changes to files that specify dependencies (`setup.py`, `setup.json`) also trigger the `test-install` workflow, that explicitly checks whether the package can be installed with pip and conda, and whether the requirements/ files are consistent with the dependency specification. In addition, the `test-install` workflow is executed nightly to ensure that changes within the Python ecosystem do not lead to issues with installation or cause tests to fail. Finally, the `test--install` workflow will also attempt to semi-automatically update the `requirements/*.txt` files in case that inconsistencies are detected by creating a separate pull request into the branch that modifies the dependency specification.
+Any changes to `pyproject.toml` file also trigger the `test-install` workflow, that explicitly checks whether the package can be installed with pip and conda, and whether the requirements/ files are consistent with the dependency specification. In addition, the `test-install` workflow is executed nightly to ensure that changes within the Python ecosystem do not lead to issues with installation or cause tests to fail. Finally, the `test--install` workflow will also attempt to semi-automatically update the `requirements/*.txt` files in case that inconsistencies are detected by creating a separate pull request into the branch that modifies the dependency specification.
 
 # Constraint dependencies
 
