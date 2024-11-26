@@ -69,9 +69,13 @@ This is done using the `git cherry-pick` command.
 Find the hashes of all commits that are to be released and apply the following procedure for each of them on the release branch:
 
 1. `git cherry-pick <HASH>`
-1. `git commit --amend` and add `"Cherry-pick: <HASH>"` to the end of the commit message
+2. `git commit --amend` and add `"Cherry-pick: <HASH>"` to the end of the commit message
 
-Once done, you can check with `git log` that all relevant commits have now been added to the release branch.
+Once done, you can check with `git log` that all relevant commits have now been added to the release branch. Alternatively, you can use the [utils/patch-relesea.sh](https://github.com/aiidateam/aiida-core/blob/36eab779793a6dd0184c83f0b0af6a75a62fac82/utils/patch-release.sh) script to do this automatically for a list of commits. 
+```bash
+./utils/patch-release.sh <HASH-0> <HASH-1> ... <HASH-N>
+```
+It will also output a short summary of all specified commits that can be put into the `CHANGELOG.md` in the next step.
 
 ### 4. Adding the release commit
 
