@@ -34,9 +34,11 @@ Running tests
 =============
 For running the tests you need to install the extra packages
 
+```bash
    pip install .[tests]
-   pytest  # optional you can use 
+   pytest  # run all tests 
    pytest -m presto  # only run tests that are compatible with the presto profile
+```
 
 
 Tests for the transport plugins require that your default ssh key `id_rsa` can be used to connect to localhost.
@@ -60,7 +62,7 @@ Set up the hooks as follows::
    cd aiida-core
    pip install -e .[pre-commit]
    pre-commit run  # test running the hooks, will only run on staged files
-   pre-commit install # optional, if you want that it will run automatically when you commit
+   pre-commit install  # optional, if you want that it will run automatically when you commit
 
 Besides of ``pre-commit``, you may want to take a look at other complements you can also install such as ``tests`` and ``docs`` (take a look at the ``"extras_require"`` inside of the ``setup.json``).
 
