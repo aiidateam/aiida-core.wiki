@@ -17,21 +17,8 @@ You can use vscode to attach the container and modify codes directly. By using v
 Now you have the independent environment with independent services, you can jump to "Getting the code" section.
 
 Using python virtual environment
-+++++++++++++++++++++++++++++++++++++
-We recommend creating a separate virtual python environment for AiiDA development in order not to pollute the system python environment.  
-If you don't already have your own tools to do this, we strongly recommend using ``mamba`` instead of the default ``conda`` (or environment resolution may time out).
-           Consider using `Mambaforge <https://github.com/conda-forge/miniforge#mambaforge>`_ when starting from scratch, or ``conda install -c conda-forge mamba``.
-
-* Download and install [[Miniconda|https://docs.conda.io/en/latest/miniconda.html]]
-* ``mamba create -n aiida python=3.10``
-* ``mamba activate aiida``
-
-You can also use the [[tox|https://tox.wiki/en/latest/]] configuration (located in `pyproject.toml`),
-optionally with [[tox-conda|https://github.com/tox-dev/tox-conda]], to automate the generation of virtual environments when running tests::
-
-   pip install --upgrade pip tox tox-conda
-   tox -av
-   tox path/to/test/file.py -- -x
+++++++++++++++++++++++++++++++++
+Please refer to the installation instructions in the [documentation](https://aiida.readthedocs.io/projects/aiida-core/en/latest/installation/index.html).
 
 Getting the code
 ================
@@ -42,6 +29,17 @@ Getting the code
 
    git checkout main
    git checkout -b my-new-addition
+
+Running tests
+=============
+For running the tests you need to install the extra packages
+
+   pip install .[tests]
+   pytest  # optional you can use 
+   pytest -m presto  # only run tests that are compatible with the presto profile
+
+
+Tests for the transport plugins require that your default ssh key `id_rsa` can be used to connect to localhost.
 
 Pre-commit hooks
 ================
@@ -61,11 +59,22 @@ Set up the hooks as follows::
 
    cd aiida-core
    pip install -e .[pre-commit]
-   pre-commit install
-   pre-commit run  # test running the hooks
-   # from now on, hooks will check the *changed* files on every commit
+   pre-commit run  # test running the hooks, will only run on staged files
+   pre-commit install # optional, if you want that it will run automatically when you commit
 
 Besides of ``pre-commit``, you may want to take a look at other complements you can also install such as ``tests`` and ``docs`` (take a look at the ``"extras_require"`` inside of the ``setup.json``).
+
+Running with tox
+================
+
+You can also use the [[tox|https://tox.wiki/en/latest/]] configuration (located in `pyproject.toml`),
+optionally with [[tox-conda|https://github.com/tox-dev/tox-conda]], to automate the generation of virtual environments when running tests::
+
+   pip install --upgrade pip tox tox-conda
+   tox -av
+   tox path/to/test/file.py -- -x
+
+Be aware that we do not maintain tox at the moment so it there can be issues when running with it
 
 **Note**:
 
