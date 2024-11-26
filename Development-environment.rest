@@ -18,7 +18,7 @@ Now you have the independent environment with independent services, you can jump
 
 Using python virtual environment
 ++++++++++++++++++++++++++++++++
-Please refer to the installation instructions in the [documentation](https://aiida.readthedocs.io/projects/aiida-core/en/latest/installation/index.html).
+Please refer to the installation instructions in the [[documentation|https://aiida.readthedocs.io/projects/aiida-core/en/latest/installation/index.html]].
 
 Getting the code
 ================
