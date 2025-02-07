@@ -22,6 +22,7 @@ To be considered as a GSoC student, we ask you to make a small pull request to `
 
 Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2025).
 
+<!--
 
 ## Project 1 - Engine: savable using pickle to se/de checkpoints
 
@@ -43,21 +44,30 @@ Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/joi
 
 - Jusong Yu [@unkcpz](https://github.com/unkcpz)
 
-## Project x - Engine: thread pool for running block aiida process
+-->
 
-**level** *advanced*
+## Project X - Engine: thread pool for running block aiida process
+
+**level** *Advanced*
 
 **Expected Size** 350h
 
-...
+AiiDA defines running jobs as AiiDA processes, which are state machines whose states are stored on the file system—allowing them to recover after reboots and continue executing remote jobs.
+It uses Python’s asyncio library to handle I/O-bound tasks, such as submitting jobs and waiting for remote execution.
+We avoid exposing the asynchronous syntax by providing only synchronous entry points when launching jobs, shielding end users from the complexities of asynchronous programming.
+However, synchronous Python functions within AiiDA run in a blocking manner within the event loop of main thread.
+Enabling multithreading would significantly boost AiiDA’s throughput by allowing these blocking processes to run concurrently.
 
 ### Expected outcomes
 
-...
+- Streamline event loop management.  
+- Deprecate `nest-asyncio` in favor of `greenlet`.  
+- Enable synchronous function execution in newly spawned threads.  
 
 ### Skills
 
-...
+- Python  
+- Asynchronous Programming
 
 ### Mentors
 
@@ -67,7 +77,7 @@ Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/joi
 
 ## Project X - Training an LLM to generate a queries from natural language prompts 
 
-**level** *advanced*
+**level** *Mid*
 
 **Expected Size** 350h
 
@@ -116,11 +126,8 @@ In this case, please think about the steps you would take to attack the problem 
 
 The mentors for GSOC 2025 are
 <!--
- - Marnik Bercx [@mbercx](https://github.com/mbercx)
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
  - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
- - Kristjan Eimre [@eimrek](https://github.com/eimrek)
- - Xing Wang [@superstar54](https://github.com/superstar54)
 -->
 
 Please use the [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2024)
