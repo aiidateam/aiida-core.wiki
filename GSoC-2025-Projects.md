@@ -88,9 +88,6 @@ Enabling multithreading would significantly boost AiiDA’s throughput by allowi
 - Familiarity with Python  
 - Experience with asynchronous and parallel programming
 
-### Mentors
-
-- Jusong Yu [@unkcpz](https://github.com/unkcpz)
 
 <!--
 
