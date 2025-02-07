@@ -46,7 +46,26 @@ Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/joi
 
 -->
 
-## Project X - Engine: thread pool for running block aiida process
+## Project X: Standardize Type Annotations
+
+**level** *Basic*
+
+**Expected Size** 350h
+
+**Summary:**  
+A significant portion of AiiDA’s source code is currently excluded from `mypy` checks, leading to inconsistent or missing type annotations across different modules. The goal of this project is to systematically add and refine type annotations throughout AiiDA’s codebase, ensuring that all functions, classes, and methods are correctly typed. Standardizing type annotations will improve code readability, maintainability, and reduce future bugs.
+
+### Expected Outcomes:
+- Comprehensive and consistent type annotations across all AiiDA modules.  
+- Removal of unnecessary exclusions from `mypy` checks.  
+- Improved developer experience and reduced ambiguity when extending or refactoring AiiDA’s code.
+
+### Required Skills:
+- Basic familiarity with **Python**.  
+- Understanding of **typing** in Python (e.g., `typing` module, type hints, generics).  
+- Familiarity with static type checking tools (e.g., **mypy**) is helpful but not strictly required, as it can be learned during the project.
+
+## Project X - Engine: thread pool for running block AiiDA process
 
 **level** *Advanced*
 
@@ -66,8 +85,8 @@ Enabling multithreading would significantly boost AiiDA’s throughput by allowi
 
 ### Skills
 
-- Python  
-- Asynchronous Programming
+- Familiarity with Python  
+- Experience with asynchronous and parallel programming
 
 ### Mentors
 
