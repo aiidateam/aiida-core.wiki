@@ -61,11 +61,11 @@ A significant portion of AiiDA’s source code is currently excluded from `mypy`
 - Improved developer experience and reduced ambiguity when extending or refactoring AiiDA’s code.
 
 ### Required Skills:
-- Basic familiarity with **Python**.  
-- Understanding of **typing** in Python (e.g., `typing` module, type hints, generics).  
-- Familiarity with static type checking tools (e.g., **mypy**) is helpful but not strictly required, as it can be learned during the project.
+- Basic familiarity with Python.  
+- Understanding of typing in Python (e.g., `typing` module, type hints, generics).  
+- Familiarity with static type checking tools (e.g., `mypy`) is helpful but not strictly required, as it can be learned during the project.
 
-## Project X - Engine: thread pool for running block AiiDA process
+## Project X - Support Running Blocking Processes Using Multithreading
 
 **level** *Advanced*
 
