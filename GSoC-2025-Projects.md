@@ -44,7 +44,7 @@ Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/joi
 
 -->
 
-## Project X: Standardize Type Annotations
+## Project 1 - Standardize Type Annotations
 
 **level** *Mid*
 
@@ -63,7 +63,7 @@ A significant portion of AiiDA’s source code is currently excluded from `mypy`
 - Understanding of typing in Python (e.g., `typing` module, type hints, generics).  
 - Familiarity with static type checking tools (e.g., `mypy`) is helpful but not strictly required, as it can be learned during the project.
 
-## Project X - Support Running Blocking Processes Using Multithreading
+## Project 2 - Support Running Blocking Processes Using Multithreading
 
 **level** *Advanced*
 
@@ -87,7 +87,7 @@ Enabling multithreading would significantly boost AiiDA’s throughput by allowi
 - Experience with asynchronous and parallel programming
 
 
-## Project X - Training an LLM to generate a queries from natural language prompts 
+## Project 3 - Training an LLM to generate a queries from natural language prompts 
 
 **level** *Mid / Advanced*
 
