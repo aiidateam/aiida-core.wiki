@@ -131,6 +131,46 @@ We are ready to provide expertise for the actual queries and more, making this c
  - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 
 -->
+<!--
+
+## Project X - Training an LLM to generate a queries from natural language prompts 
+
+**level** *Mid / Advanced*
+
+**Expected Size** 350h
+
+One of the most powerful aspects of using AiiDA to run your workflows is that the automatically generated provenance can be used to flexibly query for the data that the user is interested in. However, while the `QueryBuilder` provides this flexibility, it can be challenging to learn and even time-consuming for experienced users.
+
+To address this issue, this project aims to develop a tool utilizing large language models (LLMs) to generate queries from natural language prompts. Additionally, LLM-based code generation can be useful for broader AiiDA applications, so the project may optionally be extended to support general AiiDA code generation.
+
+While existing LLMs like ChatGPT already perform fairly well, their generated code is often incorrect or outdated. By creating a diverse and maintainable dataset of query prompts and corresponding Python code, and either fine-tuning a dedicated LLM or designing carefully engineered prompts, we aim to improve the accuracy of generated queries, providing users with a powerful tool for extracting relevant results more effectively. The student will have the opportunity to actively participate in decision-making to determine the best approach.
+
+### Expected outcomes
+
+By the end of this project, we aim to have a lightweight tool that can reliably generate a correct `QueryBuilder` instance from a user prompt.
+This will require:
+
+- A database that maps natural language prompts to the corresponding queries, which can be easily and incrementally expanded.
+- LLM trained on this database that converts prompts into a `QueryBuilder` instance, and optionally into more general AiiDA code.
+- A user-friendly interface for that can be installed locally in the form of a Python package and optionally an online tool integrated with the Materials Cloud.
+
+### Skills
+
+We expect you to be familiar with object-oriented programming in **Python**.
+You need to have experience in working with **large language models**.
+Additionally, a first look into **AI engineering** is required.
+
+### Note
+
+This project poses an exciting challenge for both students and mentors. While the AiiDA team may not have extensive experience with LLM, we eagerly anticipate students bringing their knowledge to the table. We are ready to provide expertise for the actual queries and more, making this collaboration a dynamic and enriching opportunity.
+
+### Mentors
+
+ - Marnik Bercx [@mbercx](https://github.com/mbercx)
+ - Jusong Yu [@unkcpz](https://github.com/unkcpz)
+ - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
+
+-->
 
 ## Project XX - Your Idea Here
 
