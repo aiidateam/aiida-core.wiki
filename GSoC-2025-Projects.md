@@ -110,9 +110,9 @@ This will require:
 
 ### Skills
 
-We expect you to be familiar with object-oriented programming in **Python**.
-You need to have experience in working with **large language models**.
-Additionally, a first look into **AI engineering** is required.
+- We expect you to be familiar with object-oriented programming in **Python**.
+- You need to have experience in working with **large language models**.
+- Additionally, a first look into **AI engineering** is required.
 
 ### Note
 
