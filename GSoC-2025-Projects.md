@@ -1,5 +1,3 @@
-Draft
-
 ## What is AiiDA <img src="https://aiida.readthedocs.io/projects/aiida-core/en/latest/_images/aiida-icon.svg" alt="AiiDA" height="20"/> ?
 
 [AiiDA](https://www.aiida.net) is a python framework for managing computational science workflows, with roots in computational *materials* science.
@@ -48,7 +46,7 @@ Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/joi
 
 ## Project X: Standardize Type Annotations
 
-**level** *Basic*
+**level** *Mid*
 
 **Expected Size** 350h
 
@@ -89,50 +87,6 @@ Enabling multithreading would significantly boost AiiDA’s throughput by allowi
 - Experience with asynchronous and parallel programming
 
 
-<!--
-
-## Project X - Training an LLM to generate a queries from natural language prompts 
-
-**level** *Mid*
-
-**Expected Size** 350h
-
-One of the most powerful aspects of using AiiDA to run your workflows is that the automatically generated provenance can be used to flexibly query for the data that the user is interested in.
-However, using the `QueryBuilder` tool designed for this purpose can be somewhat challenging to learn and even be time consuming for experienced users.
-
-This project aims to train a large language model (LLM) that allows users to easily request the query they are interested in by expressing their desired data in a few sentences.
-Existing LLM's such as ChatGPT already do a fair job at this, but the produced code is still often incorrect and outdated.
-Generating a diverse dataset of query prompts and corresponding Python code, and using this data to train a dedicated LLM will hopefully make the produced queries more accurate, creating a powerful tool for users to extract the results they are interested in.
-
-### Expected outcomes
-
-At the end of the project, we aim to have a lightweight tool that can generate a correct `QueryBuilder` instance from a user prompt.
-This will require:
-
-- A database that maps natural language prompts to the corresponding queries, which can be easily and incrementally expanded. 
-- LLM trained on this database that converts prompts into a `QueryBuilder` instance.
-- A user-friendly interface for that can be installed locally in the form of a Python package and optionally an online tool integrated with the Materials Cloud.
-
-### Skills
-
-We expect you to be familiar with object-oriented programming in **Python**.
-You need to have experience in natural language processing and know how to **train a model** from scratch.
-
-### Note
-
-This project poses an exciting challenge for both students and mentors. 
-While the AiiDA team may not have extensive experience with LLM, we eagerly anticipate students bringing their knowledge to the table. 
-We are ready to provide expertise for the actual queries and more, making this collaboration a dynamic and enriching opportunity.
-
-### Mentors
-
- - Marnik Bercx [@mbercx](https://github.com/mbercx)
- - Jusong Yu [@unkcpz](https://github.com/unkcpz)
- - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
-
--->
-<!--
-
 ## Project X - Training an LLM to generate a queries from natural language prompts 
 
 **level** *Mid / Advanced*
@@ -170,23 +124,21 @@ This project poses an exciting challenge for both students and mentors. While th
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
  - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 
--->
-
 ## Project XX - Your Idea Here
 
 If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check
 the [development roadmap](https://github.com/aiidateam/aiida-core/wiki/AiiDA-release-roadmap#roadmap) for further interesting project ideas).
 In this case, please think about the steps you would take to attack the problem and contact us in advance so that we can draw up a rough work plan.
 
+<!--
 ## Mentorship
 
 The mentors for GSOC 2025 are
-<!--
  - Jusong Yu [@unkcpz](https://github.com/unkcpz)
  - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 -->
 
-Please use the [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2024)
+Please use the [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2025)
 
 ## GSoC 2025 related info
 
