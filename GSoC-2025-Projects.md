@@ -118,11 +118,6 @@ Additionally, a first look into **AI engineering** is required.
 
 This project poses an exciting challenge for both students and mentors. While the AiiDA team may not have extensive experience with LLM, we eagerly anticipate students bringing their knowledge to the table. We are ready to provide expertise for the actual queries and more, making this collaboration a dynamic and enriching opportunity.
 
-### Mentors
-
- - Marnik Bercx [@mbercx](https://github.com/mbercx)
- - Jusong Yu [@unkcpz](https://github.com/unkcpz)
- - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 
 ## Project XX - Your Idea Here
 
