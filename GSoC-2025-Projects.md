@@ -18,7 +18,7 @@ A background in materials science is not needed, but a basic interest in materia
 
 To be considered as a GSoC student, we ask you to make a small pull request to `aiida-core`, or any active repositories in [aiidateam](https://github.com/aiidateam) and [aiidalab](https://github.com/aiidalab) organizations - could be a simple bug fix, improving the documentation, etc. See e.g. (for `aiida-core`) [![GitHub issues by-label](https://img.shields.io/github/issues/aiidateam/aiida-core/good%20first%20issue)](https://github.com/aiidateam/aiida-core/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22)
 
-Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2025).
+Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/google-summer-of-code-gsoc-2025/).
 
 <!--
 
@@ -133,8 +133,8 @@ The mentors for GSOC 2025 are
  - Edan bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 -->
 
-Please use the [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/join-google-summer-of-code-gsoc-2025)
+Please use the [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/google-summer-of-code-gsoc-2025/)
 
 ## GSoC 2025 related info
 
-- The [timeline](https://summerofcode.withgoogle.com/programs/2025)
+- The [timeline](https://developers.google.com/open-source/gsoc/timeline)
