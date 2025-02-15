@@ -50,7 +50,6 @@ Say hi on our [GSOC 2025 topic on Discourse](https://aiida.discourse.group/t/goo
 
 **Expected Size** 350h
 
-**Summary:**  
 A significant portion of AiiDA’s source code is currently excluded from `mypy` checks, leading to inconsistent or missing type annotations across different modules. The goal of this project is to systematically add and refine type annotations throughout AiiDA’s codebase, ensuring that all functions, classes, and methods are correctly typed. Standardizing type annotations will improve code readability, maintainability, and reduce future bugs.
 
 ### Expected Outcomes:
