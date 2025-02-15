@@ -63,6 +63,9 @@ A significant portion of AiiDA’s source code is currently excluded from `mypy`
 - Understanding of typing in Python (e.g., `typing` module, type hints, generics).  
 - Familiarity with static type checking tools (e.g., `mypy`) is helpful but not strictly required, as it can be learned during the project.
 
+### Mentors
+- Jusong Yu [@unkcpz](https://github.com/unkcpz)
+
 ## Project 2 - Support Running Blocking Processes Using Multithreading
 
 **level** *Advanced*
@@ -85,6 +88,9 @@ Enabling multithreading would significantly boost AiiDA’s throughput by allowi
 
 - Familiarity with Python  
 - Experience with asynchronous and parallel programming
+
+### Mentors
+- Jusong Yu [@unkcpz](https://github.com/unkcpz)
 
 
 ## Project 3 - Training an LLM to generate a queries from natural language prompts 
@@ -117,6 +123,9 @@ This will require:
 ### Note
 
 This project poses an exciting challenge for both students and mentors. While the AiiDA team may not have extensive experience with LLM, we eagerly anticipate students bringing their knowledge to the table. We are ready to provide expertise for the actual queries and more, making this collaboration a dynamic and enriching opportunity.
+
+### Mentors
+- Jusong Yu [@unkcpz](https://github.com/unkcpz)
 
 
 ## Project XX - Your Idea Here
