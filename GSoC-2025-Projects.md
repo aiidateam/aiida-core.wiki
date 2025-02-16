@@ -124,6 +124,7 @@ This will require:
 This project poses an exciting challenge for both students and mentors. While the AiiDA team may not have extensive experience with LLM, we eagerly anticipate students bringing their knowledge to the table. We are ready to provide expertise for the actual queries and more, making this collaboration a dynamic and enriching opportunity.
 
 ### Mentors
+- Ali Khosravi [@khsrali](https://github.com/khsrali)
 - Jusong Yu [@unkcpz](https://github.com/unkcpz)
 
 
