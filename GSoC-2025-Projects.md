@@ -64,6 +64,7 @@ A significant portion of AiiDA’s source code is currently excluded from `mypy`
 
 ### Mentors
 - Jusong Yu [@unkcpz](https://github.com/unkcpz)
+- Julian Geiger [@GeigerJ2](https://github.com/GeigerJ2)
 
 ## Project 2 - Support Running Blocking Processes Using Multithreading
 
@@ -90,7 +91,7 @@ Enabling multithreading would significantly boost AiiDA’s throughput by allowi
 
 ### Mentors
 - Jusong Yu [@unkcpz](https://github.com/unkcpz)
-
+- Julian Geiger [@GeigerJ2](https://github.com/GeigerJ2)
 
 ## Project 3 - Training an LLM to generate a queries from natural language prompts 
 
