@@ -3,7 +3,7 @@ Create an independent development environment
 High possibility you are both `aiida-core` developer and user, so you probably don't want to mess your production AiiDA setup by the code you changed.
 There are different ways to create an independent environment. 
 
-Using the `aiida-core-with-serivces` docker container
+Using the `aiida-core-with-services` docker container
 +++++++++++++++++++++++++++++++++++++++++++++++++++++
 (We may provide the `aiida-core-dev` image in the future which include all the tools that helps for development.)
 By using container, it also have independent pre-requisite services, namely `PostgreSQL` and `RabbitMQ` which already configured and start in the container. 
@@ -64,7 +64,7 @@ Set up the hooks as follows::
    pre-commit run  # test running the hooks, will only run on staged files
    pre-commit install  # optional, if you want that it will run automatically when you commit
 
-Besides of ``pre-commit``, you may want to take a look at other complements you can also install such as ``tests`` and ``docs`` (take a look at the ``"extras_require"`` inside of the ``setup.json``).
+Besides of ``pre-commit``, you may want to take a look at other complements you can also install such as ``tests`` and ``docs`` (take a look at the ``"extras_require"`` inside of the ``pyproject.toml``).
 
 Running with tox
 ================
@@ -81,7 +81,6 @@ Be aware that we do not maintain tox at the moment so it there can be issues whe
 **Note**:
 
 * If you work in a ``conda`` environment on a system that *also* has ``virtualenv`` installed, you may need to ``conda install virtualenv`` to avoid problems with virtualenv inside conda.
-* On Ubuntu-18.04 you may need to ``sudo apt install ruby-dev``
 
 
 Useful commands
@@ -90,13 +89,6 @@ Useful commands
 * Use ``pre-commit run`` to run the checks without committing
 * If you ever need to commit a 'work in progress' you may skip the checks via ``git commit --no-verify``. Yet, keep in mind that the pre-commit hooks will also run (and fail) at the continuous integration stage when you push them upstream.
 
-Troubleshooting
-+++++++++++++++
-
-* In some cases of very long strings, yapf will not be able to split the string and then prospector will complain. 
-  In this case just split the string manually. See discussion in `#2114`_.
-
-.. _#2114: https://github.com/aiidateam/aiida_core/issues/2114
 
 Using Windows Subsystem for Linux (WSL)
 ---------------------------------------
