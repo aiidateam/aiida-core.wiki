@@ -108,3 +108,16 @@ Please use the [GSOC 2026 topic on Discourse](https://aiida.discourse.group/t/go
 ## GSoC 2026 related info
 
 - The [timeline](https://developers.google.com/open-source/gsoc/timeline)
+
+## AI guidelines
+
+We recognize the potential of modern AI tooling for exploratory purposes, prototyping, and learning.
+We also acknowledge its widespread adoption in modern software development.
+
+However, we discourage copy-pasting of LLM-generated code and low-effort automated contributions.
+You should always carefully review code and ensure that technical requirements are met (e.g., code style/quality is consistent, CI/CD pipelines pass, tests pass) before requesting review from core maintainers.
+
+We recommend taking Google's
+[Guidance for GSoC Contributors using AI tooling in GSoC
+2026](https://docs.google.com/document/d/1t9GcIBnNXPNO6klRQvU8pL8-uV6afzLo6JUAM299suA/)
+to heart.
