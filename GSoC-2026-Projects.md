@@ -76,6 +76,7 @@ By the end of this project, the student is expected to deliver:
 ### Mentors
 
 - Julian Geiger [@GeigerJ2](https://github.com/GeigerJ2)
+- Edan Bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 - `others?`
 
 ### Application Requirements:
