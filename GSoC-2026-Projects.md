@@ -13,13 +13,13 @@ AiiDA is used in research projects at universities, research institutes and comp
 * Work with a team of computational scientists (mostly physics backgrounds) who are passionate about both science and coding.
 * We have an active [Discourse community](https://aiida.discourse.group/) & biweekly developer meetings.
 
-A background in materials science is not strictly required, but a basic interest in materials science topics will make things easier for you.
+A background in materials science is not strictly required. However, it would make communication easier if applicants do have a certain domain knowledge and understand the domain language.
 
 ## Getting in touch
 
 Say hi on our [GSOC 2026 topic on Discourse](https://aiida.discourse.group/t/google-summer-of-code-gsoc-2026/).
 
-## Project 1 - Natural language interface for AiiDA using multi-agent AI
+## Project: Natural language interface for AiiDA using multi-agent AI
 
 **Complexity:** *Advanced*
 
@@ -27,17 +27,17 @@ Say hi on our [GSOC 2026 topic on Discourse](https://aiida.discourse.group/t/goo
 
 This project aims to explore the use of multi-agent AI systems to assist users in creating, running, and analyzing AiiDA workflows through natural language interaction.
 Rather than relying on large flagship models, the project aims to develop an architecture with multiple smaller, specialized agents that can run on consumer hardware without requiring expensive API quotas.
-These agents would collaborate to handle complex tasks, with each focusing on specific domains such as workflow execution, parameter configuration, or results analysis.
+These agents would collaborate to handle complex tasks, with each focusing on specific domains such as workflow execution, simulation configuration, or results analysis.
 
-The key architectural principles focus on:
+The key architectural principles focus on all or a subset of the following:
 - **Multiple specialized agents** rather than one general-purpose model - each agent focuses on specific domains or tasks
-- **Model Context Protocol (MCP)** to provide agents with access to AiiDA tools, Python API, and system state
+- **Integration with custom-developed tools** exposed via the Model Context Protocol (MCP; or similar protocols), to provide agents with access to AiiDA functionalities in a secure way
 - **Retrieval Augmented Generation (RAG)** to retrieve context from different specialized knowledge bases
 - **Agent collaboration** through communication protocols to handle complex multi-step tasks
 - **Local models** where possible, making the system more accessible and cost-effective
 
 The multi-agent system should address various aspects of the AiiDA workflow lifecycle.
-For workflow execution, agents could help users set up and run simulations by assisting with configuring input parameters for density functional theory (DFT) simulations, customizing or constructing AiiDA workflows, and preparing inputs for codes like Quantum ESPRESSO or VASP.
+For workflow execution, agents could help users to set up and run simulations by assisting with configuring input parameters for density functional theory (DFT) simulations, customizing or constructing AiiDA workflows, and preparing inputs for codes like Quantum ESPRESSO or VASP.
 Users might interact through prompts like "run a geometry optimization of this structure" or "set up a bandstructure calculation."
 For results analysis and diagnostics, specialized agents could explore simulation results, identify patterns, and diagnose failures.
 A Quantum ESPRESSO diagnostic agent could help troubleshoot convergence issues, while an analysis agent could query provenance and extract insights from large datasets.
@@ -49,54 +49,49 @@ The project scope and emphasis on different aspects will be determined in discus
 
 By the end of this project, the student is expected to deliver:
 
-- A functional multi-agent system architecture that demonstrates feasibility
+- A functional multi-agent system architecture that demonstrates feasibility of the approach
 - Implementation of specialized agents with clearly defined responsibilities and domains
-- Integration of the Model Context Protocol (MCP) to provide agents with access to AiiDA's Python API, tools, and system state
+- Integration of the Model Context Protocol (MCP; or similar protocols) to provide agents with access to AiiDA's Python API, tools, and system state
 - RAG-based knowledge retrieval system connecting agents to documentation and specialized knowledge bases
 - Agent-to-agent communication protocol enabling collaboration on multi-step tasks
 - Natural language interface for user interaction (command-line interface as minimum requirement)
-- Technical documentation including architecture overview, agent design patterns, and extension guidelines
+- Technical documentation including architecture overview, design patterns, and extension guidelines
 
 ### Required Skills:
 
 **Essential:**
 - Strong proficiency in **Python** and object-oriented programming
 - Strong software engineering skills including testing, documentation, and version control (Git)
+- Practical knowledge of working with **language models** (e.g., Llama, Mistral, GPT4All)
 - Ability to work independently and communicate effectively with mentors
 
 **Desirable:**
-- Experience with **AI/ML frameworks** (PyTorch, TensorFlow, or similar) and working with language models
-- Practical knowledge of working with **local language models** (e.g., Llama, Mistral, GPT4All)
-- Familiarity with **RAG (Retrieval Augmented Generation)** techniques and vector databases
+- Experience with workflow management systems and scientific computing
 - Knowledge of the **MCP (Model Context Protocol)** or similar tool-use frameworks
+- Familiarity with **RAG (Retrieval Augmented Generation)** techniques and vector databases
 - Understanding of **agent architectures** and multi-agent systems design
-- Background in or strong interest in **computational materials science** and **DFT (Density Functional Theory)** calculations
-- Experience with workflow management systems or scientific computing
+- Background in or strong interest in **computational materials science** and, ideally, **DFT (Density Functional Theory)** calculations
 
 ### Mentors
 
 - Julian Geiger [@GeigerJ2](https://github.com/GeigerJ2)
 - Edan Bainglass [@edan-bainglass](https://github.com/edan-bainglass)
-- `others?`
+- Giovanni Pizzi [@giovannipizzi](https://github.com/giovannipizzi)
 
 ### Application Requirements:
 
 Interested students should submit:
-- CV highlighting relevant experience with Python development, AI/ML, and any materials science background, if applicable
+- CV highlighting relevant experience with Python development, AI/ML, and any materials science background (if applicable)
 - Motivational letter (max. 1 page) explaining your interest in this project and relevant background
-- We would also appreciate a **preliminary architectural proposal** (max. 1 page) outlining your proposed approach: system architecture, choice of technologies (local models, agent frameworks, vector databases), focus area with justification
+
+We would also appreciate a **preliminary architectural proposal** (max. 1 page) outlining your proposed approach: system architecture, choice of technologies (models, frameworks, database, etc.), focus area with justification, to assess suitability.
 
 ### Note
 
 This is an exploratory project at the exciting frontier of AI and computational science.
 While the AiiDA team does not have extensive experience with multi-agent systems and MCP, we're eager to collaborate with students who bring expertise in these areas.
-We'll provide deep knowledge of AiiDA workflows, computational materials science, DFT, and the real challenges users face in practice.
+We'll provide deep knowledge of the use of Python in computational science, (AiiDA) workflows, computational materials science, DFT, and the real challenges users face in practice.
 The goal is to explore what's possible and identify promising approaches, rather than deliver a production-ready system.
-
-**Important for all contributors**: Given limited resources for reviewing contributions, we focus on impactful changes addressing actual user needs.
-Before submitting PRs, please consider: *Was this change triggered by an actual issue with AiiDA?*
-We welcome bug fixes, security improvements, and solutions to real problems.
-For significant new features or improvements, please discuss with the team first to ensure alignment with project priorities.
 
 <!-- ## Project XX - Your Idea Here
 
@@ -109,6 +104,14 @@ Please use the [GSOC 2026 topic on Discourse](https://aiida.discourse.group/t/go
 
 - The [timeline](https://developers.google.com/open-source/gsoc/timeline)
 
+## Prior contributing
+
+**In case you are already considering contributing to AiiDA**:
+While we are happy about any external contributions, given limited resources for reviewing, we focus on impactful changes addressing actual user needs.
+Before submitting PRs, please consider: *Was this change triggered by an actual issue with AiiDA?*
+We welcome bug fixes, security improvements, and solutions to real problems.
+For significant new features or improvements, please discuss with the team first to ensure alignment with project priorities.
+
 ## AI guidelines
 
 We recognize the potential of modern AI tooling for exploratory purposes, prototyping, and learning.
@@ -116,7 +119,7 @@ We also acknowledge its widespread adoption in modern software development.
 
 However, we discourage copy-pasting of LLM-generated code and low-effort automated contributions.
 You should always carefully review code and ensure that technical requirements are met (e.g., code style/quality is consistent, CI/CD pipelines pass, tests pass) before requesting review from core maintainers.
-Use of AI tooling to generate or edit code should always be openly communicated.
+Use of AI tooling to generate or edit code should always be openly acknowledged.
 
 We recommend taking Google's
 [Guidance for GSoC Contributors using AI tooling in GSoC
