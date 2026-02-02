@@ -116,6 +116,7 @@ We also acknowledge its widespread adoption in modern software development.
 
 However, we discourage copy-pasting of LLM-generated code and low-effort automated contributions.
 You should always carefully review code and ensure that technical requirements are met (e.g., code style/quality is consistent, CI/CD pipelines pass, tests pass) before requesting review from core maintainers.
+Use of AI tooling to generate or edit code should always be openly communicated.
 
 We recommend taking Google's
 [Guidance for GSoC Contributors using AI tooling in GSoC
