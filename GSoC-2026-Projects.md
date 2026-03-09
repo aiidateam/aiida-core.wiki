@@ -8,10 +8,10 @@ AiiDA is used in research projects at universities, research institutes and comp
 
 ## Why work on AiiDA?
 
-* Help accelerate the transition to open (computational) science
-* Help fix the [reproducibility crisis](https://doi.org/10.1038/533452a). Computational science is a good place to start.
-* Work with a team of computational scientists (mostly physics backgrounds) who are passionate about both science and coding.
-* We have an active [Discourse community](https://aiida.discourse.group/) & biweekly developer meetings.
+- Help accelerate the transition to open (computational) science
+- Help fix the [reproducibility crisis](https://doi.org/10.1038/533452a). Computational science is a good place to start.
+- Work with a team of computational scientists (mostly physics backgrounds) who are passionate about both science and coding.
+- We have an active [Discourse community](https://aiida.discourse.group/) & biweekly developer meetings.
 
 A background in materials science is not strictly required. However, it would make communication easier if applicants do have a certain domain knowledge and understand the domain language.
 
@@ -30,6 +30,7 @@ Rather than relying on large flagship models, the project aims to develop an arc
 These agents would collaborate to handle complex tasks, with each focusing on specific domains such as workflow execution, simulation configuration, or results analysis.
 
 The key architectural principles focus on all or a subset of the following:
+
 - **Multiple specialized agents** rather than one general-purpose model - each agent focuses on specific domains or tasks
 - **Integration with custom-developed tools** exposed via the Model Context Protocol (MCP; or similar protocols), to provide agents with access to AiiDA functionalities in a secure way
 - **Retrieval Augmented Generation (RAG)** to retrieve context from different specialized knowledge bases
@@ -60,12 +61,14 @@ By the end of this project, the student is expected to deliver:
 ### Required Skills:
 
 **Essential:**
+
 - Strong proficiency in **Python** and object-oriented programming
 - Strong software engineering skills including testing, documentation, and version control (Git)
 - Practical knowledge of working with **language models** (e.g., Llama, Mistral, GPT4All)
 - Ability to work independently and communicate effectively with mentors
 
 **Desirable:**
+
 - Experience with workflow management systems and scientific computing
 - Knowledge of the **MCP (Model Context Protocol)** or similar tool-use frameworks
 - Familiarity with **RAG (Retrieval Augmented Generation)** techniques and vector databases
@@ -78,13 +81,41 @@ By the end of this project, the student is expected to deliver:
 - Edan Bainglass [@edan-bainglass](https://github.com/edan-bainglass)
 - Giovanni Pizzi [@giovannipizzi](https://github.com/giovannipizzi)
 
-### Application Requirements:
+## Application Requirements
 
-Interested students should submit:
-- CV highlighting relevant experience with Python development, AI/ML, and any materials science background (if applicable)
-- Motivational letter (max. 1 page) explaining your interest in this project and relevant background
+The official application must be submitted via the [GSoC portal](https://summerofcode.withgoogle.com/) during the application period (**March 16–31, 18:00 UTC**). Before applying, please read the official [GSoC Contributor Guide](https://google.github.io/gsocguides/student/writing-a-proposal) and make sure you are familiar with the [GSoC 2026 timeline](https://developers.google.com/open-source/gsoc/timeline#2026_timeline).
 
-We would also appreciate a **preliminary architectural proposal** (max. 1 page) outlining your proposed approach: system architecture, choice of technologies (models, frameworks, database, etc.), focus area with justification, to assess suitability.
+**Proposals not following the structure below will not be considered.**
+
+Your proposal submitted via the portal should include the following sections:
+
+### 1. About you
+
+- Full name and **GitHub handle**
+- University, degree programme, and year of study
+- Link to your CV (e.g. PDF on Google Drive, personal website, or similar)
+- Any relevant prior open-source contributions (links to PRs, repos, etc.) — not required, but welcome
+
+### 2. Motivation
+
+- Why are you interested in this project specifically?
+- What relevant experience do you bring (LLMs, agent frameworks, RAG, MCP, scientific computing)?
+
+### 3. Preliminary architectural proposal *(max. 1–2 pages)*
+
+- Proposed system architecture (components, how they interact)
+- Choice of models, frameworks, and tools, with justification
+- Key open questions or risks you have already identified
+
+### 4. Availability
+
+- Expected hours per week
+- Any planned absences (exams, holidays, etc.) during the coding period (May–August)
+
+**Selection process:** After the application deadline, we will review all proposals and reach out to promising candidates for a short Zoom call, during which we will ask you to walk us through your architectural proposal and discuss technical details.
+Make sure you understand and can defend every part of what you write&mdash;this is intentional, as we are aware that proposals can easily be AI-generated.
+
+> We strongly recommend submitting a draft proposal on the GSoC portal **at least 3 days before the March 31st deadline**, so there is time for feedback.
 
 ### Note
 
@@ -92,13 +123,6 @@ This is an exploratory project at the exciting frontier of AI and computational 
 While the AiiDA team does not have extensive experience with multi-agent systems and MCP, we're eager to collaborate with students who bring expertise in these areas.
 We'll provide deep knowledge of the use of Python in computational science, (AiiDA) workflows, computational materials science, DFT, and the real challenges users face in practice.
 The goal is to explore what's possible and identify promising approaches, rather than deliver a production-ready system.
-
-<!-- ## Project XX - Your Idea Here
-
-If you're already familiar with AiiDA and have your own idea on how to improve it, we're happy to consider it (you may also want to check the [development roadmap](https://github.com/aiidateam/aiida-core/wiki/AiiDA-release-roadmap#roadmap) for further interesting project ideas).
-In this case, please think about the steps you would take to attack the problem and contact us in advance so that we can draw up a rough work plan.
-
-Please use the [GSOC 2026 topic on Discourse](https://aiida.discourse.group/t/google-summer-of-code-gsoc-2026/) -->
 
 ## GSoC 2026 related info
 
