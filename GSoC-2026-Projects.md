@@ -73,7 +73,7 @@ By the end of this project, the student is expected to deliver:
 - Knowledge of the **MCP (Model Context Protocol)** or similar tool-use frameworks
 - Familiarity with **RAG (Retrieval Augmented Generation)** techniques and vector databases
 - Understanding of **agent architectures** and multi-agent systems design
-- Background in or strong interest in **computational materials science** and, ideally, **DFT (Density Functional Theory)** calculations
+- Background in or strong interest in **computational materials science** and, ideally, **DFT** calculations
 
 ### Mentors
 
