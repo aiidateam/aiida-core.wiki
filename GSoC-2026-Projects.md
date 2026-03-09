@@ -126,7 +126,9 @@ The goal is to explore what's possible and identify promising approaches, rather
 
 ## GSoC 2026 related info
 
-- The [timeline](https://developers.google.com/open-source/gsoc/timeline)
+- [GSoC 2026 timeline](https://developers.google.com/open-source/gsoc/timeline#2026_timeline)
+- [GSoC contributor guide](https://google.github.io/gsocguides/student/writing-a-proposal)
+- [GSoC FAQ](https://developers.google.com/open-source/gsoc/faq)
 
 ## Prior contributing
 
