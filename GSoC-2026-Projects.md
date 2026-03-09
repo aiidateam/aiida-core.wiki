@@ -94,7 +94,7 @@ Your proposal submitted via the portal should include the following sections:
 - Full name and **GitHub handle**
 - University, degree programme, and year of study
 - Link to your CV (e.g. PDF on Google Drive, personal website, or similar)
-- Any relevant prior open-source contributions (links to PRs, repos, etc.) — not required, but welcome
+- Any relevant prior open-source contributions (links to PRs, repos, etc.) — not required, but welcomed
 
 ### 2. Motivation
 
